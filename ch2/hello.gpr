@@ -1,0 +1,5 @@
+project hello is
+
+    for Source_Dirs use (".") ;
+    for Main use ("hello.adb") ;
+end hello ;
