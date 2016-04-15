@@ -1,0 +1,5 @@
+project table is
+
+    for Source_Dirs use (".") ;
+    for Main use ("table.adb") ;
+end table ;
