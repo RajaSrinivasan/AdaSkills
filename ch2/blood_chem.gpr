@@ -1,0 +1,4 @@
+project blood_chem is
+    for Source_Dirs use (".") ;
+    for Main use ("blood_chem.adb") ;
+end blood_chem ;
