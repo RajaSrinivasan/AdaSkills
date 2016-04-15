@@ -1,5 +1,5 @@
 ---------------------------------------
---      Program: hello               --
+--      Program: table               --
 --      Author: RajaSrinivasan       --
 --      Synopsis:                    --
 --        generate a table of values --
