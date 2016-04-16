@@ -90,22 +90,35 @@ the program can meet its goals.
 
 \lstinputlisting[language=Ada,lastline=40, caption=Statistics implementation]{statistics.adb.txt}
 
-Line 2 indicates that this is the package body or the implementation of the package.
+Line 11 indicates that this is the package body or the implementation of the package.
 \paragraph{}
-Lines 3 - 39 provide the implementation of the procedure minmax. The complete body of course has to include the impelementations of all other functions including the private function central\_moment declared on line 12 of the specification.
+At lines 12 is the implementation of the procedure minmax - truncated here for brevity.
+The complete body of course has to include the impelementations of all other functions
+including the private function central\_moment.
+
 \paragraph{}
 Studying this carefully one will notice that
-there are no assumptions made about the samples array bounds. C programmers tend to think of array indices in the range 0 to n-1 while Fortran programmers might be more comfortable with the bounds 1 to n. Ada enables and the function minmax makes full use of this fact by using the attributes 'First, 'Last, 'Length and so on. The attributes are applied to variables (as opposed to data types) to obtain the actual arguments' attributes.
+there are no assumptions made about the samples array bounds.
+C programmers tend to think of array indices in the range 0 to n-1 while Fortran (or Matlab) programmers
+might be more comfortable with the bounds 1 to n.
+Ada enables and the function minmax makes full use of this fact by using
+the attributes 'First, 'Last, 'Length and so on.
+The attributes are applied to variables to obtain the actual arguments' attributes.
+
 \paragraph{}
-The algorithm itself for minmax appears to be different from the more obvious simpler alternative. It is completely valid to replace this implementation with a simpler or a faster
+The algorithm itself for minmax appears to be different from the more obvious simpler alternative.
+It is completely valid to replace this implementation with a simpler or a faster
 more complex algorithm.
+
 \begin{framed}
 {\bf Exercise} Replace the minmax algorithm with a simpler implementation reducing the number of
 lines of code.
 \end{framed}
+
 \begin{framed}
 {\bf Exercise} Add a function to return the median of the array.
 \end{framed}
+
 \begin {framed}
 {\bf Exercise} Add a procedure to the package and modify the test program to use and print the results to the following specification:
 \begin{verbatim}
@@ -116,25 +129,30 @@ lines of code.
                         bins : out histogram_type ) ;
 \end{verbatim}
 \end{framed}
+
 \section{SubPackages}
 A package like statistics can potentially be the root of a family of packages.
-The following listing specifies a subpackage dependance of the family packages
-rooted in the package statistics. Such a subpackage can potentially specify its own data types,
+The following listing specifies a subpackage dependance of statistics.
+Such a subpackage can potentially specify its own data types,
 functions and procedures.
+
 \paragraph{}
 Line 2 declares a function. Its parameters are of a data type defined in the
 root package namely statistics. Because this is a subpackage, all the declarations
 of the parent package are automatically inherited.
 \lstinputlisting[language=Ada,caption=SubPackage Dependance]{statistics-dependance.ads.txt}
+
 \paragraph{}
-Line 5 of the following test program includes the above subpackage in its environment. Even though the parent package statistics is not explicitly specified,
+Line 5 of the following test program includes the above subpackage in its environment.
+Even though the parent package statistics is not explicitly specified,
 the declarations are implicitly visible.
+
 \paragraph{}
-Lines 10 and 11 declares the variables of the data type declared in the
+Lines 16 and 17 declare the variables of the data type declared in the
 parent package.
+
 \paragraph{}
-This test program also introduces a random number generator package which is
-part of the predefined language environment. Lines 15 and 16 generate uniformly
+Line 33 generates uniformly
 distributed random numbers which is used to make up the test data.
 \lstinputlisting[language=Ada,caption=Dependance test program]{test2.adb.txt}
 
@@ -145,9 +163,13 @@ a function. The exception in this case is a language defined exception. Later
 chapters will introduce custom defined exceptions. Handling exceptions will also be addressed later.
 
 \paragraph{}
-Also of interest to note the lines 15 and 16 illustrating the visibility of all the functions and procedures of the parent package in the subpackage.
+Also of interest to note the lines 15 and 16 illustrating
+the visibility of all the functions and procedures of the parent package in the subpackage.
 
 \lstinputlisting[language=Ada,caption=Body of dependance]{statistics-dependance.adb.txt}
+
 \begin{framed}
 {\bf Exercise} The examples for this chapter includes a subpackage statistics.random. Add functions to this package to generate random numbers in different distributions e.g. Normal and chi.
 \end{framed}
+
+\lstinputlisting[language=Ada,caption=Specification of subpackage random]{statistics-random.ads.txt}
