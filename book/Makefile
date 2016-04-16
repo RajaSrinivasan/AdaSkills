@@ -1,7 +1,7 @@
-all: book.pdf
+all: hello
 	latex main
 	dvips main
-	pdftex main
+	ps2pdf main.ps
 
 hello:
 	lister ../ch2/hello.adb > hello.adb.txt
