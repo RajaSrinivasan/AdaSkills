@@ -1,4 +1,13 @@
+-----------------------------------------
+--      Package: statistics            --
+--      Author: RajaSrinivasan         --
+--      Synopsis:                      --
+--        Body (implementation) of the --
+--        package                      --
+-----------------------------------------
+
 with Ada.Numerics.Elementary_Functions ;
+
 package body statistics is
    procedure minmax(samples : samples_type;
                     min_x : out float ;
@@ -96,7 +105,7 @@ package body statistics is
    begin
       kurt_x := central_moment(samples,4) ;
       stddev_x := standard_deviation(samples) ;
-      return kurt_x / (stddev_x ** 4) - 3.0;
+      return kurt_x / (stddev_x ** 4) ;
    end kurtosis ;
 
 end statistics ;
