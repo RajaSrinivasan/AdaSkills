@@ -14,17 +14,19 @@ procedure test1 is
    min_x, max_x : float ;
 begin
    
-   for idx in 1..NUMBER_OF_SAMPLES
-   loop
-      heights( idx ) := MAX_HEIGHT * Ada.Numerics.Float_Random.Random(gen) ;
-   end loop ;
-
    Put_line("Random sample data");
    Put("Number of Samples =");
    Put(NUMBER_OF_SAMPLES) ;
    Put(" Max Height = ");
    Put( MAX_HEIGHT ) ;
    New_Line ;
+   
+   for idx in 1..NUMBER_OF_SAMPLES
+   loop
+      heights( idx ) := MAX_HEIGHT * 
+	                Ada.Numerics.Float_Random.Random(gen) ;
+   end loop ;
+
    
    statistics.minmax( heights , min_x , max_x ) ;
    put("Min ="); put(min_x) ;
