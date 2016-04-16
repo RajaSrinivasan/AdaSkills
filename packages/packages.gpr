@@ -1,0 +1,6 @@
+project packages is
+
+   for Source_Dirs use (".") ;
+   for Main use ("test1.adb", "test2.adb", "test3.adb");
+
+end packages;
