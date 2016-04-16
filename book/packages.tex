@@ -13,8 +13,8 @@ several types, procedures and functions. Also to be noted is the private section
 Line 2 declares a new data type an array of floating point variables. The elements are indexed by natural numbers and of course this is an indefinite array since the array bounds are not specified. Hence the user - when a variable of this array type is declared - will bound the indices.
 
 \paragraph{Procedures}
-Line 5 declares a procedure - which returns more than one result. 
-This is the key difference from functions which are single valued. 
+Line 5 declares a procedure - which returns more than one result.
+This is the key difference from functions which are single valued.
 Arguments to the procedures then are readable as well as writeable or updatable.
 
 \paragraph{Functions}
@@ -23,7 +23,7 @@ As noted above, the functions return only one value each.
 
 \paragraph{Private parts}
 Line 18 introduces a section of the package which documents one function but potentially could declare new data types, procedures and so on. Though they are in the specification, these are not
-available as services to the users of the package. These may be convenience functions used in 
+available as services to the users of the package. These may be convenience functions used in
 the implementation of the package as is the case in this package.
 
 \paragraph{Argument data types}
@@ -34,7 +34,7 @@ type which then is specific to this package. Arguments to the functions in this 
 of this array type and not any other array type. Later chapters will discuss ways of dealing
 with these situations.
 
-\lstinputlisting[language=Ada,caption=Statistics specification]{../ch3/statistics.ads}
+\lstinputlisting[language=Ada,caption=Statistics specification]{statistics.ads.txt}
 
 \section{Test Program}
 Since the specification is the contract with a user, we now turn our attention to the usage of the package statistics. The simple test program below simply exercises each of the functions.
@@ -50,8 +50,8 @@ max\_x. Lines 21, 25, 28 and 30 invoke functions in the same package each return
 \paragraph {Random Numbers - }
 Lines 3, 7 and 14 reference and use the facilities of another library package - to generate a random number generator.
 
-\lstinputlisting[language=Ada,caption=Test Program 1]{../ch3/test1.adb}
-\lstinputlisting[lastline=10,caption=Sample Output of test1]{../ch3/test1.adb.txt}
+\lstinputlisting[language=Ada,caption=Test Program 1]{test1.adb.txt}
+\lstinputlisting[lastline=10,caption=Sample Output of test1]{test1.log}
 
 \section{Implementation or Body}
 
@@ -60,20 +60,20 @@ The test program in the previous section of course did not have to concern itsel
 \paragraph{}
 An organization for example could draw up the specification for a package and have different competing vendors provide distinct implementations. An instructor may provide such a  specification
 and have each student furnish their own implementation. The instructor can also conceivably
-provide the test program producing hopefully identical results albeit with different bodies. 
+provide the test program producing hopefully identical results albeit with different bodies.
 As long as the implementations conform to the specification in syntax and semantics, the program can meet its goals.
 
-\lstinputlisting[language=Ada,lastline=40, caption=Statistics implementation]{../ch3/statistics.adb}
+\lstinputlisting[language=Ada,lastline=40, caption=Statistics implementation]{statistics.adb.txt}
 
 Line 2 indicates that this is the package body or the implementation of the package.
 \paragraph{}
-Lines 3 - 39 provide the implementation of the procedure minmax. The complete body of course has to include the impelementations of all other functions including the private function central\_moment declared on line 12 of the specification. 
+Lines 3 - 39 provide the implementation of the procedure minmax. The complete body of course has to include the impelementations of all other functions including the private function central\_moment declared on line 12 of the specification.
 \paragraph{}
 Studying this carefully one will notice that
 there are no assumptions made about the samples array bounds. C programmers tend to think of array indices in the range 0 to n-1 while Fortran programmers might be more comfortable with the bounds 1 to n. Ada enables and the function minmax makes full use of this fact by using the attributes 'First, 'Last, 'Length and so on. The attributes are applied to variables (as opposed to data types) to obtain the actual arguments' attributes.
 \paragraph{}
 The algorithm itself for minmax appears to be different from the more obvious simpler alternative. It is completely valid to replace this implementation with a simpler or a faster
-more complex algorithm. 
+more complex algorithm.
 \begin{framed}
 {\bf Exercise} Replace the minmax algorithm with a simpler implementation reducing the number of
 lines of code.
@@ -100,7 +100,7 @@ functions and procedures.
 Line 2 declares a function. Its parameters are of a data type defined in the
 root package namely statistics. Because this is a subpackage, all the declarations
 of the parent package are automatically inherited.
-\lstinputlisting[language=Ada,caption=SubPackage Dependance]{../ch3/statistics-dependance.ads}
+\lstinputlisting[language=Ada,caption=SubPackage Dependance]{statistics-dependance.ads.txt}
 \paragraph{}
 Line 5 of the following test program includes the above subpackage in its environment. Even though the parent package statistics is not explicitly specified,
 the declarations are implicitly visible.
@@ -111,7 +111,7 @@ parent package.
 This test program also introduces a random number generator package which is
 part of the predefined language environment. Lines 15 and 16 generate uniformly
 distributed random numbers which is used to make up the test data.
-\lstinputlisting[language=Ada,caption=Dependance test program]{../ch3/test2.adb}
+\lstinputlisting[language=Ada,caption=Dependance test program]{test2.adb.txt}
 
 The body listed below introduces in line 13 a possible way to handle errors. In this statement,
 an exception Program\_Error is raised when one of the preconditions is not met.
@@ -122,7 +122,7 @@ chapters will introduce custom defined exceptions. Handling exceptions will also
 \paragraph{}
 Also of interest to note the lines 15 and 16 illustrating the visibility of all the functions and procedures of the parent package in the subpackage.
 
-\lstinputlisting[language=Ada,caption=Body of dependance]{../ch3/statistics-dependance.adb}
+\lstinputlisting[language=Ada,caption=Body of dependance]{statistics-dependance.adb.txt}
 \begin{framed}
 {\bf Exercise} The examples for this chapter includes a subpackage statistics.random. Add functions to this package to generate random numbers in different distributions e.g. Normal and chi.
 \end{framed}
