@@ -1,7 +1,9 @@
-all: hello packages
+all: hello packages unittest
+	latex main
 	latex main
 	dvips main
 	ps2pdf main.ps
+
 clean:
 	rm *.txt
 	rm *.log
@@ -27,3 +29,5 @@ packages:
 	../packages/test2 > test2.log
 	../packages/test3 > test3.log
 
+unittest:
+	../unittest/complex_unit_test >complex_unit_test.log
