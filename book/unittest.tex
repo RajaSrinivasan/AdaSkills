@@ -47,6 +47,35 @@ an appropriate message and the test case concludes.
 
 \section{Test suite}
 
-The framework supports more than one set of test cases.
+One or more test cases can be combined to form a test suite. In the body of the suite listed below,
+line 4 declares an object of the type complex\_test encountered earlier. Lines 9 and 10 registers the test
+case in the test suite after registering the test steps by invoking the Register\_Tests procedure.
+\lstinputlisting[caption=Test suite body]{complex_suite.adb.txt}
 
+\paragraph{}
+
+At this stage the test suite is complete and is ready for invocation. The main program complex\_unit\_test
+listed below, establishes a runner in line 8 and a reporter in line 9. Line 11 sets the series in motion
+and the unit tests get called and the results reported through the reporter.
+
+\paragraph{Reporting the results}
+In the above example, the reporter is a Text\_Reporter. Other forms of reports e.g. in xml or JSON can be
+visualized and indeed the framework supports an xml reporter.
+
+\lstinputlisting[caption=Unit Test Driver]{complex_unit_test.adb.txt}
+
+\begin{landscape}
 \lstinputlisting[caption=Execution log]{complex_unit_test.log}
+\end{landscape}
+
+\section{Exercises}
+
+\paragraph{Investigate the Unit Test failure}
+Investigate the failure reported in the unit test and fix
+
+\paragraph{Add a test case}
+Add another test case Complex\_Arithmetic\_Test to test the basic arithmetic functions
+of complex variables and incorporate in the test suite.
+
+\paragraph{Convert to xml reports}
+Convert the unit test to generate xml report instead of just a text report.

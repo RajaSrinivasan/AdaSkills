@@ -52,14 +52,7 @@ number of decimal places and the size of the exponent we want shown in the outpu
 
 
 In addition to the functions above, the Elementary\_Functions supported include trigonometric and hyperbolic functions.
-\begin{framed}
-{\bf Exercise} Generate a table of Sin, Cos and Tan functions for arguments
-in the range 0.0 through $\pi$
-\end{framed}
 
-\begin{framed}
-{\bf Exercise} Develop a program to generate a table of hyperbolics sinh, cosh, tanh, sech, cosech and cotanh.
-\end{framed}
 
 \section{Derived Data Types}
 Real life applications of course manipulate/deal with many different kinds of quantitative items. We have currency numbers, production levels and the like. High integrity systems development demands a disciplined approach to keeping the computations meaningful eliminating nonsensical computations. Ada provides a rich and elegant safety net in its data typing facilities.
@@ -88,10 +81,23 @@ Lines 30, 33 etc illustrates the expressive power of Ada even further. Since the
 Lines 21 and 24 introduce new keywords and syntax namely 'First and 'Last. These are language
 defined attributes applied to data types for example HyperGlycemic\_Glucose\_Type. As the keyword suggests, the Last attribute provides the highest value that is of the specified data type. Attribute Range in the line 30 refers not to a single value but the range.
 
-\begin{framed}
-{\bf Exercise} Define your own data types for the Cholesterol levels. Different levels for
+
+\section{Exercises}
+
+\paragraph{Trigonometric functions}
+Generate a table of Sin, Cos and Tan functions for integral angles 1 to 90.
+
+\paragraph{Hyperbolic functions}
+Develop a program to generate a table of hyperbolics sinh, cosh, tanh, sech, cosech and cotanh.
+
+\paragraph{Custom data types}
+Define your own data types for the Cholesterol levels. Different levels for
 HDL might be Low and High while for the guidelines for LDL might be to think of Borderline
 ranges.
-\paragraph{}
-{\bf Exercise} Develop functions to calculate total cholesterol given HDL and the triglyceride level. \href{http:/www.wikipedia.org}{Wikepedia} is a good reference for the relevant metrics.
-\end{framed}
+
+\paragraph{Custom functions}
+Develop functions to calculate total cholesterol given HDL and the triglyceride level. 
+\href{http:/www.wikipedia.org}{Wikepedia} is a good reference for the relevant metrics.
+
+
+
