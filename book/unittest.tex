@@ -7,42 +7,75 @@ The importance of unit testing in the development of large and complex applicati
 can hardly be over emphasized. Scientific and engineering applications
 in particular have to incorporate unit testing in the development life cycle.
 
-\subsection{AUnit}
+\paragraph{AUnit}
 
 Based on the JUnit framework for Java and other such frameworks, AUnit is one of several
 unit testing frameworks. Though this is not part of the Ada language specifications,
 AUnit is likely to be installed (or easily installed) on most common development platforms.
 
-\section{Predefined library for Complex Numbers}
+\section{Unit testing Complex Numbers}
 
 In order to illustrate the unit testing infrastructure, we explore the predefined
 package Ada.Numerics.Complex\_Types. Complex numbers are a composite data type based
 on the fundamental data types supported by Ada by means of language specified packages.
 
-\subsection{Unit Testing Complex Numbers}
-
 Unit tests for the package Ada.Numerics.Complex\_Types are defined in the package complex\_tests.
-In the following specification, line defines a new test case data type Complex_Test. This is
+In the following specification, line defines a new test case data type Complex\_Test. This is
 a type derived from the base type Test\_Case. This is the first time we run into
 object orientation, dispatching and other such notions as implemented in Ada. Later
 chapters will discuss these in some detail. At this stage suffice it to note that
 Register\_Tests and Name are procedure and function that are required to be defined for
 each Test\_Case.
 
-\paragraph{}
 Lines 10 - 12 define the functions that are specific to the task at hand ie testing
 the package Ada.Numerics.Complex\_Types.
 
 \lstinputlisting[language=Ada,caption=Specification of complex\_tests]{complex_tests.ads.txt}
 
-\paragraph{}
 Reviewing the implementation of the package, line 12 starts the implementation of
 the procedure Register\_Tests which registers the 3 test routines in the lines
 15 - 17. Implementation of the function Name is pretty straightforward.
 
-\paragraph{}
+
 Each test routine tests a distinct feature of the package comparing expected results
 and the actual results. If they do not match then the Assert procedure prints
 an appropriate message and the test case concludes.
 
+\begin{landscape}
 \lstinputlisting[language=Ada,caption=Implementation of complex\_tests]{complex_tests.adb.txt}
+\end{landscape}
+
+\section{Test suite}
+
+One or more test cases can be combined to form a test suite. In the body of the suite listed below,
+line 4 declares an object of the type complex\_test encountered earlier. Lines 9 and 10 registers the test
+case in the test suite after registering the test steps by invoking the Register\_Tests procedure.
+\lstinputlisting[caption=Test suite body]{complex_suite.adb.txt}
+
+\paragraph{}
+
+At this stage the test suite is complete and is ready for invocation. The main program complex\_unit\_test
+listed below, establishes a runner in line 8 and a reporter in line 9. Line 11 sets the series in motion
+and the unit tests get called and the results reported through the reporter.
+
+\paragraph{Reporting the results}
+In the above example, the reporter is a Text\_Reporter. Other forms of reports e.g. in xml or JSON can be
+visualized and indeed the framework supports an xml reporter.
+
+\lstinputlisting[caption=Unit Test Driver]{complex_unit_test.adb.txt}
+
+\begin{landscape}
+\lstinputlisting[caption=Execution log]{complex_unit_test.log}
+\end{landscape}
+
+\section{Exercises}
+
+\paragraph{Investigate the Unit Test failure}
+Investigate the failure reported in the unit test and fix
+
+\paragraph{Add a test case}
+Add another test case Complex\_Arithmetic\_Test to test the basic arithmetic functions
+of complex variables and incorporate in the test suite.
+
+\paragraph{Convert to xml reports}
+Convert the unit test to generate xml report instead of just a text report.
