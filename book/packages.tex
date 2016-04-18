@@ -110,25 +110,6 @@ The algorithm itself for minmax appears to be different from the more obvious si
 It is completely valid to replace this implementation with a simpler or a faster
 more complex algorithm.
 
-\begin{framed}
-{\bf Exercise} Replace the minmax algorithm with a simpler implementation reducing the number of
-lines of code.
-\end{framed}
-
-\begin{framed}
-{\bf Exercise} Add a function to return the median of the array.
-\end{framed}
-
-\begin {framed}
-{\bf Exercise} Add a procedure to the package and modify the test program to use and print the results to the following specification:
-\begin{verbatim}
-   type histogram_type is array (integer range <>) of integer ;
-   -- computes the histogram of the samples
-   -- the dimensions of the argument bins specify the bin size
-   procedure histogram( samples : samples_type ;
-                        bins : out histogram_type ) ;
-\end{verbatim}
-\end{framed}
 
 \section{SubPackages}
 A package like statistics can potentially be the root of a family of packages.
@@ -169,8 +150,36 @@ the visibility of all the functions and procedures of the parent package in the 
 
 \lstinputlisting[language=Ada,caption=Body of dependance]{statistics-dependance.adb.txt}
 
-\begin{framed}
-{\bf Exercise} The examples for this chapter includes a subpackage statistics.random. Add functions to this package to generate random numbers in different distributions e.g. Normal and chi.
-\end{framed}
 
 \lstinputlisting[language=Ada,caption=Specification of subpackage random]{statistics-random.ads.txt}
+
+\section{Exercises}
+
+
+\paragraph{Different implementation}
+
+Replace the minmax algorithm with a simpler implementation reducing the number of
+lines of code.
+
+\paragraph{Median} 
+Add a function to return the median of the array.
+
+
+\paragraph{Histogram}
+Add a procedure to the package and modify the test program to use and print 
+the results to the following specification:
+\begin{verbatim}
+   type histogram_type is array (integer range <>) of integer ;
+   -- computes the histogram of the samples
+   -- the dimensions of the argument bins specify the bin size
+   procedure histogram( samples : samples_type ;
+                        bins : out histogram_type ) ;
+\end{verbatim}
+
+\paragraph{Randome variables - normal distribution}
+The examples for this chapter includes a subpackage statistics.random. 
+Add functions to this package to generate random numbers in different 
+distributions e.g. Normal and chi.
+
+
+
