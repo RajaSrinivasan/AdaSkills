@@ -64,10 +64,10 @@ package body complex_tests is
         AUnit.Assertions.Assert(
            Ada.Numerics.Complex_Types.Modulus(C3) < EPSILON and
            Ada.Numerics.Complex_Types.Argument(C3)  < EPSILON
-         , "Polar representation of 1.0 + j");
---        AUnit.Assertions.Assert(
---           C1 = C2
---         , "Polar representation of 1.0 + j");
+         , "Polar representation of 1.0 + j. difference < EPSILON");
+        AUnit.Assertions.Assert(
+           C1 = C2
+         , "Polar representation of 1.0 + j; Equality");
     end Test_Polar ;
 
 end complex_tests ;
