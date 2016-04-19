@@ -6,7 +6,7 @@ In the good old tradition of K\&R we will commence our exploration with a hello 
 packages Ada.Text\_Io, Ada.Float\_Text\_Io and Ada.Numerics comprise the predefined language environment in this program.
 
 
-\lstinputlisting[language=Ada, caption=hello.adb]{hello.adb.txt}
+\lstinputlisting[language=Ada, caption=Program hello]{hello.adb.txt}
 
 
 Line 11 in this program outputs the constant $\pi$ converted to the data type float. The constant $\pi$ is defined in the package Ada.Numerics. The constant as defined does not have a specific data type - hence the conversion to float. If your application needs a higher precision, an appropriate data type might be long\_float or long\_long\_float. In a later section we will explore the attributes of higher precision data types.
@@ -19,9 +19,21 @@ When executed the above program produces the following output on my Ubuntu syste
 
 \lstinputlisting[caption="hello output"]{hello.log}
 
-\begin{framed}
-{\bf Exercise} Convert the above program to display $\pi$ and e to higher precisions.
-\end{framed}
+\section{Higher precision data types}
+
+The program hello converted the predefined constants Ada.Numerics.pi to float. If your domain requires a larger range and/or precision than
+float provides, then long\_float could be the solution. However potentially these data types may differ based on the platform. Program
+hello\_attribs illustrates some of the language defined attributes to understand the platform dependencies. Choice of data types could have
+a significant performance implications - memory footprint as well as computation time. 
+
+\lstinputlisting[language=Ada, caption=Program hello\_attribs]{hello_attribs.adb.txt}
+
+On my Ubuntu virtual machine, hello\_attribs generates the following output:
+
+\lstinputlisting[caption=hello\_attribs output]{hello_attribs.log}
+
+As the log indicates Long\_float uses 64 bits for storage and values that can be safely be represented as long\_float range
+from -1.79769313486232E+308 to 1.79769313486232E+308.
 
 \section{Mathematical Functions}
 The package Ada.Numerics encountered earlier is the root of a comprehensive tree of packages.
@@ -81,8 +93,13 @@ Lines 30, 33 etc illustrates the expressive power of Ada even further. Since the
 Lines 21 and 24 introduce new keywords and syntax namely 'First and 'Last. These are language
 defined attributes applied to data types for example HyperGlycemic\_Glucose\_Type. As the keyword suggests, the Last attribute provides the highest value that is of the specified data type. Attribute Range in the line 30 refers not to a single value but the range.
 
-
 \section{Exercises}
+
+\paragraph{Higher precision}
+Convert the above program to display $\pi$ and e to higher precisions.
+
+\paragraph{Attributes}
+Compare the attributes of the float, long\_float and long\_long\_float data types for your implementation.
 
 \paragraph{Trigonometric functions}
 Generate a table of Sin, Cos and Tan functions for integral angles 1 to 90.

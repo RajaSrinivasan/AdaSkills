@@ -1,5 +1,6 @@
 project hello is
 
     for Source_Dirs use (".") ;
-    for Main use ("hello.adb") ;
+    for Main use ("hello.adb" , "hello_attribs.adb") ;
+
 end hello ;
