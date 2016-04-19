@@ -11,6 +11,6 @@ list: all
 
 clean:
 	gprclean -P complex_unit_test
-	rm *.txt
-	rm *.log
+	rm -f *.txt
+	rm -f *.log
 
