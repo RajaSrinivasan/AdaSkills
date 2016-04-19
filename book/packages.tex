@@ -30,12 +30,18 @@ As noted above, the functions return only one value each.
 
 \paragraph{Private parts}
 
-Line 35 introduces a section of the package which documents one function but
-potentially could declare new data types, procedures and so on.
-Though they are in the specification, these are not
-available as services to the users of the package. T
-hese may be convenience functions used in
-the implementation of the package as is the case in this package.
+Line 35 introduces a private section of the package. The declarations of types, functions, procedures
+etc in a private section of the package are usable in the body of the package or any of the children
+of the package but not by the users. This is a form of information hiding whereby the users of the package
+are not bound strongly to the implementation details. Changes in the private section can only affect the
+body and leaves the users unaffected.
+
+\paragraph{}
+
+In our example, the private section defines a function to compute central\_moment which in turn is used
+in computing Skewness and Kurtosis. Skewness for example uses the 3rd order central\_moment but then it
+normalizes the moment. Similarly Kurtosis also uses this private function but has to apply a further
+computation.
 
 \paragraph{Argument data types}
 
@@ -48,7 +54,7 @@ with these situations.
 
 \lstinputlisting[language=Ada,caption=Statistics specification]{statistics.ads.txt}
 
-\section{Test Program}
+\section{Using the package}
 
 Since the specification is the contract with a user,
 we now turn our attention to the usage of the package statistics. At this stage
@@ -150,6 +156,10 @@ the visibility of all the functions and procedures of the parent package in the 
 
 \lstinputlisting[language=Ada,caption=Body of dependance]{statistics-dependance.adb.txt}
 
+The package statistics.random listed below is another subpackage of statistics. Unlike the package
+dependance however, there is no reference to any new data types or procedures defined in the parent.
+The goal is just to establish a namespace and collect all functionality related to statistics in this
+tree.
 
 \lstinputlisting[language=Ada,caption=Specification of subpackage random]{statistics-random.ads.txt}
 
