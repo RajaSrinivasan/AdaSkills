@@ -1,4 +1,5 @@
 project datastruct is
     for Source_Dirs use (".","../packages") ;
+    for Object_Dir use "../build" ;
     for Main use ("markov.adb", "testfoods.adb");
 end datastruct ;

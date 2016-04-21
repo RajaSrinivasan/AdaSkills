@@ -3,8 +3,9 @@ BODIES := $(wildcard *.adb)
 LISTINGS := $(SPECS:%.ads=%.ads.lis) $(BODIES:%.adb=%.adb.lis)
 EXECS=markov testfoods
 LOGS= $(addsuffix .log,$(EXECS))
+EXECDIR=../build
 all:
-	gprbuild -P datastruct
+	gprbuild -p -P datastruct
 
 clean:
 	gprclean -P datastruct
@@ -17,8 +18,8 @@ clean:
 	lister $(<) > $(@)
 
 %.log :
-	./$(basename $(@)) > $(@)
+	$(EXECDIR)/$(basename $(@)) > $(@)
 
-list: $(LISTINGS) $(LOGS)
-	ls $(LOGS)
+list: all $(LISTINGS) $(LOGS)
+
 
