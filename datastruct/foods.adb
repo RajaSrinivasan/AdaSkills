@@ -14,7 +14,8 @@ package body foods is
    end "=" ;
 
    procedure AddItem( meal : in out foods_pkg.Vector ;
-                          item_name : string ) is
+                          item_name : string ;
+                     servings : float := 1.0 ) is
       use foods_pkg ;
       ptr : foods_pkg.Cursor ;
       item : food_item_type ;
@@ -26,8 +27,8 @@ package body foods is
          raise Program_Error ;
       end if ;
       item := foods_pkg.Element(ptr) ;
-      -- item.calories := 1.0 * item.calories ;
-      item.carbs := 1.0 * item.carbs ;
+      item.calories := calories_type(servings) * item.calories ;
+      item.carbs := carb_content_type(servings) * item.carbs ;
       foods_pkg.append( meal , item ) ;
    end AddItem ;
 

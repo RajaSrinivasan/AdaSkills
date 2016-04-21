@@ -26,8 +26,8 @@ package foods is
    function Create_Meal( max_items : integer := 4 )
                         return foods_pkg.Vector ;
    procedure AddItem( meal : in out foods_pkg.Vector ;
-                      item_name : string );
-
+                      item_name : string ;
+                      servings : float := 1.0 ) ;
    function Calories( meal : foods_pkg.Vector ) return calories_type ;
    function Carbs( meal : foods_pkg.Vector ) return carb_content_type ;
 
