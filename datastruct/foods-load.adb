@@ -2,7 +2,7 @@ with Ada.Text_Io ; use Ada.Text_Io ;
 with Ada.Integer_Text_Io; Use Ada.Integer_Text_Io ;
 
 separate ( foods )
-procedure Load(filename : string := "food_database.txt") is
+procedure Load(filename : string := "food_database.dat") is
    use Ada.Strings.Unbounded ;
    food_db : file_type ;
 

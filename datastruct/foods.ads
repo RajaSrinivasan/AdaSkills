@@ -36,6 +36,6 @@ package foods is
 
 private
    foods_database : foods_pkg.Vector ;
-   procedure Load (filename : string := "food_database.txt") ;
+   procedure Load (filename : string := "food_database.dat") ;
    procedure show( item : food_item_type ) ;
 end foods ;

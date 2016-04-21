@@ -25,7 +25,7 @@ procedure markov is
       persons := next_cycle ;
    end cycle ;
 begin
-   statistics.probability.load( "tmatrix.txt" , transitions ) ;
+   statistics.probability.load( "tmatrix.dat" , transitions ) ;
    statistics.probability.show( transitions ) ;
    for cyc in 1..20
    loop

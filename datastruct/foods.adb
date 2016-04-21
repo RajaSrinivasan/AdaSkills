@@ -54,7 +54,7 @@ package body foods is
       return carbs ;
    end Carbs ;
 
-   procedure Load(filename : string := "food_database.txt") is separate ;
+   procedure Load(filename : string := "food_database.dat") is separate ;
 
    package carbs_io is new Ada.Text_IO.Fixed_IO( Carb_Content_Type ) ;
    use carbs_io ;
