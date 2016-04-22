@@ -1,0 +1,213 @@
+\chapter{Data Structures}
+In this chapter we explore further ways of thinking about data items and organizing them.
+Along the way we review more of the predefined language packages.
+
+\section{Matrices}
+
+The subpackage probability below introduces the declaration of a
+matrix in lines
+3 - 5. The two indices are each in the range 0..n where n is the natural'last.
+Each element of this array is of type probability\_type declared in line 2.
+
+\paragraph{}
+Line 8 declares the procedure load which presumably loads the data from a file
+supplied to create a transition matrix.
+Since the transition matrix type specifies only that the indices are natural numbers,
+the exact ranges of these indices
+are determined by the user package. In other words, the procedure load should
+be able to handle any size of matrix.
+
+\lstinputlisting[language=Ada,caption=Probability Specification]{statistics-probability.ads.txt}
+
+\paragraph{}
+The program markov below is the user of the probability package.
+Line 7 declares a transition matrix with the limits being 1..num\_states.
+num\_states being a variable suggests correctly that the array limits can
+be variables - as long they have appropriate values at the time
+the declaration of the array
+is encountered.
+\paragraph{}
+Lines 9 \& 10 declare and initialize a vector of persons with a count for each
+of the 3 states.
+\paragraph{}
+Line 26 relies on the load procedure to fill up the transition matrix from the
+file tmatrix.txt. It is the user's responsibility to ensure that the file has
+data items matching the matrix. Similarly the data items may be expected to be
+compatible with the probability\_type - the data type of the matrix elements.
+\paragraph{}
+Lines 9 \& 10 declare an array to store the number of persons presumably in one of 3 states.
+\lstinputlisting[language=Ada,caption=Markov chain application]{../ch4/markov.adb}
+\lstinputlisting[caption=Sample tmatrix.txt]{../ch4/tmatrix.txt}
+
+\subsection{Internal procedures}
+We encountered procedures being part of packages in the previous chapter.
+Lines 12 - 24 here declare a local procedure. The procedure is invoked in
+line 30. Since the procedure has no parameters, the invocation requires only
+the name.
+\paragraph{}
+Line 31 introduces the rem operator to identify even numbers.
+
+\begin{framed}
+{\bf Exercise} Modify the above program for persons' drink preference - water, soft drink, fruit juice and milk.
+Prepare a potential transition matrix whereby every day persons change their
+drink predictably depending on their previous days' drink order and
+investigate the number of cycles before the preferences converge.
+\end{framed}
+
+\begin{framed}
+{\bf Exercise} At run time, how many iterations does it require for the transitions
+to converge? Transitions are said to converge when the number of persons in each state does not change each cycle.
+Upon convergence do the number of persons add up to the expected number? What could be the source of this error? Correct this program for this problem.
+\end{framed}
+
+\subsection{Matrix Attributes}
+The package body below illustrates several nifty features
+The procedure load starts at line 32. It is expected to read the input file
+identified by filename and fill up the elements of mat. Note that the dimensions
+of mat are not passed in explicitly.
+\paragraph{}
+Line 38 and 39 query the Ada runtime for the dimensions of mat. Since mat is
+2 dimensional 'first(1) returns the low limit of the first index. Similarly 'first(2) returns the low limit of the second index. Analogously line 44 obtains
+the upper limit of the second index. Other such attributes like 'range can also
+be used. This allows the user program to decide the appropriate ranges. C programmers might be comfortable using 0..n-1 while fortran programmers might prefer
+to think in terms of 1..n - both of which are supported.
+
+\lstinputlisting[language=Ada,caption=Probability Body]{../ch4/statistics-probability.adb}
+
+
+\subsection{Package Instantiation}
+Line 4 in the body above creates a new package or instantiates a library package in this case Ada.Text\_Io.Float\_Io
+but customized for the probability\_type. This is required since probability\_type has been created as a new
+data type albeit based on the float data type. This package Probability\_Text\_Io then can read values
+that can only be of probability\_type from text files.
+\paragraph{}
+What happens when an item read from a file fails to meet the conditions of the appropriate type e.g. 12.0 in this case?
+We can expect such a condition to be handled by raising an exception.
+
+\subsection{Text File Input}
+The packages Ada.Text\_Io and its subpackages collectively support reading
+from text files. The text file is opened in line 17 and closed in line 50.
+Line 40 illustrates an important function End\_Of\_File which returns whether the end of file marker has been reached or not. Line 42 retrieves an item from the input file.
+Line 42 also illustrates the named association of parameters. In line 37 where there were 3 parameters, without a named association, we took advantage of the ordered association. The first argument is a file, the third the file name and so on.
+\paragraph{}
+Since the get in line 42 attempts to retrieve a probability value, it requires a customized package for probability\_type.
+We created just such a package in line 4. Also since line 5 includes a use clause, line 42 did not have to explicitly
+state the origin of the procedure. Without the use clause of course, we can use the complete reference
+Probability\_Text\_Io.get.
+\paragraph{}
+Similarly line 58 where the probability value is being displayed using the put procedure, the complete reference
+Probability\_Text\_Io.put could have been used instead of the use clause in line 5.
+
+\begin{framed}
+{\bf Exercise} The robustness of the load procedure is highly questionable. Among the errors that are not handled
+adequately are if the file does not contain the required number of items (or more items than required). While
+the procedure functions correctly if the items all conform to the probability\_type, what happens if this is not
+the case? Improve the implementation and test again with the same data file.
+\end{framed}
+
+
+\section{Records}
+
+The record data structure supports a heterogeneous collection named items. The
+specification of the foods package below declares a record in lines 12 - 18.
+The name is food\_item\_type and it contains the components name, carbs, calories
+and glycemic\_index\_type. Each of the components of course is of a different
+data type, name being of a predefined data type Unbounded\_String from
+Ada.Strings.Unbounded while the data types of other components are declared
+locally in lines 7 - 10.
+
+\subsection{Fixed Point}
+Line 7 declaring carb\_content\_type introduces a new fundamental data type
+whereby numbers are not continuous but discrete with a delta of 0.1.
+This means that 0.1 is the minimum difference between any two variables of this data type.
+The range specification says the values may be between 0.0 and 250.0. In this
+data type, there only 10 unique numbers between 0.0 and 0.9 as well as between 249.1 and 250.0.
+\paragraph{}
+Though fixed point types do support decimals eg. delta of 0.0001 for example,
+there is still a limited set of discrete values which are valid. Most measurements
+of physical quantities will be appropriate applications for this data type.
+
+\subsection{Containers}
+Though the arrays, matrices and the record structure are a good set of
+building blocks, the language provides a much richer set of containers to support
+a variety of ways of organizing the data. Line 22 in the specification creates
+a package foods\_pkg through a familiar process of instantiation. In this case
+the resulting package supports another form of arrays namely Vector. Vectors
+with an index range of items\_in\_database\_type and each item being of the
+type food\_item\_type is created by this instantiation.
+\paragraph{}
+One of the parameters supplied in this instantiation is the operator or a function
+``='' for comparing two items. Of course, in this case it refers to the function declared
+in line 20.
+\paragraph{}
+Line 38 declares a variable of the data type Vector created above.
+The variable foods\_database being private is not accessible to any users of this
+package. It is populated by loading the data from an external file by the
+function declared in line 39 also private.
+\paragraph{}
+Function Create\_Meal declared in line 26 is however accessible to users of this
+package. As indicated, the vectors can be of any length to be specified by
+the user.
+\paragraph{}
+Once created the meal items can be updated - (indicated by in out), by the
+procedure AddItem.
+\subsection{Overloading}
+The package also declares 3 different procedures called show in lines 34, 35
+and 40. Though they share the same name, each has a different argument list
+one of them with no arguments at all and the other 2 with distinct argument types.
+This technique called overloading can be extended to functions as well
+whereby functions can share the same name and argument list but differ in just
+the return type and still be distinct.
+In a way operators like ``='' are the ultimate in overloading since the same
+symbol is used for the comparison of variables of any data type.
+\lstinputlisting[language=Ada,caption=Foods Database Specification]{../ch4/foods.ads}
+\lstinputlisting[language=Ada,caption=User of foods]{../ch4/testfoods.adb}
+
+\begin{framed}
+{\bf Exercise}
+Enhance the food database to contain the protein and fat content as well.
+\end{framed}
+
+
+\subsection{Separate files}
+The packages we have encountered so far had bodies in a single file. In large packages this may become
+impractical. The body of the foods package below illustrates how this could become more manageable. Line 57
+declares the body of the procedure Load but indicates it is in a separate file. (The exact file naming is
+very much dependent on the compiler you are using.)
+\paragraph{}
+Lines 4 and 5 of the Load procedure illustrates how the separate file is related to the package body.
+
+\paragraph{Elaboration} - Lines 84 - 86 illustrate the notion of package elaboration. We can think
+of the package requiring initializations which take place during this process. In this case, in line 85
+the procedure Load is invoked to load the foods database from the file.
+
+\subsection{Visitor pattern}
+Line 35 commences the implementation of Calories illustrating the significant advantage of using the
+Vector instead of arrays of our own definition. Line 42 applies the procedure Update\_Calories to
+each element of the container meal. In this case the the procedure simply updates the total caloric
+value of each item. Line 37 indicates that a Cursor is supplied as an argument using which the
+element corresponding to that cursor can be retrieved as in line 39 for obtaining further details.
+All the housekeeping with respect to the indices and their limits and so on are handled by the Iterate
+procedure.
+
+\lstinputlisting[language=Ada,caption=Foods Database Body]{../ch4/foods.adb}
+
+\begin{framed}
+{\bf Exercise} A person enjoys several meals a day. Add an appropriate support to maintain a daily meal. Provide an end of day procedure that provides a summary of calories, proteins and carbs consumed over the day.
+\end{framed}
+
+
+\lstinputlisting[language=Ada,caption=Separate procedure Load]{../ch4/foods-load.adb}
+
+\begin{framed}
+{\bf Exercise} Obtain and study the complete specification of the predefined package Ada.Strings.Unbounded which is used in this package. Modify the package so that blanks in food item names is not significant.
+For example ``Orange Juice'' and ``OrangeJuice'' should be treated the same while adding items to
+a meal.
+\end{framed}
+
+\begin{framed}
+{\bf Exercise} The foods\_database is maintained in the same order in which it is in the input file.
+Finding items in this might take a long time - particularly as the number of items in the database grows
+the time required to add a new item to the meal is going to be higher. Investigate other language defined
+containers which might help with this problem.
+\end{framed}
