@@ -52,7 +52,7 @@ type which then is specific to this package. Arguments to the functions in this 
 of this array type and not any other array type. Later chapters will discuss ways of dealing
 with these situations.
 
-\lstinputlisting[language=Ada,caption=Statistics specification]{statistics.ads.txt}
+\lstinputlisting[language=Ada,caption=Statistics specification]{statistics.ads.lis}
 
 \section{Using the package}
 
@@ -75,7 +75,7 @@ to generate an array of uniformly distributed random numbers.
 Line 30 invokes the procedure to get the minimum and maximum of the array Heights.
 Lines 36, 40, 48 and 52 invoke functions in the same package each returning a value.
 
-\lstinputlisting[language=Ada,caption=Test Program 1]{test1.adb.txt}
+\lstinputlisting[language=Ada,caption=Test Program 1]{test1.adb.lis}
 \lstinputlisting[caption=Sample Output of test1]{test1.log}
 
 \section{Implementation or Body}
@@ -94,7 +94,7 @@ provide the test program producing hopefully identical results albeit with diffe
 As long as the implementations conform to the specification in syntax and semantics,
 the program can meet its goals.
 
-\lstinputlisting[language=Ada,lastline=40, caption=Statistics implementation]{statistics.adb.txt}
+\lstinputlisting[language=Ada,lastline=40, caption=Statistics implementation]{statistics.adb.lis}
 
 Line 11 indicates that this is the package body or the implementation of the package.
 \paragraph{}
@@ -127,7 +127,7 @@ functions and procedures.
 Line 2 declares a function. Its parameters are of a data type defined in the
 root package namely statistics. Because this is a subpackage, all the declarations
 of the parent package are automatically inherited.
-\lstinputlisting[language=Ada,caption=SubPackage Dependance]{statistics-dependance.ads.txt}
+\lstinputlisting[language=Ada,caption=SubPackage Dependance]{statistics-dependance.ads.lis}
 
 \paragraph{}
 Line 5 of the following test program includes the above subpackage in its environment.
@@ -141,7 +141,7 @@ parent package.
 \paragraph{}
 Line 33 generates uniformly
 distributed random numbers which is used to make up the test data.
-\lstinputlisting[language=Ada,caption=Dependance test program]{test2.adb.txt}
+\lstinputlisting[language=Ada,caption=Dependance test program]{test2.adb.lis}
 
 \paragraph{Error handling}
 The body listed below introduces in line 13 a possible way to handle errors. In this statement,
@@ -154,14 +154,14 @@ chapters will introduce custom defined exceptions. Handling exceptions will also
 Also of interest to note the lines 15 and 16 illustrating
 the visibility of all the functions and procedures of the parent package in the subpackage.
 
-\lstinputlisting[language=Ada,caption=Body of dependance]{statistics-dependance.adb.txt}
+\lstinputlisting[language=Ada,caption=Body of dependance]{statistics-dependance.adb.lis}
 
 The package statistics.random listed below is another subpackage of statistics. Unlike the package
 dependance however, there is no reference to any new data types or procedures defined in the parent.
 The goal is just to establish a namespace and collect all functionality related to statistics in this
 tree.
 
-\lstinputlisting[language=Ada,caption=Specification of subpackage random]{statistics-random.ads.txt}
+\lstinputlisting[language=Ada,caption=Specification of subpackage random]{statistics-random.ads.lis}
 
 \section{Exercises}
 

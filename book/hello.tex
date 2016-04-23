@@ -6,7 +6,7 @@ In the good old tradition of K\&R we will commence our exploration with a hello 
 packages Ada.Text\_Io, Ada.Float\_Text\_Io and Ada.Numerics comprise the predefined language environment in this program.
 
 
-\lstinputlisting[language=Ada, caption=Program hello]{hello.adb.txt}
+\lstinputlisting[language=Ada, caption=Program hello]{hello.adb.lis}
 
 
 Line 11 in this program outputs the constant $\pi$ converted to the data type float. The constant $\pi$ is defined in the package Ada.Numerics. The constant as defined does not have a specific data type - hence the conversion to float. If your application needs a higher precision, an appropriate data type might be long\_float or long\_long\_float. In a later section we will explore the attributes of higher precision data types.
@@ -26,7 +26,7 @@ float provides, then long\_float could be the solution. However potentially thes
 hello\_attribs illustrates some of the language defined attributes to understand the platform dependencies. Choice of data types could have
 a significant performance implications - memory footprint as well as computation time. 
 
-\lstinputlisting[language=Ada, caption=Program hello\_attribs]{hello_attribs.adb.txt}
+\lstinputlisting[language=Ada, caption=Program hello\_attribs]{hello_attribs.adb.lis}
 
 On my Ubuntu virtual machine, hello\_attribs generates the following output:
 
@@ -41,7 +41,7 @@ The program table listed here illustrates the application of several of the func
 by this predefined language environment.
 
 \begin{landscape}
-\lstinputlisting[language=Ada, caption=table.adb]{table.adb.txt}
+\lstinputlisting[language=Ada, caption=table.adb]{table.adb.lis}
 \end{landscape}
 
 
@@ -73,7 +73,7 @@ Real life applications of course manipulate/deal with many different kinds of qu
 The program blood\_chem below illustrates some key features.
 
 \begin{landscape}
-\lstinputlisting[language=Ada, caption=blood\_chem.adb]{blood_chem.adb.txt}
+\lstinputlisting[language=Ada, caption=blood\_chem.adb]{blood_chem.adb.lis}
 \end{landscape}
 
 

@@ -30,7 +30,7 @@ each Test\_Case.
 Lines 10 - 12 define the functions that are specific to the task at hand ie testing
 the package Ada.Numerics.Complex\_Types.
 
-\lstinputlisting[language=Ada,caption=Specification of complex\_tests]{complex_tests.ads.txt}
+\lstinputlisting[language=Ada,caption=Specification of complex\_tests]{complex_tests.ads.lis}
 
 Reviewing the implementation of the package, line 12 starts the implementation of
 the procedure Register\_Tests which registers the 3 test routines in the lines
@@ -42,7 +42,7 @@ and the actual results. If they do not match then the Assert procedure prints
 an appropriate message and the test case concludes.
 
 \begin{landscape}
-\lstinputlisting[language=Ada,caption=Implementation of complex\_tests]{complex_tests.adb.txt}
+\lstinputlisting[language=Ada,caption=Implementation of complex\_tests]{complex_tests.adb.lis}
 \end{landscape}
 
 \section{Test suite}
@@ -50,7 +50,7 @@ an appropriate message and the test case concludes.
 One or more test cases can be combined to form a test suite. In the body of the suite listed below,
 line 4 declares an object of the type complex\_test encountered earlier. Lines 9 and 10 registers the test
 case in the test suite after registering the test steps by invoking the Register\_Tests procedure.
-\lstinputlisting[caption=Test suite body]{complex_suite.adb.txt}
+\lstinputlisting[caption=Test suite body]{complex_suite.adb.lis}
 
 \paragraph{}
 
@@ -62,7 +62,7 @@ and the unit tests get called and the results reported through the reporter.
 In the above example, the reporter is a Text\_Reporter. Other forms of reports e.g. in xml or JSON can be
 visualized and indeed the framework supports an xml reporter.
 
-\lstinputlisting[caption=Unit Test Driver]{complex_unit_test.adb.txt}
+\lstinputlisting[caption=Unit Test Driver]{complex_unit_test.adb.lis}
 
 \begin{landscape}
 \lstinputlisting[caption=Execution log]{complex_unit_test.log}

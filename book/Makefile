@@ -15,15 +15,15 @@ clean:
 	rm -f *.toc
 
 hello:
-	cp ../hello/*.txt .
+	cp ../hello/*.lis .
 	cp ../hello/*.log .
 
 packages:
-	cp ../packages/*.txt .
+	cp ../packages/*.lis .
 	cp ../packages/*.log .
 
 unittest:
-	cp ../unittest/*.txt .
+	cp ../unittest/*.lis .
 	cp ../unittest/*.log .
 
 datastruct:

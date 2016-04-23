@@ -1,16 +1,27 @@
+SPECS := $(wildcard *.ads)
+BODIES := $(wildcard *.adb)
+LISTINGS := $(SPECS:%.ads=%.ads.lis) $(BODIES:%.adb=%.adb.lis)
+EXECS=complex_unit_test
+LOGS= $(addsuffix .log,$(EXECS))
+EXECDIR=../build
+
 all:
 	gprbuild -P complex_unit_test
 
-list: all
-	lister complex_tests.ads > complex_tests.ads.txt
-	lister complex_tests.adb > complex_tests.adb.txt
-	lister complex_suite.ads > complex_suite.ads.txt
-	lister complex_suite.adb > complex_suite.adb.txt
-	lister complex_unit_test.adb > complex_unit_test.adb.txt
-	complex_unit_test > complex_unit_test.log
-
 clean:
 	gprclean -P complex_unit_test
-	rm -f *.txt
-	rm -f *.log
+	gprclean -P hello
+
+%.ads.lis : %.ads
+	lister $(<) > $(@)
+%.adb.lis : %.adb
+	lister $(<) > $(@)
+
+%.log : 
+	$(EXECDIR)/$(basename $(@)) > $(@)
+
+list: all $(LISTINGS) $(LOGS)
+
+
+
 
