@@ -5,7 +5,7 @@ all: hello packages unittest datastruct
 	ps2pdf main.ps
 
 clean:
-	rm -f *.txt
+	rm -f *.lis
 	rm -f *.log
 	rm -f *.aux
 	rm -f *.dvi

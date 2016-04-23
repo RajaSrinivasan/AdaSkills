@@ -10,7 +10,7 @@ all:
 
 clean:
 	gprclean -P complex_unit_test
-	gprclean -P hello
+	rm -f $(LISTINGS) $(LOGS)
 
 %.ads.lis : %.ads
 	lister $(<) > $(@)
