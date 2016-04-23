@@ -1,21 +1,23 @@
+SPECS := $(wildcard *.ads)
+BODIES := $(wildcard *.adb)
+LISTINGS := $(SPECS:%.ads=%.ads.lis) $(BODIES:%.adb=%.adb.lis)
+EXECS=hello hello_attribs table
+LOGS= $(addsuffix .log,$(EXECS))
+EXECDIR=../build
+
 all:
 	gprbuild -P hello
-	gprbuild -P table
-	gprbuild -P blood_chem
 
 clean:
 	gprclean -P hello
-	gprclean -P table
-	gprclean -P blood_chem
-	rm -f *.txt
-	rm -f *.log
+	rm -f $(LISTINGS) $(LOGS)
 
-list: all
-	lister hello.adb > hello.adb.txt
-	lister hello_attribs.adb > hello_attribs.adb.txt
-	lister table.adb > table.adb.txt
-	lister blood_chem.adb > blood_chem.adb.txt
-	./hello > hello.log
-	./hello_attribs > hello_attribs.log
-	./table > table.log
-	./blood_chem > blood_chem.log
+%.ads.lis : %.ads
+	lister $(<) > $(@)
+%.adb.lis : %.adb
+	lister $(<) > $(@)
+
+%.log : 
+	$(EXECDIR)/$(basename $(@)) > $(@)
+
+list: all $(LISTINGS) $(LOGS)

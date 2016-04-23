@@ -1,6 +1,7 @@
 project hello is
 
     for Source_Dirs use (".") ;
-    for Main use ("hello.adb" , "hello_attribs.adb") ;
+    for Object_Dir use "../build" ;
+    for Main use ("hello.adb" , "hello_attribs.adb" , "blood_chem.adb" , "table.adb" ) ;
 
 end hello ;

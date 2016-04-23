@@ -9,15 +9,14 @@ all:
 
 clean:
 	gprclean -P datastruct
-	rm -f $(LISTINGS)
-	rm -f *.log
+	rm -f $(LISTINGS) $(LOGS)
 
 %.ads.lis : %.ads
 	lister $(<) > $(@)
 %.adb.lis : %.adb
 	lister $(<) > $(@)
 
-%.log : %
+%.log : 
 	$(EXECDIR)/$(basename $(@)) > $(@)
 
 list: all $(LISTINGS) $(LOGS)
