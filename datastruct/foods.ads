@@ -3,7 +3,7 @@ with Ada.Containers.Vectors ;
 with Ada.Text_IO ;
 
 package foods is
-   verbose : boolean := true ;
+   verbose : boolean := false ;
    type carb_content_type is delta 0.1         -- gms
         range 0.0 .. 250.0 ;
    subtype glycemic_index_type is integer range 1..100 ;  -- Just a number

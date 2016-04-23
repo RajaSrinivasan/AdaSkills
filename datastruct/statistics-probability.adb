@@ -1,9 +1,9 @@
 with Ada.Text_IO ; use Ada.Text_IO ;
 
 package body statistics.probability is
-   package Probability_Text_Io is new Ada.Text_IO.Float_IO( probability_type ) ;
+   package Probability_Text_Io is new 
+     Ada.Text_IO.Float_IO( probability_type ) ;
    use Probability_Text_Io ;
-
    tolerance : constant probability_type := 1.0e-3 ;
    function Valid(mat : transition_matrix_type) return boolean is
       prob : probability_type ;

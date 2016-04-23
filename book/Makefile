@@ -1,4 +1,4 @@
-all: hello packages unittest
+all: hello packages unittest datastruct
 	latex main
 	latex main
 	dvips main
@@ -25,3 +25,8 @@ packages:
 unittest:
 	cp ../unittest/*.txt .
 	cp ../unittest/*.log .
+
+datastruct:
+	cp ../datastruct/*.lis .
+	cp ../datastruct/*.log .
+

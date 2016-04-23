@@ -1,7 +1,7 @@
 SPECS := $(wildcard *.ads)
 BODIES := $(wildcard *.adb)
 LISTINGS := $(SPECS:%.ads=%.ads.lis) $(BODIES:%.adb=%.adb.lis)
-EXECS=markov testfoods
+EXECS=markov foodsdb
 LOGS= $(addsuffix .log,$(EXECS))
 EXECDIR=../build
 all:
