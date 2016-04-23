@@ -37,7 +37,9 @@ begin
             Item_Name(Item_Name_Length) := Char ;
          end if ;
       end loop ;
-      Food_Item.Name := Trim(Item_Name(1..Item_Name_Length)) ,Ada.Strings.Right) ;
+      Food_Item.Name := Trim(
+			       To_Unbounded_String(Item_Name(1..Item_Name_Length))
+			     , Ada.Strings.Right) ;
       -- Now we can read the rest of the items
       -- each just separated by a space
       Get( Food_Db , Food_Item.Carbs ) ;

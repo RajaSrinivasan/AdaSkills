@@ -17,7 +17,7 @@ clean:
 %.adb.lis : %.adb
 	lister $(<) > $(@)
 
-%.log :
+%.log : %
 	$(EXECDIR)/$(basename $(@)) > $(@)
 
 list: all $(LISTINGS) $(LOGS)

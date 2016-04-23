@@ -218,8 +218,8 @@ symbol is used for the comparison of variables of any data type.
 \subsection{Separate files}
 The packages we have encountered so far had bodies in a single file. In large packages this may become
 impractical. The body of the foods package below illustrates how this could become more manageable. Line 57
-declares the body of the procedure Load but indicates it is in a separate file. (The exact file naming is
-very much dependent on the compiler you are using.)
+declares the body of the procedure Load but indicates it is in a separate file. 
+
 \paragraph{}
 Lines 4 and 5 of the Load procedure illustrates how the separate file is related to the package body.
 
@@ -238,7 +238,7 @@ procedure.
 
 \lstinputlisting[language=Ada,caption=Foods Database Body]{foods.adb.lis}
 
-Lin3 57 of the body introduces the keyword separate which indicates that the implementation of
+Line 57 of the body introduces the keyword separate which indicates that the implementation of
 the load procedure is in a separate file as shown below. In packages which have too many
 procedures or functions, it may be appropriate to provide separate files. In this case considering
 the lines of code to implement the load function, being separate improves readability.
@@ -246,7 +246,7 @@ the lines of code to implement the load function, being separate improves readab
 \lstinputlisting[language=Ada,caption=Separate procedure Load]{foods-load.adb.lis}
 
 Line 4 in the above listing specifies that this procedure is the part of the package foods.
-Lines 12 and 13 instantiate the Fixed_Io package for the type Carb_Content_Type which is defined
+Lines 12 and 13 instantiate the Fixed\_Io package for the type Carb\_Content\_Type which is defined
 to be of fixed point datatype.
 
 \paragraph{}
