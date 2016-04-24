@@ -211,9 +211,8 @@ whereby functions can share the same name and argument list but differ in just
 the return type and still be distinct.
 In a way operators like ``='' are the ultimate in overloading since the same
 symbol is used for the comparison of variables of any data type.
-\lstinputlisting[language=Ada,caption=Foods Database Specification]{foods.ads.lis}
-\lstinputlisting[language=Ada,caption=User of foods]{foodsdb.adb.lis}
 
+\lstinputlisting[language=Ada,caption=Foods package Specification]{foods.ads.lis}
 
 \subsection{Separate files}
 The packages we have encountered so far had bodies in a single file. In large packages this may become
@@ -223,7 +222,7 @@ declares the body of the procedure Load but indicates it is in a separate file.
 \paragraph{}
 Lines 4 and 5 of the Load procedure illustrates how the separate file is related to the package body.
 
-\paragraph{Elaboration} - Lines 84 - 86 illustrate the notion of package elaboration. We can think
+\subsection{Elaboration} - Lines 84 - 86 illustrate the notion of package elaboration. We can think
 of the package requiring initializations which take place during this process. In this case, in line 85
 the procedure Load is invoked to load the foods database from the file.
 
@@ -236,8 +235,16 @@ element corresponding to that cursor can be retrieved as in line 39 for obtainin
 All the housekeeping with respect to the indices and their limits and so on are handled by the Iterate
 procedure.
 
-\lstinputlisting[language=Ada,caption=Foods Database Body]{foods.adb.lis}
+\lstinputlisting[language=Ada,caption=Foods package Body]{foods.adb.lis}
 
+\subsection{Package Elaboration}
+
+Line 93 of the package body introduces the concept of the package elaboration. The fragment starting
+with begin till the end is part of the elaboration code - the initialization of the package. This
+fragment will be executed only once in an executable before the main program begins.
+In this example the load procedure is called to populate the foods database.
+
+\subsection{Source code organization}
 Line 57 of the body introduces the keyword separate which indicates that the implementation of
 the load procedure is in a separate file as shown below. In packages which have too many
 procedures or functions, it may be appropriate to provide separate files. In this case considering
@@ -255,6 +262,21 @@ the references to Trim in line 40 or even the implicit conversion of Item\_Name 
 Unbouned\_String datatype. In general most programming standards may dissuade the use
 of the use clause but for language defined library packages, the use clauses may in fact
 improve readability.
+
+\subsection{Attributes}
+
+The program foodsdb listed below is a simplistic user of the package discussed above.
+Starting at line 10 the attributes of the data types declared and objects of those data types
+are printed out. Line 29 for example displays the offset of the field Carbs within the
+record using the Position attribute - in terms of Storage\_Units.
+
+\lstinputlisting[language=Ada,caption=Foods Database user foodsdb]{foodsdb.adb.lis}
+
+\paragraph{}
+The output below clarifies that Carb\_Content\_Type requires 12 bits though since the storage\_unit
+on my system is 8 bits in length, any objects of that type occupy 16 bits. Similarly the entire
+record type requires 224 bits though the objects of that type occupy 256 bits.
+\lstinputlisting[caption=foodsdb output]{foodsdb.log}
 
 \subsection{Exercises}
 

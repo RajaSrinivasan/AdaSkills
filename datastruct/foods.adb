@@ -71,6 +71,9 @@ package body foods is
 
    procedure show is
    begin
+      Put("No of Items in the foods database");
+      Put( Integer(Foods_Pkg.Length( Foods_database )) ) ;
+      New_Line ;
       show( foods_database ) ;
    end show ;
    procedure show( meal : foods_pkg.Vector )  is
@@ -79,6 +82,12 @@ package body foods is
          show(foods_pkg.element( position )) ;
       end show ;
    begin
+      Put("Food Item");
+      Set_Col(37);
+      Put("Carbs");
+      Set_Col(50);
+      Put("Calories");
+      New_Line ;
       foods_pkg.Iterate( meal , show'Access ) ;
    end show ;
 begin

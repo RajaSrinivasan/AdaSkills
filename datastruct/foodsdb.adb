@@ -1,5 +1,50 @@
-with foods ;
+with Ada.Text_IO;         use Ada.Text_IO;
+with Ada.Integer_Text_IO; use Ada.Integer_Text_IO;
+with foods;
 procedure foodsdb is
+   Cc  : foods.carb_content_type;
+   Fi  : foods.food_item_type;
+   Idb : foods.items_in_database_type;
 begin
-   foods.show ;
-end Foodsdb ;
+   Put_Line ("-------------------------------------------");
+   Put ("Carb_Content_Type'Size");
+   Set_Col (30);
+   Put (foods.carb_content_type'Size);
+   New_Line;
+   Put ("Carb_Content Object Size");
+   Set_Col (30);
+   Put (Cc'Size);
+   New_Line;
+
+   Put ("Food_Item_Type'Size");
+   Set_Col (30);
+   Put (foods.food_item_type'Size);
+   New_Line;
+   Put ("Food_Item object Size");
+   Set_Col (30);
+   Put (Fi'Size);
+   New_Line;
+   Put ("fi.Carbs Position");
+   Set_Col (30);
+   Put (Fi.carbs'Position);
+   New_Line;
+   Put ("fi.Calories Position");
+   Set_Col (30);
+   Put (Fi.calories'Position);
+   New_Line;
+   Put ("fi.glycemic_Index position");
+   Set_Col (30);
+   Put (Fi.glycemic_index'Position);
+   New_Line;
+   Put ("Items_In_Database_type'Size");
+   Set_Col (30);
+   Put (foods.items_in_database_type'Size);
+   New_Line;
+   Put ("Items_In_Database Object Size");
+   Set_Col (30);
+   Put (Idb'Size);
+   New_Line;
+   Put_Line ("-------------------------------------------");
+
+   foods.show;
+end foodsdb;
