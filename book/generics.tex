@@ -1,4 +1,60 @@
 \chapter{Generics}
 
-\section{Excercises}
-\includegraphics{../generics/generics_plot.png}}
+\section{Projectlet integrate}
+
+This projectlet develops a package to integrate any function using the Newton Coates and in particular
+the Simpsons rule. This implementation will illustrate two extremely elegant and powerful features
+of Ada - the generics and function or procedure access. In the chapter on data structures,
+we had a brief encounter with the procedure access in the Visitor pattern.
+
+\subsection{Generic Package Specification}
+The specification for the package integrate is similar to any other package specification encountered
+earlier except for the instantiation parameters as specified in line 2 below. The package is parametrized
+by a data type the only condition being that it is a floating point data type - as indicated by
+``digits <>''. Thus the Real\_T could be float or long\_float or long\_long\_float or any other
+restrictive type derived from any of these.
+
+The package itself is only ``generic'' meaning this cannot be used directly till a real package
+is created by instantiating it with a valid data type.
+
+\paragraph{Function access}
+Lines 4 and 5 of the specification declare a new data type for referring to the integrand. Each of the
+integrators accept an integrand argument.
+
+\lstinputlisting[caption=Package Specification]{integrate.ads.lis}
+
+The instantiation below creates a package integrate that can then take float arguments.
+
+\lstinputlisting[caption=Package Instantiation]{float_integrate.ads.lis}
+
+\subsection{Package user}
+As recommended in the chapter on unit tests we develop the unit test framework for the
+integrator package. The unit test illustrates the application of the package in lines 37 - 39.
+Essentially the function f1 is integrated from -$\pi$/4 to $\pi$/4. The function itself is
+plotted as shown. The analytical solution of this integration can be found to be $\sqrt{2}$.
+The assertion in lines 45 - 46 confirms that the integrator does indeed yield a value
+within a margin of 0.0001.
+
+\lstinputlisting[caption=Unit test for the integrator]{integrate_tests.adb.lis}
+
+\begin{figure}
+\caption{Plot of $\cos(x)+sqrt{1+x^2}*sin^3(x)*cos^3(x)$}
+\includegraphics[width=12cm]{../generics/generics_plot.eps}
+\end{figure}
+
+\subsection{Generic package body}
+
+The body of a generic body does not seem any different from any other package body.
+No assumptions are made about the data type Real\_T so all local temporary variables
+are declared as Real\_T as in lines 5 - 11. The impelementation does not also know
+anything about the integrand except that it is a function returning a value of the
+same data type Real\_T as its argument - in other words having the signature 
+specified in line 5 of the package specification.
+
+\paragraph{}
+The integrand is invoked in lines 13 - 15 for different values and finally the
+result is estimated in line 17.
+
+\lstinputlisting[caption=Package Instantiation]{float_integrate.ads.lis}
+
+\section{Exercises}

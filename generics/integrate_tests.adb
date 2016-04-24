@@ -2,35 +2,35 @@
 with Ada.Text_Io ; use Ada.Text_Io ;
 with Ada.Complex_Text_Io ;
 with Ada.Float_Text_Io ; use Ada.Float_Text_Io ;
-with Ada.Numerics.Elementary_Functions ;
+with Ada.Numerics.Elementary_Functions ; use Ada.Numerics.Elementary_Functions ;
 
 with AUnit.Assertions ; use AUnit.Assertions ;
 with float_integrate ;
 
 package body integrate_tests is  -- [template/$]
 
-    procedure Register_Tests( T : in out integrate_Test ) is   -- [template/$]
+   procedure Register_Tests( T : in out integrate_Test ) is
        use AUnit.Test_Cases.Registration ;
     begin
-        Register_Routine( T , Test_integrate'access , "integrate Test") ; -- [template/$]
+       Register_Routine( T , Test_integrate'access , "integrate Test") ;
     end Register_Tests ;
 
-    function Name( T : integrate_Test ) return Message_String is   -- [template/$]
+    function Name( T : integrate_Test ) return Message_String is
     begin
-        return Format("integrate Tests") ; -- [template/$]
+        return Format("integrate Tests") ; 
     end Name ;
 
     function f1( t : float ) return float is
        f : float ;
     begin
-        f := Ada.numerics.Elementary_Functions.cos(t) +
-             Ada.numerics.Elementary_Functions.sqrt( 1.0 + T**2) *
-                Ada.numerics.Elementary_Functions.sin(t) ** 3 *
-                Ada.numerics.Elementary_Functions.cos(t) ** 3 ;
+        f := cos(t) +
+             sqrt( 1.0 + T**2) *
+                sin(t) ** 3 *
+                cos(t) ** 3 ;
         return f;
     end f1 ;
 
-    procedure Test_integrate( T : in out Test_Cases.Test_Case'Class ) is  -- [template/$]
+    procedure Test_integrate( T : in out Test_Cases.Test_Case'Class ) is
        Y : float ;
        EPSILON : constant float := 0.1e-3 ;
     begin
@@ -42,9 +42,9 @@ package body integrate_tests is  -- [template/$]
        -- Put(Ada.Numerics.Elementary_Functions.sqrt(2.0)) ;
        -- new_line ;
 
-       Assert( abs((Y - Ada.Numerics.Elementary_Functions.sqrt(2.0))) < EPSILON ,
+       Assert( abs((Y - sqrt(2.0))) < EPSILON ,
                 "Integral of function is sqrt(2.0)");
 
-    end test_integrate ;      -- [template/$]
+    end test_integrate ;
 
-end integrate_tests ;    -- [template/$]
+end integrate_tests ;

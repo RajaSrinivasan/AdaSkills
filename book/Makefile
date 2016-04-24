@@ -1,5 +1,8 @@
-all: hello packages unittest datastruct
-	pdflatex main.tex
+all: hello packages unittest datastruct generics
+	latex main
+	latex main
+	dvips main
+	ps2pdf main.ps
 
 allold:
 	latex main
@@ -32,4 +35,8 @@ unittest:
 datastruct:
 	cp ../datastruct/*.lis .
 	cp ../datastruct/*.log .
+
+generics:
+	cp ../generics/*.lis .
+	cp ../generics/*.log .
 
