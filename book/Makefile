@@ -1,4 +1,7 @@
 all: hello packages unittest datastruct
+	pdflatex main.tex
+
+allold:
 	latex main
 	latex main
 	dvips main
