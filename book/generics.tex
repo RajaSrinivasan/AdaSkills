@@ -58,3 +58,53 @@ result is estimated in line 17.
 \lstinputlisting[caption=Package Instantiation]{float_integrate.ads.lis}
 
 \section{Exercises}
+
+\paragraph{Integration formulae}
+Even using the order 5 the Newton Coates formulae are somewhat coarse. In order to
+improve the accuracy, we could divide the user specified range into a number of smaller
+intervals and apply the formulae. Implement a Newton Coates formula of the order 5 accepting
+a number of sub divisions as an argument. Evaluate the performance for some cyclic functions.
+
+\paragraph{Harmonics}
+Add a unit test to confirm that the integration of 
+\begin{framed}
+cos(2*$pi$*t) + cos(2*$pi$*2*t) + cos(2*$pi$*4*t) 
+\end{framed}
+
+will yield 0 over an integral number of cycles (e.g. from 0 to 2). Does
+the unit test confirm the result? If not why not?
+
+\begin{figure}
+\caption{Plot of sum of the harmonics of cos(2*$pi$*freq*t)}
+\includegraphics[width=12cm]{../generics/plot_ex1.eps}
+\end{figure}
+
+\paragraph{Fixed point generics}
+
+The data type Carb\_Content\_Type defined in the package foods in an earlier chapter is
+a non integer data type but not floating point; it is a fixed point data type. Implement
+the body and a unit test for a univariate polynomial package with the following specification:
+
+\begin{verbatim}
+    generic
+       type numtype is delta <> ;
+    package polynomial is
+        type Polynomial_Type is array (natural range <>)
+             of num_type ;
+        -- Create a polynomial of the specified order
+        -- and initialize all coefficients to the value default
+        function Create( order : integer ;
+                         default : num_type ) return Polynomial_Type ;
+        procedure Set( pol : in out polynomial_type ;
+                       index : integer ;
+                       coefficient ) ;
+        procedure Load( filename : string ;
+                        pol : out polynomial_type ) ;
+        procedure Save( filename : string ;
+                        pol : polynomial_type ) ;
+        function Evaluate( pol : polynomial_type ;
+                           variable : num_type )
+                        return num_type ) ;
+    end polynomial ;
+\end{verbatim}
+

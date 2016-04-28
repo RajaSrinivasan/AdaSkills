@@ -182,10 +182,12 @@ will be appropriate applications for this data type.
 Though the arrays, matrices and the record structure are a good set of
 building blocks, the language provides a much richer set of containers to support
 a variety of ways of organizing the data. Line 22 in the specification creates
-a package foods\_pkg through a familiar process of instantiation. In this case
+a package foods\_pkg through a process of known as instantiation of a generic
+package. In this case
 the resulting package supports another form of arrays namely Vector. Vectors
 with an index range of items\_in\_database\_type and each item being of the
-type food\_item\_type is created by this instantiation.
+type food\_item\_type is created by this instantiation. In a latter chapter
+we will develop our own generic package.
 \paragraph{}
 One of the parameters supplied in this instantiation is the operator or a function
 ``='' for comparing two items. Of course, in this case it refers to the function declared

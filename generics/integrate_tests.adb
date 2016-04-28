@@ -2,7 +2,8 @@
 with Ada.Text_Io ; use Ada.Text_Io ;
 with Ada.Complex_Text_Io ;
 with Ada.Float_Text_Io ; use Ada.Float_Text_Io ;
-with Ada.Numerics.Elementary_Functions ; use Ada.Numerics.Elementary_Functions ;
+with Ada.Numerics.Elementary_Functions ; 
+     use Ada.Numerics.Elementary_Functions ;
 
 with AUnit.Assertions ; use AUnit.Assertions ;
 with float_integrate ;
@@ -24,7 +25,7 @@ package body integrate_tests is  -- [template/$]
        f : float ;
     begin
         f := cos(t) +
-             sqrt( 1.0 + T**2) *
+             sqrt( 1.0 + t**2) *
                 sin(t) ** 3 *
                 cos(t) ** 3 ;
         return f;
