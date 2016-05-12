@@ -3,6 +3,6 @@ project generics is
 
     for Source_Dirs use (".") ;
     for Object_Dir use "../build" ;
-    for Main use ("integrate_unit_test.adb" ) ;
+    for Main use ("integrate_unit_test.adb" , "constants_test.adb" ) ;
 
 end generics ;
