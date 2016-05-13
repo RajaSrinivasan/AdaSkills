@@ -4,20 +4,22 @@ with Ada.Containers.Ordered_Maps ;
 package Constants is
    
    type Constant_Type is
-      record
-	 Name : Unbounded_String ;
-	 Description : Unbounded_String := Null_Unbounded_String ;
-	 Units : Unbounded_String := Null_Unbounded_String ;
-	 Value : Float ;
-      end record ;
+   record
+      Name : Unbounded_String ;
+      Description : Unbounded_String := Null_Unbounded_String ;
+      Units : Unbounded_String := Null_Unbounded_String ;
+      Value : Float ;
+   end record ;
    
    function Equal( Left, Right : Constant_Type ) return Boolean ;
    function LessThan( Left, Right : Constant_Type ) return Boolean ;
         
    package Constants_Table_Pkg is new Ada.Containers.Ordered_Maps
      (
-        Key_Type => Unbounded_String ,
-        Element_Type => Constant_Type 
+      Key_Type => Unbounded_String ,
+      Element_Type => Constant_Type ,
+      "=" => Equal ,
+      "<" => Ada.Strings.Unbounded."<"
      ) ;
    
    type Constants_Table_Type is new Constants_Table_Pkg.Map with null record ;

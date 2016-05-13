@@ -1,5 +1,55 @@
 \chapter{Generics}
 
+We had a brief encounter with generic packages in an earlier chapter. In this chapter a generic
+package part of the predefined library framework is explored in some detail. Building upon this
+we will develop our own generic package.
+
+\section{Projectlet constants}
+
+The language defined environment includes a rich set of containers which are designed as generic
+packages. These are designed to be instantiated to contain objects of user\'s design. In this projectlet
+we build a facility to maintain a table of physical constants with floating point values. Once
+populated, we expect to lookup different constants by name.
+
+\subsection{Instantiation}
+For example the specification of the package constants defines a data type Constant\_Type starting
+at line 6. This record structure contains several fields. Lines 17 - 21 instantiate a library
+package Ordered\_Maps for this data type. As indicated in line 19, the key for this table is of
+the type Unbounded\_string implying the key could be of varying lengths. Elements of this table
+as specified in line 20 is the Constant\_Type declared earlier.
+
+\paragraph{}
+The specification of the package Ordered\_Maps indicates it is a random access data structure
+implying we can lookup a constant based on a key. However the table is also ordered so there
+is an inherent traversal order. The package makes no assumptions about either the key or the
+data elements and hence expects the user to provide functions for $<$ for the key and
+= for the elements. Since the constants\_table uses an unbounded\_string for its keys, the
+predefined function = defined for the data type unbounded\_string is provided as a parameter.
+
+\paragraph{}
+With the ability to provide our own functions for $<$ for determining the key ordering and for = to
+support searching for values, the package provides a lot of flexibility.
+
+\lstinputlisting[caption=Constants specification, lastline=32]{constants.ads.lis}
+
+\subsection{Operating on the container}
+
+The instantiation creates a custom package Constants\_Table\_Package in line 17 of the spec
+that supports a container for objects of the type Constant\_Type. As illustrated in line 38
+of the body, we can iterate through each object in a container ie. a constants table. Iteration
+involves applying a procedure Show to each of the elements in the table.
+
+\paragraph{}
+The procedure Show defined in line 199 illustrates the notion of a Cursor which points to each
+entry in the container.
+
+\paragraph{}
+New
+entries are inserted using the Insert procedure as in line 96. Line 89 illustrates looking
+up the table for a constant.
+
+\lstinputlisting[caption=Constants body]{constants.adb.lis}
+
 \section{Projectlet integrate}
 
 This projectlet develops a package to integrate any function using the Newton Coates and in particular
@@ -11,7 +61,7 @@ we had a brief encounter with the procedure access in the Visitor pattern.
 The specification for the package integrate is similar to any other package specification encountered
 earlier except for the instantiation parameters as specified in line 2 below. The package is parametrized
 by a data type the only condition being that it is a floating point data type - as indicated by
-``digits <>''. Thus the Real\_T could be float or long\_float or long\_long\_float or any other
+digits $<>$. Thus the Real\_T could be float or long\_float or long\_long\_float or any other
 restrictive type derived from any of these.
 
 The package itself is only ``generic'' meaning this cannot be used directly till a real package

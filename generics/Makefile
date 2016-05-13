@@ -1,7 +1,7 @@
 SPECS := $(wildcard *.ads)
 BODIES := $(wildcard *.adb)
 LISTINGS := $(SPECS:%.ads=%.ads.lis) $(BODIES:%.adb=%.adb.lis)
-EXECS=integrate_unit_test
+EXECS=integrate_unit_test constants_test
 LOGS= $(addsuffix .log,$(EXECS))
 EXECDIR=../build
 
