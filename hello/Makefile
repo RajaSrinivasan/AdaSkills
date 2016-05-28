@@ -6,7 +6,7 @@ LOGS= $(addsuffix .log,$(EXECS))
 EXECDIR=../build
 
 all:
-	gprbuild -P hello
+	gprbuild -p -P hello
 
 clean:
 	gprclean -P hello
@@ -17,7 +17,7 @@ clean:
 %.adb.lis : %.adb
 	lister $(<) > $(@)
 
-%.log : 
+%.log :
 	$(EXECDIR)/$(basename $(@)) > $(@)
 
 list: all $(LISTINGS) $(LOGS)
