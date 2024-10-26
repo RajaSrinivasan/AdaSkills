@@ -1,0 +1,5 @@
+with Ada
+procedure Bday is
+begin
+   null;
+end Bday;
