@@ -1,0 +1,24 @@
+project:
+  type: book
+
+book:
+  title: "Ada for Scientists and Engineers"
+  author: "Raja Srinivasan"
+  date: "10/7/2024"
+  chapters:
+    - index.qmd
+    - intro.qmd
+    - datetime.qmd
+    - summary.qmd
+
+bibliography: references.bib
+
+format:
+  html:
+    theme: cosmo
+  pdf:
+    documentclass: scrreprt
+
+editor: visual
+
+engine: knitr

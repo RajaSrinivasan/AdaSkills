@@ -1,0 +1,4 @@
+- source: project
+  quarto-pub:
+    - id: 77a6fe09-9de7-4134-9d86-14478cafebc8
+      url: 'https://rsrinivasan.quarto.pub/techadabook'

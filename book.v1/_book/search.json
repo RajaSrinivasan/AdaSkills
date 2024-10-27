@@ -1,0 +1,30 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Ada for Scientists and Engineers",
+    "section": "",
+    "text": "Preface\nThis is a Quarto book.\nTo learn more about Quarto books visit https://quarto.org/docs/books.\n\n1 + 1\n\n[1] 2"
+  },
+  {
+    "objectID": "intro.html",
+    "href": "intro.html",
+    "title": "1  Introduction",
+    "section": "",
+    "text": "This is a book created from markdown and executable code.\nSee Knuth (1984) for additional discussion of literate programming.\n\n1 + 1\n\n[1] 2\n\n\n\n\n\n\nKnuth, Donald E. 1984. “Literate Programming.” Comput. J. 27 (2): 97–111. https://doi.org/10.1093/comjnl/27.2.97."
+  },
+  {
+    "objectID": "datetime.html#date-of-birth",
+    "href": "datetime.html#date-of-birth",
+    "title": "2  Date and Time Handling",
+    "section": "2.1 Date of Birth",
+    "text": "2.1 Date of Birth\n\n2.1.1 Learning Objectives\n\nConvert Date and Time between internal and Printable formats\nArithmetic with Date, Time and Duration\n\n\n\n2.1.2 Projectlet Specification\nGiven a date of birth argument, compute and printout the age, details of the 50th, 60th and other significant birthdays. Leap years should be handled appropriately.\n\n\n2.1.3 Sample Runs\n\n~/bin/bday\n\nBday.P1\nDate of Birth          1986-04-01 06:00:01\nDay of the Week        TUESDAY\nAge (days)              14089\n   (years)              38\nBirthday at Age  50    2036-04-01 04:00:00 TUESDAY\nBirthday at Age  60    2046-04-01 05:00:00 SUNDAY\nBirthday at Age  70    2056-04-01 05:00:00 SATURDAY\nBirthday at Age  80    2066-04-01 04:00:00 THURSDAY\nBirthday at Age  90    2076-04-01 04:00:00 WEDNESDAY\nBirthday at Age  100   2086-04-01 04:00:00 MONDAY\n\n\n\n\n2.1.4 Implementation\nComplete Project\nA sample implementation is available from:\ngit@gitlab.com:RajaSrinivasan/TechAdaBook.git\nDirectory: Prj/datetime\nPredefined Libraries\n\n~/bin/codemd ../Prj/datetime/bday/src/bday.adb -x Environment -l\n\n0006 | with Ada.Calendar; use Ada.Calendar;\n0007 | with Ada.Calendar.Formatting;\n0008 | with Ada.Calendar.Arithmetic; use Ada.Calendar.Arithmetic ;\n\n\nDate of Birth Computations\n\n~/bin/codemd ../Prj/datetime/bday/src/bday.adb -x Calc -l\n\n0022 |    procedure Show_Birthday( dob : Ada.Calendar.Time ; age : Positive) is\n0023 |       reqbday : Ada.Calendar.Time ;\n0024 |    begin \n0025 |       reqbday := Time_Of( Year(dob) + age ,\n0026 |                           Month(dob) ,\n0027 |                           Day(dob)  );\n0028 | \n0029 |       Put(\"Birthday at Age \"); Put(Positive'Image(age)); \n0030 |             Set_Col(24) ; Put(Formatting.Image(reqbday)); \n0031 |             Set_Col(44) ; Put(Formatting.Day_of_Week(reqbday)'Image); New_Line;\n0032 |    end Show_Birthday;"
+  },
+  {
+    "objectID": "summary.html",
+    "href": "summary.html",
+    "title": "3  Summary",
+    "section": "",
+    "text": "In summary, this book has no content whatsoever.\n\n1 + 1\n\n[1] 2"
+  }
+]
