@@ -1,0 +1,35 @@
+---
+title: "datetime"
+format: html
+execute: 
+  warning: false
+  echo: TRUE
+---
+
+# Date and Time Handling
+
+The topic for this chapter is Date and Time. We will attempt to deal with days, hours as well as at the milli,micro and nano second scales.
+
+```{r}
+Sys.Date()
+```
+
+{{< pagebreak >}}
+
+## Date of Birth
+
+### Learning Objectives
+
+-   Convert Date and Time between internal and Printable formats
+
+-   Arithmetic with Date, Time and Duration
+
+### Projectlet Specification
+
+Given a date of birth argument, compute and printout the age, details of the 50th, 60th and other significant birthdays. Leap years should be handled appropriately.
+
+### Sample Runs
+
+``` bash
+~/bin/bday
+```
