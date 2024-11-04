@@ -18,7 +18,7 @@ procedure dates is
    now          : constant Ada.Calendar.Time := Ada.Calendar.Clock;
    days_in_year : constant          := 365;
 
-   -- codemd: begin segment=Calc caption=Calculate Birthday
+
    procedure Show_Day (person : String; d : Ada.Calendar.Time) is
       agetoday : constant Arithmetic.Day_Count := now - d;
    begin
@@ -53,6 +53,7 @@ procedure dates is
       Put_Line (" years old");
    end Show_Age;
 
+   -- codemd: begin segment=AddYears caption=Add years to person
    function Age (dob : Time; years : Integer) return Time is
       agedTime : Time := dob;
    begin
@@ -60,6 +61,7 @@ procedure dates is
         Time_Of (Year_Number (Year (dob) + years), Month (dob), Day (dob));
       return agedTime;
    end Age;
+   -- codemd: end
 
    -- codemd: begin segment=Compare caption=Age comparison
    procedure AgeDiff (operson : String; od : Time; yperson : String; yd : Time)
