@@ -1,6 +1,6 @@
 # Date and Time Handling
 
-The topic for this chapter is Date and Time. We will attempt to deal with days, hours as well as at the milli,micro and nano second scales.
+The topic for this chapter is Date and Time. Deceptively simple, handling dates and times in the context of leap years, across time zones and daylight savings and other such phenomena make this extremely complicated. In a projectlet or 2, we will explore some problems and thus exercise the predefined libraries of the language.
 
 ## Date of Birth
 
@@ -27,15 +27,6 @@ Given a date of birth argument, compute and printout the age, details of the 50t
 
 ### Implementation
 
-**Complete Project**
-
-A sample implementation is available from:
-
-```         
-git@gitlab.com:RajaSrinivasan/TechAdaBook.git
-Directory: Prj/datetime
-```
-
 **Predefined Libraries**
 
 ```{bash}
@@ -46,4 +37,84 @@ Directory: Prj/datetime
 
 ```{bash}
 ~/bin/codemd ../Prj/datetime/bday/src/bday.adb -x Calc -l
+```
+
+## Multiple Dates
+
+### Learning Objectives
+
+-   Date Comparison
+
+-   Passage of Time
+
+### Projectlet Specifications
+
+-   Given 2 dates, determine which is older. Essentially date comparisons.
+
+-   Assuming these are dates of birth, determine the year when the older age will be double the younger. Triple the younger.
+
+### Sample runs
+
+```{bash}
+~/bin/dates 1996-10-07
+```
+
+### Implementation
+
+#### Code fragments
+
+Given 2 dates of birth determine who is older. Then project when the older person will be double the age of the younger person.
+
+```{bash}
+~/bin/codemd ../Prj/datetime/bday/src/dates.adb -x Compare -l
+```
+
+Add a number of years to a date of birth.
+
+```{bash}
+~/bin/codemd ../Prj/datetime/bday/src/dates.adb -x AddYears -l
+```
+
+## Timespan
+
+### Learning Objectives
+
+-   Sleep or delay execution for a specified length of time
+
+-   Set an alarm to wake up at a specific time
+
+-   Creating a widget to help identify performance sensitive sections of code
+
+### Sample Runs
+
+Sleep for a specified length of time
+
+```{bash}
+~/bin/realtime p1
+```
+
+Sleep till a specified time or set an alarm
+
+```{bash}
+~/bin/realtime p2
+```
+
+Perform computations and measure the time it takes for different count of cycles.
+
+```{bash}
+~/bin/codemd ../Prj/datetime/bday/src/realtime.adb -x Time -l
+```
+
+```{bash}
+~/bin/realtime p3 10000
+~/bin/realtime p3 20000
+```
+
+## **Sample Implementation**
+
+A sample implementation of the projectlets is available from:
+
+```         
+git@gitlab.com:RajaSrinivasan/TechAdaBook.git
+Directory: Prj/datetime
 ```

@@ -8,6 +8,7 @@ book:
   chapters:
     - index.qmd
     - intro.qmd
+    - fileio.qmd
     - datetime.qmd
     - summary.qmd
 
