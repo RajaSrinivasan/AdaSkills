@@ -2,17 +2,143 @@
 
 ## Learning Objectives
 
+-   Command Line processing
+
+-   Reading text files
+
+-   File Attributes
+
+-   Simple string search
+
+-   Binary File Reading
+
+-   Simple Transformations of files
+
+-   Code library to enable reuse
+
 ```{r}
 
 ```
 
-## Projectlets
+## Projectlet - fileio 
 
-## **Sample Implementation**
+### Sample Runs
+
+This projectlet will leverage the command line to combine diverse functions into one executable.
+
+```{bash}
+~/bin/fileio
+```
+
+Line Count of a set of files
+
+```{bash}
+~/bin/fileio lc ../Prj/fileio/fileio.gpr ../Prj/fileio/src/fileio.adb
+```
+
+List a small file.
+
+```{bash}
+~/bin/fileio list ../Prj/fileio/fileio.gpr
+```
+
+```{bash}
+~/bin/fileio find package ../Prj/fileio/fileio.gpr
+```
+
+### Code Fragments
+
+Predefined Language Environment
+
+```{bash}
+~/bin/codemd ../Prj/fileio/src/fileio.adb -x Library -l
+```
+
+Command Line Processing
+
+```{bash}
+~/bin/codemd ../Prj/fileio/src/fileio.adb -x Command -l
+```
+
+Line Oriented text file input
+
+```{bash}
+~/bin/codemd ../Prj/fileio/src/fileio.adb -x ReadLines -l
+```
+
+### **Sample Implementation**
 
 A sample implementation of the projectlets is available from:
 
 ```         
-git@gitlab.com:RajaSrinivasan/TechAdaBook.git
+https://gitlab.com/RajaSrinivasan/TechAdaBook.git
 Directory: Prj/fileio
+```
+
+## Projectlet - dump
+
+This projectlet reads files as a binary stream without regard to any line breaks. The data is **dump**'ed in hexadecimal format.
+
+### Sample Runs
+
+In the first example, the command line argument is dumped in hexadecimal form. The output is in 3 columns - the byte offset from the beginning of the string, a printout in ASCII followed by hexadecimal representation.
+
+```{bash}
+~/bin/dump "An arbitrary string to dump in hex"
+```
+
+A variation is to print out the contents of files.
+
+```{bash}
+~/bin/dumpf ~/profile.sh
+```
+
+### Code Fragments
+
+Considering that hexadecimal printouts are an important diagnostic tool for other applications, this is an opportunity to create a support library; finally wrapping the support into a cli tool for illustrative purposes.
+
+The toolkit defines a set of packages **hex** and **hex.dump**. Command line tool **dump** to convert a string to hexadecimal and **dumpf** to dump an entire file are created. The applications themselves are almost trivial:
+
+```{bash}
+~/bin/codemd ~/Prj/GitLab/toolkit/examples/dump/src/dumpf.adb -x DumpFile -l
+```
+
+The core feature of this projectlet is the conversion of binary data block to a hexadecimal form. Basic building block:
+
+```{bash}
+~/bin/codemd ~/Prj/GitLab/toolkit/adalib/src/hex.adb -x BinHex -l
+```
+
+And the reverse - a hexadecimal string to a binary.
+
+```{bash}
+~/bin/codemd ~/Prj/GitLab/toolkit/adalib/src/hex.adb -x StrBin -l
+```
+
+These fragments can be integrated into a conversion of a block:
+
+```{bash}
+~/bin/codemd ~/Prj/GitLab/toolkit/adalib/src/hex.adb -x BlockHex -l
+```
+
+And the reverse:
+
+```{bash}
+~/bin/codemd ~/Prj/GitLab/toolkit/adalib/src/hex.adb -x StrBlock -l
+```
+
+A file is then read as a block of binary data and converted into hex strings:
+
+```{bash}
+~/bin/codemd ~/Prj/GitLab/toolkit/adalib/src/hex-dump.adb -x DumpFile -l
+
+```
+
+### **Sample Implementation**
+
+A sample implementation of the projectlets is available from:
+
+```         
+https://gitlab.com/ada23/toolkit.git
+Directory: examples/dump
 ```
