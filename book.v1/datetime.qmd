@@ -115,6 +115,6 @@ Perform computations and measure the time it takes for different count of cycles
 A sample implementation of the projectlets is available from:
 
 ```         
-git@gitlab.com:RajaSrinivasan/TechAdaBook.git
+https://gitlab.com/RajaSrinivasan/TechAdaBook.git
 Directory: Prj/datetime
 ```
