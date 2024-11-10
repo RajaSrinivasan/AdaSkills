@@ -24,12 +24,71 @@ Printout the size in number of bits, range for fundamental data types.
 
 ### Sample Runs
 
+**Integer Types**
+
 ```{bash}
-#| echo: true
-~/bin/bday
+~/bin/dtypes int
+```
+
+As shown above, integer datatypes of 8,16,32 and 64 bits are supported. For each of these types, some key parameters are also shown. For example with an 8 bit Integer, values are in the range -32768 .. 32767. In particular these integer types are signed.
+
+**Unsigned Integer Types**
+
+```{bash}
+~//bin/dtypes uns
+```
+
+Corresponding to each of the bit sizes, there are also unsigned integer types as shown above.
+
+**Real or Floating Types**
+
+```{bash}
+~/bin/dtypes float
+```
+
+**Enumeration**
+
+In Ada, enumeration is a ***full fledged*** data type instead of being an alternate way of looking at groups of integers.
+
+```{bash}
+~/bin/dtypes enum
+```
+
+The above illustrates that **Character**, **Boolean** are enumerations as well as the names of Week Days. Of particular note is that the enumerations have a **Machine_Size** representing the number of bits allocated versus **Size** which is the minimum size required for this data type. These will become significant when data structures include members of these data types and the compiler has the option to optimize the storage.
+
+**String**
+
+In Ada the string is an array of Characters. Unlike **C** normal strings do not have a null termination requirement. Instead Strings are of fixed length determined at the time of creation of a string. This treatment of strings and other such data types is the cornerstone of ***safe programming practices*** imposed by the language.
+
+```{bash}
+~/bin/dtypes str
 ```
 
 ### Implementation
+
+In languages like **C** the limits of the data types are defined as language defined macros. E.G INT_MAX and INT_MIN for maximum and minimum of the **int** data type. In Ada, the vehicle to access such parameters is the concept of **attribute**s. As shown for the Integer data types, all data types support appropriate attributes:
+
+```{bash}
+~/bin/codemd ..//Prj/dtypes/src/dtypes.adb -x IntTypes -l
+```
+
+The enumeration data type examples shown above are supported by the language with richer set of ***attribute***s:
+
+```{bash}
+~/bin/codemd ../Prj/dtypes/src/dtypes.adb -x EnumTypes -l
+```
+
+The String data type illustrates leads to questions about the runtime support for various string operations.
+
+```{bash}
+~/bin/codemd ../Prj/dtypes/src/dtypes.adb -x StrType -l
+```
+
+In addition to attributes, all data types have rich support in the predefined library. A small set of libraries is required to support this project.
+
+```{bash}
+~/bin/codemd ../Prj/dtypes/src/dtypes.adb -x Library -l
+```
 
 ## Data Structures
 
@@ -41,5 +100,5 @@ A sample implementation of the projectlets is available from:
 
 ```         
 https://gitlab.com/RajaSrinivasan/TechAdaBook.git
-Directory: Prj/datetime
+Directory: Prj/dtypes
 ```
