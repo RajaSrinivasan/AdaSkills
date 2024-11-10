@@ -1,0 +1,45 @@
+# Hello
+
+In the grand old tradition of learning programming, we start with our version of the **hello world**. Our journey commences with the understanding of the toolbox, particularly those features that scientific computation will rely upon. Printouts to the terminal, basic data types and their features, simple numerical functions are the subject of the projectlets in this chapter. Stretching a bit further, a review of the **array** as a fundamental data structure is studied.
+
+### Learning Objectives
+
+-   Understand the fundamental data types supported by the language.
+
+-   Text output of simple variables of diverse data types
+
+-   Characteristics of the data types like storage occupied, range of values
+
+-   Arrays and their handling
+
+## Data Types
+
+### Projectlet Specification
+
+Printout the size in number of bits, range for fundamental data types.
+
+```{r}
+
+```
+
+### Sample Runs
+
+```{bash}
+#| echo: true
+~/bin/bday
+```
+
+### Implementation
+
+## Data Structures
+
+## Libraries of Mathematical Functions
+
+## **Sample Implementation**
+
+A sample implementation of the projectlets is available from:
+
+```         
+https://gitlab.com/RajaSrinivasan/TechAdaBook.git
+Directory: Prj/datetime
+```

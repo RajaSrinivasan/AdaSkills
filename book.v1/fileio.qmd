@@ -1,12 +1,14 @@
 # File Input/Output
 
+Simple file handling is the focus of this chapter. Reading existing files is at the core of many applications and is illustrated with several examples. All the output in this chapter is to the default **standard output** postponing creation of files to a later chapter.
+
+Code organization is a key to building reliable applications. With this in mind, key ideas of this chapter are organized as a reusable toolkit. The applications built are then a rather thin layer that use the library. The library itself will be grown over the entire book.
+
 ## Learning Objectives
 
 -   Command Line processing
 
 -   Reading text files
-
--   File Attributes
 
 -   Simple string search
 

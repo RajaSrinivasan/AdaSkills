@@ -1,1 +1,44 @@
-this is a simple file
+# Book Outline
+
+- Basics
+    - elementary datatypes and attributes
+    - predefined system libraries
+        - command line arguments
+        - executing external commands
+- Files Input/Output
+- Date and Time
+- Data Structures
+    - numbers
+- Text Processing
+    - reg expressions
+    - code extraction, markdown
+    - search
+- Semi Numerical Projects
+    - CRC
+    - Hash
+    - Random Numbers
+    - Compression
+    - Password
+    - Encryption
+- Generics
+    - datatypes
+    - algorithms
+- Object Orientation
+- Network Programming
+    - Address
+    - UDP
+    - TCP
+    - MQ
+- Other Languages
+    - gsl
+    - openssl
+- Unit Testing - Test Directed development
+- DevOps
+    - multiple repo's
+    - build system
+    - centralized builds
+- Appendices
+    - containerization
+    - gnuplot
+    - R
+    - Julia

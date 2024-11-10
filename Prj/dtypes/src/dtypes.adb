@@ -1,16 +1,12 @@
 -- codemd: begin segment=Library caption=Predefined Library Support
+with Interfaces ; use Interfaces;
 with Ada.Text_IO; use Ada.Text_IO;
-
-with Ada.Integer_Text_IO; use Ada.Integer_Text_IO;
-with Ada.Short_Integer_Text_IO;
-with Ada.Short_Short_Integer_Text_IO;
-
-with Ada.Float_Text_IO; use Ada.Float_Text_IO;
-with Ada.Long_Float_Text_IO;
-with Ada.Long_Long_Float_Text_IO;
 
 with Ada.Command_Line; use Ada.Command_Line;
 with Ada.Strings.Fixed;
+with Ada.Strings.Maps.Constants ; 
+
+with Ada.Calendar.Formatting ;
 
 with GNAT.Source_Info; use GNAT.Source_Info;
 -- codemd: end
@@ -19,6 +15,12 @@ procedure dtypes is
    verbose : constant Boolean := True;
    myname  : constant String  := Enclosing_Entity;
    marker  : constant String  := "--------- ";
+
+   procedure Annotation (operation : String ) is
+   begin
+      Put(operation);
+      Set_Col(24) ; Put(": ");
+   end Annotation ;
 
    procedure Annotation (typename : String; attribute : String) is
    begin
@@ -63,6 +65,51 @@ procedure dtypes is
       New_Line;
 
    end Integer_Types;
+
+   procedure Unsigned_Types is
+      myname : constant String := Enclosing_Entity;
+   begin
+      if verbose then
+         Put (marker);
+         Put_Line (myname);
+      end if;
+      Annotation ("Unsigned_32", "Size");
+      Put (Unsigned_32'(Unsigned_32'Size)'Image);
+      Put_Line (" bits");
+      Annotation ("Unsigned_32", "Range");
+      Put (Unsigned_32'(Unsigned_32'First)'Image);
+      Put (" .. ");
+      Put (Unsigned_32'(Unsigned_32'Last)'Image);
+      New_Line;
+
+      Annotation ("Unsigned_16", "Size");
+      Put (Unsigned_16'(Unsigned_16'Size)'Image);
+      Put_Line (" bits");
+      Annotation ("Unsigned_16", "Range");
+      Put (Unsigned_16'(Unsigned_16'First)'Image);
+      Put (" .. ");
+      Put (Unsigned_16'(Unsigned_16'Last)'Image);
+      New_Line;
+
+      Annotation ("Unsigned_8", "Size");
+      Put (Unsigned_8'(Unsigned_8'Size)'Image);
+      Put_Line (" bits");
+      Annotation ("Unsigned_8", "Range");
+      Put (Unsigned_8'(Unsigned_8'First)'Image);
+      Put (" .. ");
+      Put (Unsigned_8'(Unsigned_8'Last)'Image);
+      New_Line;
+
+      Annotation ("Unsigned_64", "Size");
+      Put (Unsigned_64'(Unsigned_64'Size)'Image);
+      Put_Line (" bits");
+      Annotation ("Unsigned_64", "Range");
+      Put (Unsigned_64'(Unsigned_64'First)'Image);
+      Put (" .. ");
+      Put (Unsigned_64'(Unsigned_64'Last)'Image);
+      New_Line;
+
+   end Unsigned_Types;
 
    procedure Float_Types is
       myname : constant String := Enclosing_Entity;
@@ -110,6 +157,7 @@ procedure dtypes is
    end Float_Types;
 
    procedure Enumeration_Types is
+      use Ada.Calendar ;
       myname : constant String := Enclosing_Entity;
    begin
       if verbose then
@@ -119,23 +167,58 @@ procedure dtypes is
       Annotation ("Character", "Size");
       Put (Integer'(Character'Size)'Image);
       Put_Line (" bits");
+
       Annotation ("Boolean", "Size");
       Put (Integer'(Boolean'Size)'Image);
       Put_Line (" bits");
+
       Annotation ("Boolean", "Machine_Size");
       Put (Integer'(Boolean'Machine_Size)'Image);
       Put_Line (" bits");
 
+     Annotation ("Day_Name", "Size");
+      Put (Integer'(Formatting.Day_Name'Size)'Image);
+      Put_Line (" bits");
+      
+      Annotation ("Day_Name", "Machine_Size");
+      Put (Integer'(Formatting.Day_Name'Machine_Size)'Image);
+      Put_Line (" bits");
+
    end Enumeration_Types;
 
-   procedure Unsigned_Types is
+   procedure String_Type is
+      use Ada.Strings ;
       myname : constant String := Enclosing_Entity;
+      sample1 : constant String := "~!@#$%^&*()_+`234567890-=" ;
+      sample2 : constant String := "alphabetical" ;
+      procedure String_Type( str : String ) is
+      begin
+         Annotation("Candidate String "); Put_Line(str);
+         Annotation("Length "); Put_Line(Positive'(str'Length)'Image);  
+         Annotation("Size in bits ");  Put_Line(Positive'(str'Size)'Image); 
+         Annotation("Truncate to first half ");  Put_Line(str(1..str'Length/2));
+         Annotation("Mid half ");  Put_Line( str(1+str'Length/4..3*str'Length/4) );
+         Annotation("Multiply ");  Put_Line( str & str );
+         Annotation("Occurrences of 'a'");  Put_Line( Fixed.Count(str,"a")'Image );
+         Annotation("Position of 'cal'"); Put_Line( Fixed.Index(str,"cal")'Image );
+         Annotation("Head ");  Put(Fixed.Head( str , 48 )); Put_Line(";");
+         Annotation("Tail ");  Put(Fixed.Tail( str , 48 )); Put_Line(";");
+         Annotation("To Upper Case "); Put_Line(Fixed.Translate(str,Maps.Constants.Upper_Case_Map)) ;
+      end String_Type ;
    begin
       if verbose then
          Put (marker);
          Put_Line (myname);
       end if;
-   end Unsigned_Types;
+      if Argument_Count > 1
+      then
+         String_Type( Argument(2) );
+      else
+         String_Type( sample1 );
+         String_Type( sample2 );
+         String_Type( sample1 & sample2 );
+      end if ;
+   end String_Type ;
 
 begin
    if verbose then
@@ -149,8 +232,23 @@ begin
       Put (Compilation_Time);
       New_Line;
    end if;
-   Integer_Types;
-   Float_Types;
-   Enumeration_Types;
-   Unsigned_Types;
+   if Argument_Count < 1
+   then
+      Integer_Types;
+   elsif Argument(1) = "int"
+   then
+      Integer_Types ;
+   elsif Argument(1) = "float"
+   then
+      Float_Types;
+   elsif Argument(1) = "enum"
+   then
+      Enumeration_Types;
+   elsif Argument(1) = "str"
+   then
+      String_Type;
+   elsif Argument(1) = "uns"
+   then
+      Unsigned_Types;
+   end if;
 end dtypes;
