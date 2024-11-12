@@ -185,23 +185,27 @@ procedure dtypes is
 
       -- codemd: begin segment=EnumTypes caption=Enumeration Data types
       Annotation ("Character", "Range");
-      Put (Character(Character'First)'Image); Put(" .. "); Put(Character'(Character'Last)'Image);
+      Put (Character (Character'First)'Image);
+      Put (" .. ");
+      Put (Character'(Character'Last)'Image);
       New_Line;
 
       Annotation ("Character <CR>", "Internal");
-      Put (Integer'(Character'Pos(ASCII.CR))'Image);
+      Put (Integer'(Character'Pos (ASCII.CR))'Image);
       New_Line;
 
       Annotation ("Character <CR>", "Image");
-      Put (Character'Image(ASCII.CR)) ;
+      Put (Character'Image (ASCII.CR));
       New_Line;
 
       Annotation ("Character $ ", "Internal");
-      Put (Integer'(Character'Pos('$'))'Image);
+      Put (Integer'(Character'Pos ('$'))'Image);
       New_Line;
 
       Annotation ("Character $", "Succ, Pred");
-      Put (Character'Succ('$')); Put(" ; "); Put(Character'Pred('$'));
+      Put (Character'Succ ('$'));
+      Put (" ; ");
+      Put (Character'Pred ('$'));
       New_Line;
 
       -- codemd: end

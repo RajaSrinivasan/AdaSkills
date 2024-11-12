@@ -90,7 +90,57 @@ In addition to attributes, all data types have rich support in the predefined li
 ~/bin/codemd ../Prj/dtypes/src/dtypes.adb -x Library -l
 ```
 
-## Data Structures
+## Data Structures - Arrays
+
+We encountered a basic array in **String**s; Strings are an array of **Character**s which itself is of the data type Enumeration. Further examples of arrays of Integers, Floats and Unsigned Integers with varying number of elements is illustrated in this projectlet.
+
+**Integer Arrays**
+
+```{bash}
+~/bin/arr int
+```
+
+Delared and processed by the code fragment:
+
+```{bash}
+~/bin/codemd ../Prj/dtypes/src/arr.adb -x Constrained -l
+```
+
+and
+
+```{bash}
+~/bin/codemd ../Prj/dtypes/src/arr.adb -x ForEachChar -l
+```
+
+Some important things to note are the array index which in this case is of type **Character**. As a result, the iteration over the entire array is syntactically interesting though conceptually normal.
+
+**Real Arrays**
+
+```{bash}
+~/bin/arr real
+```
+
+implemented as:
+
+```{bash}
+~/bin/codemd ../Prj/dtypes/src/arr.adb -x ArrTypeFloat -l
+```
+
+This example illustrates constraining of the array (ie specifying the limits of the array) implicitly by initialization. The array limits are static though the contents can be changed in this example.
+
+**Unsigned Integer Arrays**
+
+```{bash}
+~/bin/arr uns
+```
+
+implemented as :
+
+```{bash}
+~/bin/codemd ../Prj/dtypes/src/arr.adb -x ArrTypeUns -l
+```
+
+In this case, a function is defined that returns an **array type**. The arrays are passed around like any variable of any other data type and the callee can query the limits (though not the data types) at runtime.
 
 ## Libraries of Mathematical Functions
 
