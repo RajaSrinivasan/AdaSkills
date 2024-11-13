@@ -10,6 +10,7 @@ book:
     - intro.qmd
     - hello.qmd
     - fileio.qmd
+    - libraries.qmd
     - datetime.qmd
     - summary.qmd
 

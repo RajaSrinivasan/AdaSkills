@@ -2,7 +2,7 @@
 
 In the grand old tradition of learning programming, we start with our version of the **hello world**. Our journey commences with the understanding of the toolbox, particularly those features that scientific computation will rely upon. Printouts to the terminal, basic data types and their features, simple numerical functions are the subject of the projectlets in this chapter. Stretching a bit further, a review of the **array** as a fundamental data structure is studied.
 
-### Learning Objectives
+## Learning Objectives
 
 -   Understand the fundamental data types supported by the language.
 
@@ -141,8 +141,6 @@ implemented as :
 ```
 
 In this case, a function is defined that returns an **array type**. The arrays are passed around like any variable of any other data type and the callee can query the limits (though not the data types) at runtime.
-
-## Libraries of Mathematical Functions
 
 ## **Sample Implementation**
 
