@@ -14,6 +14,7 @@ with Ada.Exceptions ;
 
 procedure blood_chem is
 
+   -- codemd: begin segment=Dtype caption=Richer data types
    type Glucose_Concentration_Type is new float range 0.0 .. 1000.0 ;
    subtype Hyperglycemic_Glucose_Type is Glucose_Concentration_Type
                                         range 140.0 .. 1000.0 ;
@@ -22,10 +23,12 @@ procedure blood_chem is
    subtype Euglycemic_Glucose_Type is Glucose_Concentration_Type
                                       range 70.0 .. 140.0 ;
 
+
    my_glucose : Glucose_Concentration_Type := 139.999991 ;
    good_glucose_value : Euglycemic_Glucose_Type ;
    hypo_value : Hypoglycemic_Glucose_Type ;
    Hyper_value : Hyperglycemic_Glucose_Type ;
+   -- codemd: end
 
 begin
 
@@ -39,6 +42,7 @@ begin
    put("My Glucose Level is ");
    put(float(my_glucose)) ;
    new_line ;
+   -- codemd: begin segment=RangeCheck caption=Query the type
    if my_glucose in Hypoglycemic_Glucose_Type'Range
    then
       put_line("I am hypoglycemic");
@@ -51,6 +55,7 @@ begin
    else
       put_line("Cannot classify my glucose level");
    end if ;
+   -- codemd: end
 
    good_glucose_value := my_glucose ;
    begin
@@ -61,6 +66,7 @@ begin
  	               Put_Line(Ada.Exceptions.Exception_Message(Event)) ;
    end ;
 
+   -- codemd: begin segment=Exception caption=Assertion that value range holds
    begin
       hyper_value := hypo_value ;
    exception
@@ -68,5 +74,6 @@ begin
 	               Put_Line("Assigning hypo_value to hyper_value");
 	               Put_Line(Ada.Exceptions.Exception_Message(Event)) ;
    end ;
+   -- codemd: end
 
 end blood_chem ;
