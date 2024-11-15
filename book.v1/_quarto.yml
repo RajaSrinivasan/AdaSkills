@@ -12,6 +12,7 @@ book:
     - fileio.qmd
     - libraries.qmd
     - datetime.qmd
+    - strongtypes.qmd
     - summary.qmd
 
 bibliography: references.bib

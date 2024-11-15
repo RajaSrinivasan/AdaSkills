@@ -1,9 +1,10 @@
 # Introduction
 
-This is a book created from markdown and executable code.
+```{r}
 
-See @knuth84 for additional discussion of literate programming.
+```
 
 ```{r}
-1 + 1
+cr<-paste(Sys.Date(),Sys.time())
+print(cr)
 ```

@@ -1,0 +1,90 @@
+# Strong Types
+
+It is time to get serious about strong data types - one of the key strengths of Ada. We got a flavor of this with Strings of fixed length. In this chapter new data types which are application appropriate will be explored. In particular mechanisms to protect variables of strong data types will be studied.
+
+## Learning Objectives
+
+-   Strong Real data types.
+
+-   Checking values against type specifications
+
+-   Fixed Point data types
+
+-   Exceptions and their handling
+
+-   Record types
+
+```{r}
+
+```
+
+## Projectlet - foods
+
+Taking advantage of ***Strong Typing*** starts with application meaningful data types.
+
+```{bash}
+~/bin/codemd ../Prj/hello/src/foods.adb -x StrongType -l
+```
+
+A base type **Glycemic_Index** is defined. Different ranges within this base type are sub classes. Also defined are several constants in this basic type. Similarly:
+
+```{bash}
+~/bin/codemd ../Prj/hello/src/foods.adb -x StrongType2 -l
+~/bin/codemd ../Prj/hello/src/foods.adb -x Vars -l
+```
+
+And computations and assignments involving these variables:
+
+```{bash}
+~/bin/codemd ../Prj/hello/src/foods.adb -x Compute -l
+```
+
+However, assignments cannot be arbitrary. For example, in the following, the compiler has enough information to prevent invalid assignments and will not compile the code. No quiet promotions or conversions of constants/variable types is probably difficult in the beginning but produces reliable softtware at the end.
+
+```{bash}
+~/bin/codemd ../Prj/hello/src/foods.adb -x Error1 -l
+~/bin/codemd ../Prj/hello/src/foods.adb -x Error2 -l
+```
+
+In addition, it is also very straightforward to ascertain the variable value ranges at runtime:
+
+```{bash}
+~/bin/codemd ../Prj/hello/src/foods.adb -x Classify -l
+```
+
+**At runtime**
+
+Having defined rules of data types, can we query their attributes at runtime? How are these data types implemented?
+
+```{bash}
+~/bin/foods
+```
+
+## Projectlet - blood_chem
+
+Lest we conclude that new types and subtypes have to be built on integer types :
+
+```{bash}
+~/bin/codemd ../Prj/hello/src/blood_chem.adb -x Dtype -l
+```
+
+It is based on the basic *float* data type but *Glucose_Concentration_Type* is a new and distinct data type implying all the variable protections. In addition, with ranges specified for **subtype**s which are essentially different classes, the protection is a runtime expectation.
+
+```{bash}
+~/bin/codemd ../Prj/hello/src/blood_chem.adb -x Exception -l
+```
+
+### Sample Runs
+
+```{bash}
+~/bin/blood_chem
+```
+
+### **Sample Implementation**
+
+A sample implementation of the projectlets is available from:
+
+```         
+https://gitlab.com/RajaSrinivasan/TechAdaBook.git
+Directory: Prj/hello
+```
