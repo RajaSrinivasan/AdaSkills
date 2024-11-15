@@ -57,6 +57,8 @@ begin
    end if ;
    -- codemd: end
 
+
+   -- codemd: begin segment=Exception caption=Assertion that value range holds
    good_glucose_value := my_glucose ;
    begin
       hypo_value := good_glucose_value ;
@@ -65,8 +67,8 @@ begin
 	               Put_Line("Assigning good_glucose_value to hypo_value");
  	               Put_Line(Ada.Exceptions.Exception_Message(Event)) ;
    end ;
-
-   -- codemd: begin segment=Exception caption=Assertion that value range holds
+   -- codemd: end
+   
    begin
       hyper_value := hypo_value ;
    exception
@@ -74,6 +76,6 @@ begin
 	               Put_Line("Assigning hypo_value to hyper_value");
 	               Put_Line(Ada.Exceptions.Exception_Message(Event)) ;
    end ;
-   -- codemd: end
+
 
 end blood_chem ;
