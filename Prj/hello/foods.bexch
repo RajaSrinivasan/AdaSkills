@@ -1,0 +1,17 @@
+[GENERATED OBJECT FILE]
+b__foods.o
+[PROJECT FILES]
+/Users/rajasrinivasan/Prj/GitLab/TechAdaBook/Prj/hello/hello.gpr
+20241114121058 05cbdde1dc4b49fcfd0beb39cccd04cd
+[BOUND OBJECT FILES]
+/Users/rajasrinivasan/Prj/GitLab/TechAdaBook/Prj/hello/foods.o
+[GENERATED SOURCE FILES]
+b__foods.ads
+b__foods.adb
+b__foods.ali
+[RESULTING OPTIONS]
+-L/Users/rajasrinivasan/Prj/GitLab/TechAdaBook/Prj/hello/
+-L/Users/rajasrinivasan/Prj/GitLab/TechAdaBook/Prj/hello/
+-L/opt/gcc-14.1.0-1-aarch64/lib/gcc/aarch64-apple-darwin21/14.1.0/adalib/
+-static
+/opt/gcc-14.1.0-1-aarch64/lib/gcc/aarch64-apple-darwin21/14.1.0/adalib/libgnat.a
