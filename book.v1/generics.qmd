@@ -1,0 +1,89 @@
+# Generics
+
+In the earlier chapters we had brief encounters with containers like **Vector**s from the predefined library. Behind the curtains all the **container**s are **generic** in the sense that the individual items are of an unspecified data type. In **Ada** such generic packages though parameterized with the data type of the contained items, the entire source is compiled and verified for syntax and in many cases semantic consistency (where possible).
+
+In this projectlet, we will tackle a challenge encountered in embedded applications by designing a generic package.
+
+## Problem Statement
+
+Embedded applications tend to live ***forever*** ie once powered on, they function without any arbitrary terminations till explicitly shutdown in a planned way. An insulin delivery pump for example continues to perform its function thought it might ***sleep*** most of the time waking up periodically to deliver say a basal insulin dosage. Temperature control of houses, office buildings, robots operating in a warehouse assembling products are other examples.
+
+In all such instances certain variables e.g. setpoints can be considered critical. Any corruption of such **critical** variables due to application malfunction, electrical malfunction or other such disturbances if not detected could lead to disastrous consequences.
+
+Several techniques are followed in manipulating such critical variables:
+
+-   Protect with a checksum or a CRC. Recompute the checksum every time such a variable is updated and cross verify the CRC when accessing them.
+
+-   Store the values in multiple copies and compare them every time they are accessed. While accessing if the copies are not identical then handle this as a serious failure.
+
+Both have their benefits; the first however may impose a moderately higher compute load which may be intolerable in an embedded environment. In this projectlet the latter approach is illustrated using Generics.
+
+```{r}
+```
+
+## Design Consideration
+
+The entire support should be designed to be agnostic to the type of the critical variable. In addition the constraint checking while retrieving the values would require specifial **Get** and **Set** support.
+
+```{bash}
+~/bin/codemd ../../toolkit/adalib/src/critical.ads -x Generic -l
+```
+
+Of particular note is the **Allocator**. While typically the variables could just be anywhere in RAM, or heap, this package supports provide different allocators for the primary value and a distinct one for the backup or secondary copy. In embedded applications these might reside in distinct ***section***s relocatable at link time. This provides additional protection or ability to detect corruptions.
+
+Of course once a corruption is detected, the consequence is dependent entirely on the application. This generic package simply raises an appropriate exception that can be handled by the application.
+
+## Getter and Setters for the variable
+
+Values of the variables then have to be stored in distinct memory locations - provided by the allocator. While accessing the 2 copies are compared using the equality function ("=") which is a parameter to the generic package.
+
+```{bash}
+~/bin/codemd ../../toolkit/adalib/src/critical.adb -x GetSet -l
+```
+
+The first time a value is assigned, the allocators are invoked to assign the storage. Once allocated they are never deallocated which is typical for this application.
+
+This implementation compares the 2 values while accessing as well as while the values are being adjusted.
+
+## Specialization
+
+Depending on an application's critical variable, the generic package is **instantiate**d:
+
+```{bash}
+~/bin/codemd ../../toolkit/adalib/src/critical_float.ads -x Float -l
+```
+
+## Application
+
+This simple application has 2 critical variables which are manipulated as follows"
+
+```{bash}
+~/bin/codemd ../../toolkit/examples/cvar/src/cvars.ads -x Variables -l
+```
+
+The variables are defined in this package. This is not by necessity and is more a convenience. In particular the package body makes it automatic to provide the requisite allocators. In this example a trivial allocator is provided:
+
+```{bash}
+~/bin/codemd ../../toolkit/examples/cvar/src/cvars.adb -x Implement -l
+```
+
+The allocator which simply uses the **new** keyword which in turn allocates the memory from the default **heap** is provided. Initializing the allocator is done as part of the **elaboration** of the package. The elaboration happens implicitly without having to be explicitly invoked.
+
+The variables are Set and retrieved using the appropriate methods:
+
+```{bash}
+~/bin/codemd ../../toolkit/examples/cvar/src/cvar.adb -x Application -l
+```
+
+In this example, the critical variables are **Float**s. The critical variable may be of any datatype including **record**s.
+
+## Implementation
+
+A sample implementation of the projectlets is available from:
+
+<https://gitlab.com/ada23/toolkit.git>
+
+```         
+Application Direcotry: examples/cvar 
+Library support: adalib/src/critical.ad[sb]
+```

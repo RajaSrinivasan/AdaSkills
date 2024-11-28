@@ -17,6 +17,7 @@ book:
     - strongtypes.qmd
     - package.qmd
     - text.qmd
+    - generics.qmd
     - summary.qmd
 
 bibliography: references.bib
