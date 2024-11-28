@@ -8,3 +8,13 @@
 cr<-paste(Sys.Date(),Sys.time())
 print(cr)
 ```
+
+Welcome to **Ada for Scientists and Engineers**. You are a scientist, engineer or a computer science enthusiast who is looking to get an exposure to **Ada**. Perhaps with some prior programming experience in **C** or **C++** or maybe **Python**. Ada is a great choice - another tool to add to your arsenal. It may (or in most cases may not) be a language in your ***daytime job***. Does not matter. It is not the syntax or the IDE that is going to be beneficial to you. It is the discipline of engineering software with extreme precision, with proper separation of specifications and implementation, the strong data typing and the depth of help provided behind the scenes by the compiler and the runtime that you are going to take away.
+
+At the same time, hope you wont be disappointed that this book will not be dwelling on basic syntactic rules. Many a text book is available for that. The emphasis in this book will be in **doing**. Design and development **projectlet**s, to meet clear, simple objectives will be outlined with annotations on the programming language features that can be used to stitch a solution.
+
+A **projectlet** is a small project that can be realized in a very short time. The functions can contribute to your personal library. Arguably with many limitations and perhaps not quite ready for worldwide application. But the techniques you learn will contribute to building robust tools given the requisite resources.
+
+Nor I hope are the learnings very specific to **Ada**. The specifications have been implemented in other programming languages as a learning method. **Go**, **C#**, **Python** are some of the other languages that have been used. In my professional life, I used to assign a small selection of these projectlets to new team members to sharpen their skills and to demonstrate proficiency before being assigned more challenging tasks.
+
+I invite you to exercise the sample code provided, make suggested improvements and even tackle the stretch projects. If nothing else, it is a lot of fun. The sample solutions are not necessarily without issues; not the best way to get the results very likely. They can all use improvements. It would delight me no end to receive criticisms and even better an improved solution. This will in fact benefit my own journey into **Julia** next is going to take this approach and hopefully might even result in a translation of this book to Julia.

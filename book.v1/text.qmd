@@ -1,0 +1,194 @@
+# Text Processing
+
+In this chapter we will tackle simple text processing.
+
+## Learning Objectives
+
+-   Command Line processing
+
+-   Regular Expressions and Pattern Matching
+
+-   Exceptions and error handling
+
+-   Pointers
+
+-   File system
+
+```{r}
+
+```
+
+## Projectlet - vrex
+
+There are quite a few resources e.g. <https://regex101.com> that help understand regular expressions better. For anyone tasked with validating say a phone number or postal code with international applications, such tools help experiment. This project builds such a tool but without any of the scaffolding like the web etc. A command line utility that can validate a string against a regular expression. As an extension, validate all the lines in a file against this pattern.
+
+```{bash}
+~/bin/vrex -h
+```
+
+Simple usage examples:
+
+```{bash}
+~/bin/vrex procedure Procedure
+```
+
+The above does not **match** since case sensitivity is the default option. When we ignore the case, the match is successful as shown:
+
+```{bash}
+~/bin/vrex -c procedure Procedure
+```
+
+On the other hand we could accept either case for just the first character:
+
+```{bash}
+~/bin/vrex "[pP]rocedure" Procedure
+```
+
+And match each line of a file:
+
+```{bash}
+~/bin/vrex "[pP]rocedure" -f ../../toolkit/examples/vrex/src/*.ad*
+```
+
+In comparison, since **vrex** matches entire lines:
+
+```{bash}
+~/bin/vrex ".*[pP]rocedure.*" -f ../../toolkit/examples/vrex/src/*.ad*
+```
+
+### Implementation
+
+The requirements are simple enough and the predefined library supports the package **GNAT.RegExp** which has the necessary support. So the environment is rather sparse:
+
+```{bash}
+~/bin/codemd ../../toolkit/examples/vrex/src/impl.adb -x Environment -l
+```
+
+To match a string argument:
+
+```{bash}
+~/bin/codemd ../../toolkit/examples/vrex/src/impl.adb -x RegExp -l
+```
+
+And match each line of a file:
+
+```{bash}
+~/bin/codemd ../../toolkit/examples/vrex/src/impl.adb -x ExpCompile -l
+```
+
+Note the compilation of the RegExp just once - the first time. The variable **pcompiled** is an **access** type variable - which is a pointer but to an object of a specific data type **GNAT.RegExp** in this case. Assignments to it can only be pointers to other GNAT.RegExp objects. The default value of this and all access variables is the special value **NULL**. Internally NULL may be any value but does not point to any object.
+
+An assumption is made in this projectlet that the search is for the same expression in a series of files.
+
+## Projectlet - search
+
+The goal of this projectlet is a utility to search text files for either a candidate string or a **Regular Expression**; optionally the candidate can be replaced by a replacement string. This can for example be used to convert all occurrences of e.g. PROcedure to procedure. The output of such a replacement is created as a new file (not overriding the input) in a specified directory. The entire operation is driven by the command line:
+
+```{bash}
+~/bin/frep -h
+```
+
+### Analysis of the requirements
+
+Processing the command line would involve handling a mutually exclusive set of switches **-s** and **-r**. In addition the switch **-R** is optional but should always be accompanied by **-o**. Fairly simple but typical of most command language driven utilities e.g. the C compiler.
+
+Searching for a candidate string in a text file may be considered simple. Searching for a regular expression will need a library.
+
+The input file is not overwritten and the substituted output shall be written to an output directory with the same name as the input file. File systems are the domain that this exposes us to.
+
+In this projectlet **exception**s are used to announce unexpected situations - particularly deep in the implementation.
+
+The implementation then depends on the predefined language environment:
+
+```{bash}
+~/bin/codemd ../../toolkit/examples/frep/src/impl.adb -x Environment -l
+```
+
+and for command line processing:
+
+```{bash}
+~/bin/codemd ../../toolkit/examples/frep/src/cli.adb -x Environment -l
+```
+
+Packages referenced in the above, particularly **Ada.Exceptions**, **GNAT.Source_Info**, **GNAT.Regpat**, **GNAT.Strings** will be encountered repeatedly.
+
+### Command Line Processing
+
+The workhorse for command line processing is the **GNAT.Command_Line** package. The switches that need to be handled are declared as:
+
+```{bash}
+~/bin/codemd ../../toolkit/examples/frep/src/cli.adb -x Define -l
+```
+
+The command line is processed and checked for consistency and completeness before the application is initiated:
+
+```{bash}
+~/bin/codemd ../../toolkit/examples/frep/src/cli.adb -x Check -l
+```
+
+Any inconsistent inputs are handled by utilizing the **exception** mechanism which immediately returns control to an exception handler or the enclosing environment if none provided.
+
+### Regular Expression handling
+
+If the command line specified a regular expression either as a search candidate or as a replacement candidate, the same regular expression is applied to each file in the command line.
+
+Optimal use of regular expressions involves ***compiling*** the expression once and use the compiled output repeatedly e.g. for each line in the input as illustrated:
+
+```{bash}
+~/bin/codemd ../../toolkit/examples/frep/src/impl.adb -x Compile -l
+```
+
+Once compiled the matches of the expression in each line is straightforward:
+
+```{bash}
+~/bin/codemd ../../toolkit/examples/frep/src/impl.adb -x Search -l
+```
+
+Of course if the candidate is a simple string, the compilation and the compiled expression are irrelevant but the general approach is identical.
+
+If a replacement is requested, then instead of printing the results, the candidate is replaced by the replacement but written to a copy of the input file. Any lines which dont contain the candidate are copied verbatim to the output file:
+
+```{bash}
+~/bin/codemd ../../toolkit/examples/frep/src/impl.adb -x Replace -l
+```
+
+### Exceptions
+
+Handling and raising exceptions is a way to deal with anomalies particularly in deeply embedded code. Command Language processing utilizes this mechanism:
+
+```{bash}
+~/bin/codemd ../../toolkit/examples/frep/src/cli.adb -x Exception -l
+```
+
+in collaboration with the enclosing procedure:
+
+```{bash}
+~/bin/codemd ../../toolkit/examples/frep/src/frep.adb -x Exception -l
+```
+
+### Driving the entire project
+
+Putting all of the above together, the utility analyzes the command line and calls the appropriate implementations to perform the required function:
+
+```{bash}
+~/bin/codemd ../../toolkit/examples/frep/src/frep.adb -x Overall -l
+```
+
+## Stretch
+
+-   Instead of introducing special markers in the output when candidates are found in the input, highlight the text in the output for the strings found. Optionally find all instances in each line instead of stopping at the first successful find. Optionally handle binary files instead of just text files.
+
+-   Code examples in the book have all been produced by the tool **codemd** which processes text files, looking for markup commands. Markup commands are specified and compiled as regular expressions somewhat patterned as above. The language agnostic implementation at <https://gitlab.com/ada23/codemd.git> can be improved e.g. to provide a caption and numbering for each segment of code.
+
+-   In the **GNAT** programming system, there is a third tool - a family of packages **GNAT.Spitbol** which provide arguably the most powerful pattern matching support. Based on the decades old **SNOBOL** pattern matching system, this set of packages bring the same power with an API. Implementing a preprocessor for C to convert the **enum** definitions to be more like **Ada** e.g. by adding support for attributes like ***Image***, ***Succ***, ***Pred*** is a worthwhile exercise.
+
+## **Sample Implementation**
+
+A sample implementation of the projectlets is available from:
+
+<https://gitlab.com/ada23/toolkit.git>
+
+```         
+Direcotry: examples/vrex 
+Directory: examples/frep
+```

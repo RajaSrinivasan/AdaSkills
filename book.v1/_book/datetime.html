@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Ada for Scientists and Engineers - 2&nbsp; Date and Time Handling</title>
+<title>Ada for Scientists and Engineers - 5&nbsp; Date and Time Handling</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -64,8 +64,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./summary.html" rel="next">
-<link href="./intro.html" rel="prev">
+<link href="./strongtypes.html" rel="next">
+<link href="./libraries.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
@@ -108,7 +108,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar,#quarto-sidebar-glass" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-      <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./datetime.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Date and Time Handling</span></a></li></ol></nav>
+      <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./datetime.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Date and Time Handling</span></a></li></ol></nav>
       <a class="flex-grow-1" role="button" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar,#quarto-sidebar-glass" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
       </a>
       <button type="button" class="btn quarto-search-button" aria-label="" onclick="window.quartoOpenSearch();">
@@ -147,14 +147,50 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./hello.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Hello</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./fileio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">File Input/Output</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./libraries.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Numerical Libraries</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./datetime.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Date and Time Handling</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Date and Time Handling</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./strongtypes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Strong Types</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./package.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Packages</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./text.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Text Processing</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./summary.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
   </div>
 </li>
     </ul>
@@ -167,13 +203,26 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#date-of-birth" id="toc-date-of-birth" class="nav-link active" data-scroll-target="#date-of-birth"><span class="header-section-number">2.1</span> Date of Birth</a>
+  <li><a href="#date-of-birth" id="toc-date-of-birth" class="nav-link active" data-scroll-target="#date-of-birth"><span class="header-section-number">5.1</span> Date of Birth</a>
   <ul class="collapse">
-  <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link" data-scroll-target="#learning-objectives"><span class="header-section-number">2.1.1</span> Learning Objectives</a></li>
-  <li><a href="#projectlet-specification" id="toc-projectlet-specification" class="nav-link" data-scroll-target="#projectlet-specification"><span class="header-section-number">2.1.2</span> Projectlet Specification</a></li>
-  <li><a href="#sample-runs" id="toc-sample-runs" class="nav-link" data-scroll-target="#sample-runs"><span class="header-section-number">2.1.3</span> Sample Runs</a></li>
-  <li><a href="#implementation" id="toc-implementation" class="nav-link" data-scroll-target="#implementation"><span class="header-section-number">2.1.4</span> Implementation</a></li>
+  <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link" data-scroll-target="#learning-objectives"><span class="header-section-number">5.1.1</span> Learning Objectives</a></li>
+  <li><a href="#projectlet-specification" id="toc-projectlet-specification" class="nav-link" data-scroll-target="#projectlet-specification"><span class="header-section-number">5.1.2</span> Projectlet Specification</a></li>
+  <li><a href="#sample-runs" id="toc-sample-runs" class="nav-link" data-scroll-target="#sample-runs"><span class="header-section-number">5.1.3</span> Sample Runs</a></li>
+  <li><a href="#implementation" id="toc-implementation" class="nav-link" data-scroll-target="#implementation"><span class="header-section-number">5.1.4</span> Implementation</a></li>
   </ul></li>
+  <li><a href="#multiple-dates" id="toc-multiple-dates" class="nav-link" data-scroll-target="#multiple-dates"><span class="header-section-number">5.2</span> Multiple Dates</a>
+  <ul class="collapse">
+  <li><a href="#learning-objectives-1" id="toc-learning-objectives-1" class="nav-link" data-scroll-target="#learning-objectives-1"><span class="header-section-number">5.2.1</span> Learning Objectives</a></li>
+  <li><a href="#projectlet-specifications" id="toc-projectlet-specifications" class="nav-link" data-scroll-target="#projectlet-specifications"><span class="header-section-number">5.2.2</span> Projectlet Specifications</a></li>
+  <li><a href="#sample-runs-1" id="toc-sample-runs-1" class="nav-link" data-scroll-target="#sample-runs-1"><span class="header-section-number">5.2.3</span> Sample runs</a></li>
+  <li><a href="#implementation-1" id="toc-implementation-1" class="nav-link" data-scroll-target="#implementation-1"><span class="header-section-number">5.2.4</span> Implementation</a></li>
+  </ul></li>
+  <li><a href="#timespan" id="toc-timespan" class="nav-link" data-scroll-target="#timespan"><span class="header-section-number">5.3</span> Timespan</a>
+  <ul class="collapse">
+  <li><a href="#learning-objectives-2" id="toc-learning-objectives-2" class="nav-link" data-scroll-target="#learning-objectives-2"><span class="header-section-number">5.3.1</span> Learning Objectives</a></li>
+  <li><a href="#sample-runs-2" id="toc-sample-runs-2" class="nav-link" data-scroll-target="#sample-runs-2"><span class="header-section-number">5.3.2</span> Sample Runs</a></li>
+  </ul></li>
+  <li><a href="#sample-implementation" id="toc-sample-implementation" class="nav-link" data-scroll-target="#sample-implementation"><span class="header-section-number">5.4</span> <strong>Sample Implementation</strong></a></li>
   </ul>
 </nav>
     </div>
@@ -182,7 +231,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Date and Time Handling</span></h1>
+<h1 class="title"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Date and Time Handling</span></h1>
 </div>
 
 
@@ -197,29 +246,29 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 </header>
 
-<p>The topic for this chapter is Date and Time. We will attempt to deal with days, hours as well as at the milli,micro and nano second scales.</p>
-<section id="date-of-birth" class="level2" data-number="2.1">
-<h2 data-number="2.1" class="anchored" data-anchor-id="date-of-birth"><span class="header-section-number">2.1</span> Date of Birth</h2>
-<section id="learning-objectives" class="level3" data-number="2.1.1">
-<h3 data-number="2.1.1" class="anchored" data-anchor-id="learning-objectives"><span class="header-section-number">2.1.1</span> Learning Objectives</h3>
+<p>The topic for this chapter is Date and Time. Deceptively simple, handling dates and times in the context of leap years, across time zones and daylight savings and other such phenomena make this extremely complicated. In a projectlet or 2, we will explore some problems and thus exercise the predefined libraries of the language.</p>
+<section id="date-of-birth" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="date-of-birth"><span class="header-section-number">5.1</span> Date of Birth</h2>
+<section id="learning-objectives" class="level3" data-number="5.1.1">
+<h3 data-number="5.1.1" class="anchored" data-anchor-id="learning-objectives"><span class="header-section-number">5.1.1</span> Learning Objectives</h3>
 <ul>
 <li><p>Convert Date and Time between internal and Printable formats</p></li>
 <li><p>Arithmetic with Date, Time and Duration</p></li>
 </ul>
 </section>
-<section id="projectlet-specification" class="level3" data-number="2.1.2">
-<h3 data-number="2.1.2" class="anchored" data-anchor-id="projectlet-specification"><span class="header-section-number">2.1.2</span> Projectlet Specification</h3>
+<section id="projectlet-specification" class="level3" data-number="5.1.2">
+<h3 data-number="5.1.2" class="anchored" data-anchor-id="projectlet-specification"><span class="header-section-number">5.1.2</span> Projectlet Specification</h3>
 <p>Given a date of birth argument, compute and printout the age, details of the 50th, 60th and other significant birthdays. Leap years should be handled appropriately.</p>
 </section>
-<section id="sample-runs" class="level3" data-number="2.1.3">
-<h3 data-number="2.1.3" class="anchored" data-anchor-id="sample-runs"><span class="header-section-number">2.1.3</span> Sample Runs</h3>
+<section id="sample-runs" class="level3" data-number="5.1.3">
+<h3 data-number="5.1.3" class="anchored" data-anchor-id="sample-runs"><span class="header-section-number">5.1.3</span> Sample Runs</h3>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/bday</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Bday.P1
 Date of Birth          1986-04-01 06:00:01
 Day of the Week        TUESDAY
-Age (days)              14089
+Age (days)              14119
    (years)              38
 Birthday at Age  50    2036-04-01 04:00:00 TUESDAY
 Birthday at Age  60    2046-04-01 05:00:00 SUNDAY
@@ -230,15 +279,11 @@ Birthday at Age  100   2086-04-01 04:00:00 MONDAY</code></pre>
 </div>
 </div>
 </section>
-<section id="implementation" class="level3" data-number="2.1.4">
-<h3 data-number="2.1.4" class="anchored" data-anchor-id="implementation"><span class="header-section-number">2.1.4</span> Implementation</h3>
-<p><strong>Complete Project</strong></p>
-<p>A sample implementation is available from:</p>
-<pre><code>git@gitlab.com:RajaSrinivasan/TechAdaBook.git
-Directory: Prj/datetime</code></pre>
+<section id="implementation" class="level3" data-number="5.1.4">
+<h3 data-number="5.1.4" class="anchored" data-anchor-id="implementation"><span class="header-section-number">5.1.4</span> Implementation</h3>
 <p><strong>Predefined Libraries</strong></p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/codemd</span> ../Prj/datetime/bday/src/bday.adb <span class="at">-x</span> Environment <span class="at">-l</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/codemd</span> ../Prj/datetime/bday/src/bday.adb <span class="at">-x</span> Environment <span class="at">-l</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>0006 | with Ada.Calendar; use Ada.Calendar;
 0007 | with Ada.Calendar.Formatting;
@@ -247,7 +292,7 @@ Directory: Prj/datetime</code></pre>
 </div>
 <p><strong>Date of Birth Computations</strong></p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/codemd</span> ../Prj/datetime/bday/src/bday.adb <span class="at">-x</span> Calc <span class="at">-l</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/codemd</span> ../Prj/datetime/bday/src/bday.adb <span class="at">-x</span> Calc <span class="at">-l</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>0022 |    procedure Show_Birthday( dob : Ada.Calendar.Time ; age : Positive) is
 0023 |       reqbday : Ada.Calendar.Time ;
@@ -262,9 +307,177 @@ Directory: Prj/datetime</code></pre>
 0032 |    end Show_Birthday;</code></pre>
 </div>
 </div>
-
-
 </section>
+</section>
+<section id="multiple-dates" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="multiple-dates"><span class="header-section-number">5.2</span> Multiple Dates</h2>
+<section id="learning-objectives-1" class="level3" data-number="5.2.1">
+<h3 data-number="5.2.1" class="anchored" data-anchor-id="learning-objectives-1"><span class="header-section-number">5.2.1</span> Learning Objectives</h3>
+<ul>
+<li><p>Date Comparison</p></li>
+<li><p>Passage of Time</p></li>
+</ul>
+</section>
+<section id="projectlet-specifications" class="level3" data-number="5.2.2">
+<h3 data-number="5.2.2" class="anchored" data-anchor-id="projectlet-specifications"><span class="header-section-number">5.2.2</span> Projectlet Specifications</h3>
+<ul>
+<li><p>Given 2 dates, determine which is older. Essentially date comparisons.</p></li>
+<li><p>Assuming these are dates of birth, determine the year when the older age will be double the younger. Triple the younger.</p></li>
+</ul>
+</section>
+<section id="sample-runs-1" class="level3" data-number="5.2.3">
+<h3 data-number="5.2.3" class="anchored" data-anchor-id="sample-runs-1"><span class="header-section-number">5.2.3</span> Sample runs</h3>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/dates</span> 1996-10-07</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>dates
+dates.P1
+Person A
+    Birthday              1986-04-01 06:00:01
+    Day of the Week       TUESDAY
+    Age today              14119 days
+                        38 years
+Person B
+    Birthday              1996-10-07 06:00:01
+    Day of the Week       MONDAY
+    Age today              10277 days
+                        28 years
+Person A is older
+Age difference is  3842 days
+               or  10 years
+Double the Age
+On 2006-10-07 04:00:00
+Person B
+ will be                10 years old
+Person A
+ will be                20 years old</code></pre>
+</div>
+</div>
+</section>
+<section id="implementation-1" class="level3" data-number="5.2.4">
+<h3 data-number="5.2.4" class="anchored" data-anchor-id="implementation-1"><span class="header-section-number">5.2.4</span> Implementation</h3>
+<section id="code-fragments" class="level4" data-number="5.2.4.1">
+<h4 data-number="5.2.4.1" class="anchored" data-anchor-id="code-fragments"><span class="header-section-number">5.2.4.1</span> Code fragments</h4>
+<p>Given 2 dates of birth determine who is older. Then project when the older person will be double the age of the younger person.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/codemd</span> ../Prj/datetime/bday/src/dates.adb <span class="at">-x</span> Compare <span class="at">-l</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0067 |    procedure AgeDiff (operson : String; od : Time; yperson : String; yd : Time)
+0068 |    is
+0069 |       agediff   : Day_Count;
+0070 |       yearsdiff : Integer;
+0071 |       dblage    : Time := od;
+0072 |    begin
+0073 |       Put ("Person ");
+0074 |       Put (operson);
+0075 |       Put_Line (" is older");
+0076 |       agediff   := yd - od;
+0077 |       yearsdiff := Integer (agediff / days_in_year);
+0078 |       Put ("Age difference is ");
+0079 |       Put (agediff'Image);
+0080 |       Put_Line (" days");
+0081 |       Put ("               or ");
+0082 |       Put (yearsdiff'Image);
+0083 |       Put_Line (" years");
+0084 |       Put_Line ("Double the Age");
+0085 |       dblage := Age (yd, yearsdiff);
+0086 | 
+0087 |       Put ("On ");
+0088 |       Put_Line (Formatting.Image (dblage));
+0089 |       Show_Age (yperson, yd, dblage);
+0090 |       Show_Age (operson, od, dblage);
+0091 |    end AgeDiff;</code></pre>
+</div>
+</div>
+<p>Add a number of years to a date of birth.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/codemd</span> ../Prj/datetime/bday/src/dates.adb <span class="at">-x</span> AddYears <span class="at">-l</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0057 |    function Age (dob : Time; years : Integer) return Time is
+0058 |       agedTime : Time := dob;
+0059 |    begin
+0060 |       agedTime :=
+0061 |         Time_Of (Year_Number (Year (dob) + years), Month (dob), Day (dob));
+0062 |       return agedTime;
+0063 |    end Age;</code></pre>
+</div>
+</div>
+</section>
+</section>
+</section>
+<section id="timespan" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="timespan"><span class="header-section-number">5.3</span> Timespan</h2>
+<section id="learning-objectives-2" class="level3" data-number="5.3.1">
+<h3 data-number="5.3.1" class="anchored" data-anchor-id="learning-objectives-2"><span class="header-section-number">5.3.1</span> Learning Objectives</h3>
+<ul>
+<li><p>Sleep or delay execution for a specified length of time</p></li>
+<li><p>Set an alarm to wake up at a specific time</p></li>
+<li><p>Creating a widget to help identify performance sensitive sections of code</p></li>
+</ul>
+</section>
+<section id="sample-runs-2" class="level3" data-number="5.3.2">
+<h3 data-number="5.3.2" class="anchored" data-anchor-id="sample-runs-2"><span class="header-section-number">5.3.2</span> Sample Runs</h3>
+<p>Sleep for a specified length of time</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/realtime</span> p1</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>realtime
+realtime.P1
+Sleeping for  3.000000000 seconds
+Woke up
+Slept from 2024-11-27 00:33:49 to 2024-11-27 00:33:52</code></pre>
+</div>
+</div>
+<p>Sleep till a specified time or set an alarm</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/realtime</span> p2</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>realtime
+realtime.P2
+Sleeping till 2024-11-27 00:34:01 seconds
+Woke up
+Slept from 2024-11-27 00:33:52 to 2024-11-27 00:34:01</code></pre>
+</div>
+</div>
+<p>Perform computations and measure the time it takes for different count of cycles.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/codemd</span> ../Prj/datetime/bday/src/realtime.adb <span class="at">-x</span> Time <span class="at">-l</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0079 |       Put ("Starting computations ");
+0080 |       Put (iterations'Image);
+0081 |       Put (" cycles");
+0082 |       t1 := Clock;
+0083 | 
+0084 |       for i in 1 .. iterations loop
+0085 |          result := Cosh (Float (i) * vf) + Sinh (Float (i) * vf);
+0086 |       end loop;
+0087 |       t2 := Clock;
+0088 |       Put ("Completed ");
+0089 |       Put (Duration'Image (t2 - t1));
+0090 |       Put_Line (" seconds");</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/realtime</span> p3 10000</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/realtime</span> p3 20000</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>realtime
+realtime.P3
+Starting computations  10240000 cyclesCompleted  0.060509000 seconds
+realtime
+realtime.P3
+Starting computations  20480000 cyclesCompleted  0.110613000 seconds</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="sample-implementation" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="sample-implementation"><span class="header-section-number">5.4</span> <strong>Sample Implementation</strong></h2>
+<p>A sample implementation of the projectlets is available from:</p>
+<pre><code>https://gitlab.com/RajaSrinivasan/TechAdaBook.git
+Directory: Prj/datetime</code></pre>
+
+
 </section>
 
 </main> <!-- /main -->
@@ -503,13 +716,13 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
 </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./intro.html" class="pagination-link">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span>
+      <a href="./libraries.html" class="pagination-link">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Numerical Libraries</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./summary.html" class="pagination-link">
-        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Summary</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./strongtypes.html" class="pagination-link">
+        <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Strong Types</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

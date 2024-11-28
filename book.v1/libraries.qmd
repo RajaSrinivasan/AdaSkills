@@ -75,7 +75,11 @@ The curve **hypotrochoid** and its parameteric equations are found in [Wikipedia
 
 **Plot**
 
-![Hypotrochoid](images/troch-01.png) 
+![Hypotrochoid](images/troch-01.png)
+
+## Stretch
+
+1.  [Step response in the time domain](https://en.wikipedia.org/wiki/RC_circuit) gives an overview of the step response in the time domain of a capacitor and a resistor. Given a circuit with a resistor and a capacitor in series, generate the voltages across each component when a DC voltage is applied in a CSV file to enable plotting.
 
 ## **Sample Implementation**
 

@@ -74,13 +74,13 @@ It is based on the basic *float* data type but *Glucose_Concentration_Type* is a
 ~/bin/codemd ../Prj/hello/src/blood_chem.adb -x Exception -l
 ```
 
-### Sample Runs
+**Runtime**
 
 ```{bash}
 ~/bin/blood_chem
 ```
 
-### **Sample Implementation**
+## **Sample Implementation**
 
 A sample implementation of the projectlets is available from:
 

@@ -22,7 +22,7 @@ Code organization is a key to building reliable applications. With this in mind,
 
 ```
 
-## Projectlet - fileio 
+## Projectlet - fileio
 
 ### Sample Runs
 
@@ -136,7 +136,11 @@ A file is then read as a block of binary data and converted into hex strings:
 
 ```
 
-### **Sample Implementation**
+## Stretch
+
+1.  **Resource Packer:** the goal is to enable executables to include resources such as graphics files or other files as resources instead of external files. A word puzzle application for example can then use the resource at runtime instead of having to be given a file to load. The output expected is a source file in a suitable language such as **Ada** that can be compiled as a part of the application. [Reference Implementation](https://gitlab.com/ada23/fileres.git)
+
+## **Sample Implementation**
 
 A sample implementation of the projectlets is available from:
 

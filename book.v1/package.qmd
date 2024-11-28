@@ -1,0 +1,139 @@
+# Packages
+
+It is time to get serious about code organization separating **Specifications** from **Implementation**. Though we did not dwell upon it, we encountered a package **hex** in the **dump** projectlet. In addition, the predefined language environment is made available to us primarily as packages.
+
+In this chapter, a package to support **CSV** or Comma Separated Variable files is developed. The package is then applied to load and utilize a **foods** database leveraging the work done in an earlier chapter.
+
+## Learning Objectives
+
+-   Code Organization by packages
+
+-   Information hiding
+
+-   Richer Data Structures
+
+-   Container support in the Predefined Library
+
+```{r}
+
+```
+
+## Projectlet - csv package
+
+The separation of the **specification** of a feature from the details of implementation is central to the notion of packages's. By stating the interface specifications, the user or application is restricted in the interaction with the ***facility***. This affords the freedom to change the implementation e.g. more optimally or handling edge cases without imposing any changes on the user. In the following, a facility to support CSV files is specified:
+
+```{bash}
+~/bin/codemd ../../toolkit/adalib/src/csv.ads -x Spec -l
+```
+
+In the above, the variable Debug is **public** and is thus can be read or even written by the user. Presumably the implementation uses this variable in some way but not specified.
+
+An exception, a data type and a pointer to this data type are also declared. The application can then access these data types. However note that the ***File_Object_Type*** is designated private implying the details ie elements of this record are not accessible by the user.
+
+The type **File_Type** is akin to a pointer though in Ada unlike **C**, this pointer can only point an object of tye type **File_Object_Type**. By default variables of this type will contain the value **NULL** which does not point to any object.
+
+We also create a package String_Vectors_Pkg based on the template package Indefinite_Vectors one of quite a few **container** data structures supported by the language. The key data type from this package **Vector** is used to store the column names of the file.
+
+Encountering for the first time a record data structure is similar to **C**. Of the members the **Session** draws from a library package **GNAT.awk** which is a programmatic interface supporting the **awk** semantics.
+
+The interface specification or the contract provides the means to interact with the library:
+
+```{bash}
+~/bin/codemd ../../toolkit/adalib/src/csv.ads -x Interface -l
+```
+
+The segments above should be sufficient to write an application using the facility as shown in the following fragment.
+
+```{bash}
+~/bin/codemd ../../toolkit/examples/meals/src/foods.adb -x CSVLoad -l
+```
+
+The CSV file is **open**ed, **close**d and lines **Get_Line**d very similar to any text file. Additional functions retrieve the fields from each line. Field values are retrieved by their column number and returned as Strings. The user of CSV performs appropriate data conversions. The **meals** projectlet below puts the rest of the operation in context.
+
+## Projectlet: meals
+
+In this projectlet, a food database is maintained as a CSV file. The database contains name, Glycemic Index, Glycemic Load, Calories and Protein content of food items. Once we have this, we can compute the total Calories of a meal containing the list of items along with the number of servings included. This could potentially be useful to determine Insulin bolus dosage for example for diabetics.
+
+### Requirements
+
+-   Primary Input is a CSV file detailing a meal. Each line indicates a food item and the number of servings of the item.
+
+-   Goal is to compute the total number of calories. This is done by referring to a foods database.
+
+-   Foods Database is a CSV file providing a list of food items, including their name, Serving Size, Calories per serving and other relevant information.
+
+### Example Usage
+
+```{bash}
+~/bin/meals ../../toolkit/examples/meals/breakfast.csv ../../toolkit/examples/meals/foods.csv
+```
+
+### Detailed Design 
+
+The meal contents are structured as:
+
+```{bash}
+~/bin/codemd ../../toolkit/examples/meals/src/foods.ads -x Dish -l
+
+```
+
+A meal then is a collection of these.
+
+Similarly the Foods Database items are structured as:
+
+```{bash}
+~/bin/codemd ../../toolkit/examples/meals/src/foods.ads -x FoodItem -l
+```
+
+The foods database is a collection of these food items.
+
+**Collections**
+
+For both the foods database and each meal, a simple data structure like an array will be a good starting point. However, with the strong typing constraints, it becomes a bit challenging to size the arrays appropriately. A dynamically growing datastructure might be more suitable. **Ada** incorporate a rich library of **Container**s to choose from. The needs of this projectlet can be met by **Ada.Containers.Vector**s.
+
+The container library provides templates of data structures or in **Ada** terminology **package**s from which application specific facilities are created by **instantiation** - a technical term for marrying the library specification with a specific data structure like so:
+
+```{bash}
+~/bin/codemd ../../toolkit/examples/meals/src/foods.ads -x Database -l
+```
+
+In this instance, a custom **package** has been designed - **FoodsDatabase_Pkg** which in turn created a datatype **FoodsDatabase_Pkg.Vector** which serves as the database of foods. Further API can be specified around these specifications as illustrated. The key function is the **Find** which returns the full details from the database based on the item name.
+
+Using the same generic package, a distinct package is created for the meal itself like so:
+
+```{bash}
+~/bin/codemd ../../toolkit/examples/meals/src/foods.ads -x Meals -l
+```
+
+The main requirement of the program namely the computation of the total caloric content of a meal is to be found in the **body** of the package foods. This body then is the home for the implementation of all the **procedure**s and **function**s comprising the package.
+
+```{bash}
+~/bin/codemd ../../toolkit/examples/meals/src/foods.adb -x Calories -l
+
+```
+
+## Refinement
+
+The sample implementation provided is sufficient for pedagogic purposes but is not robust enough which is left as an exercise. Some potential improvements that will belong in a **real** application are:
+
+-   Case insensitivity for food item names
+
+-   Robustness in handling malformed, corrupted database files
+
+-   Foods Database file location. Currently the default specification does not include any directory specification for the database file or the meals file itself
+
+## Stretch
+
+1.  Design a Project activities notebook. Over the day, one might be working on several projects and related activities. A simple command to keep track of activies of the day (or week) and be able to summarize them can be built patterned after this project.
+
+2.  Enhance **CSV** to support generation and create a table of computed formulae that can be fed into **gnuplot** for plotting. For example individual meals of the entire week may be summarized and the source of calories can be plotted as a **histogram**.
+
+## **Sample Implementation**
+
+A sample implementation of the projectlets is available from:
+
+```         
+https://gitlab.com/ada23/toolkit.git
+Directory: adalib/src
+Example: examples/foods
+```
