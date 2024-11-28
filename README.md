@@ -1,12 +1,14 @@
 # Book Outline
 
 - Basics
-    - elementary datatypes and attributes
+    - [Done] ementary datatypes and attributes
     - predefined system libraries
-        - command line arguments
+        - [Done] command line arguments
         - executing external commands
-- Files Input/Output
-- Date and Time
+- [Done] Files Input/Output
+- [Done] Date and Time
+    - given dob, age, days till. day of the week
+    - 
 - Data Structures
     - numbers
 - Text Processing
@@ -32,6 +34,9 @@
 - Other Languages
     - gsl
     - openssl
+- Scripting
+    - lua
+    - python
 - Unit Testing - Test Directed development
 - DevOps
     - multiple repo's

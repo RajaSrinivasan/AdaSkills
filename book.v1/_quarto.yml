@@ -3,7 +3,9 @@ project:
 
 book:
   title: "Ada for Scientists and Engineers"
-  author: "Raja Srinivasan"
+  author:
+    - name: Raja Srinivasan
+    - email: rsrinivasan@alumni.iitm.ac.in
   date: "10/7/2024"
   chapters:
     - index.qmd
@@ -13,6 +15,8 @@ book:
     - libraries.qmd
     - datetime.qmd
     - strongtypes.qmd
+    - package.qmd
+    - text.qmd
     - summary.qmd
 
 bibliography: references.bib
