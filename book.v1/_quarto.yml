@@ -12,12 +12,14 @@ book:
     - intro.qmd
     - hello.qmd
     - fileio.qmd
+    - vectors.qmd
     - libraries.qmd
     - datetime.qmd
     - strongtypes.qmd
     - package.qmd
     - text.qmd
     - generics.qmd
+    - numerics.qmd
     - summary.qmd
 
 bibliography: references.bib

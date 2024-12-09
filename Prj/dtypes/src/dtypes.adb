@@ -124,6 +124,24 @@ procedure dtypes is
       New_Line;
       -- codemd: end
 
+      Annotation ("Natural", "Size");
+      Put (Natural'(Natural'Size)'Image);
+      Put_Line (" bits");
+      Annotation ("Natural", "Range");
+      Put (Natural'(Natural'First)'Image);
+      Put (" .. ");
+      Put (Natural'(Natural'Last)'Image);
+      New_Line;
+
+      Annotation ("Positive", "Size");
+      Put (Positive'(Positive'Size)'Image);
+      Put_Line (" bits");
+      Annotation ("Positive", "Range");
+      Put (Positive'(Positive'First)'Image);
+      Put (" .. ");
+      Put (Positive'(Positive'Last)'Image);
+      New_Line;
+
    end Unsigned_Types;
 
    procedure Float_Types is

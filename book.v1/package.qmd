@@ -68,7 +68,7 @@ In this projectlet, a food database is maintained as a CSV file. The database co
 ~/bin/meals ../../toolkit/examples/meals/breakfast.csv ../../toolkit/examples/meals/foods.csv
 ```
 
-### Detailed Design 
+### Detailed Design
 
 The meal contents are structured as:
 
@@ -132,8 +132,9 @@ The sample implementation provided is sufficient for pedagogic purposes but is n
 
 A sample implementation of the projectlets is available from:
 
+<https://gitlab.com/ada23/toolkit.git>
+
 ```         
-https://gitlab.com/ada23/toolkit.git
 Directory: adalib/src
 Example: examples/foods
 ```

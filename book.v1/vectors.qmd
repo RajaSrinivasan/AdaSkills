@@ -1,0 +1,105 @@
+# Vectors {.unnumbered}
+
+A consequence of the strong typing model implemented in **Ada** even **String**s are to be of fixed size - requiring a declaration before being used. While reading text files, a String buffer is provided though it is almost certain that all the lines are not of the same length. Such variable length dynamic datastructures are a necessity yet the safety of the data structures at run time.
+
+In this projectlet, a simple container library package **Ada.Containers.Vectors** is exploited as a way to provide dynamically sized arrays of e.g. Integers.
+
+## Learning Objectives
+
+-   Safe manipulation of dynamically sized arrays (vectors)
+
+-   Iteration
+
+-   Fixed Point datatype
+
+## Library foundation
+
+The predefined library offers the **generic** package Ada.Containers.Vectors which needs to be **instantiate**d with a specific data type in order to support the dynamic arrays of that datatype. In our projectlet, we use the facility to create dynamic arrays of say ***octal***, ***decimal*** or ***hexadecimal*** digits. In addition dynamic arrays for **Natural** numbers is also created. The support is utilized for a variety of recreational mathematical algorithms.
+
+## Custom Vectors
+
+```{r}
+
+```
+
+```{bash}
+~/bin/codemd ../../toolkit/adalib/src/numbers.ads -x Define -l
+```
+
+As shown above we define 3 custom data types - all numerics but with different range specifications. Each then requires an instantiation of the basic Containers.Vectors. The created packages have the support for dynamic arrays of the appropriate data type. The HexadecimalVectors_Pkg supports vectors of HexadecimalDigit_Type elements.
+
+```{bash}
+~/bin/codemd ../../toolkit/adalib/src/numbers.ads -x Basics -l
+```
+
+We add our helper functions built around the basic vectors as shown above.
+
+```{bash}
+~/bin/codemd ../../toolkit/adalib/src/numbers.adb -x Convert -l
+```
+
+In the above example, a number is split into its decimal digits the result being a dynamically sized array. The reverse operation is performed by retrieving individual elements:
+
+```{bash}
+~/bin/codemd ../../toolkit/adalib/src/numbers.adb -x Value -l
+```
+
+Alternatively, the library and thus the instantiated version, supports a cleaner and more elegant way to iterate over the elements:
+
+```{bash}
+~/bin/codemd ../../toolkit/adalib/src/numbers.adb -x Iterate -l
+```
+
+## Fixed Point Data type
+
+We have so far dealt with variations of **Integer** and **Float** data types; neither of these are convenient for a notion such as [abundance](https://mathworld.wolfram.com/Abundancy.html). Somewhat unique to **Ada** is the fixed point data type which can take on **discrete** values but in an arbitrary range including less than 1 and is a better fit.
+
+```{bash}
+~/bin/codemd ../../toolkit/adalib/src/numbers.ads -x Abundance -l
+```
+
+This is fundamendal to identifying ***Multiperfect*** numbers for example.
+
+## Applications
+
+Even a casual visit to a site like [Wolframalpha](https://www.wolframalpha.com/examples/mathematics/number-theory) inspires one to start excursions. With a foundational support for computing the list of ***divisor***s and ***factor***s many applications become far simpler.
+
+```{bash}
+~/bin/codemd ../../toolkit/adalib/src/numbers.adb -x Factors -l
+```
+
+```{bash}
+~/bin/codemd ../../toolkit/adalib/src/numbers.adb -x Prime -l
+```
+
+### Example usage
+
+Unary algorithms
+
+```{bash}
+~/bin/num U 5749 8128 272
+```
+
+and the Binary algorithms
+
+```{bash}
+~/bin/num B 5749 8128 8128 272 5749 272 30 140 135 819 2480 6200 2480 30 
+```
+
+## Stretch
+
+-   Distinctness - given a vector, develop an algorithm to determine if there are any duplicate members.
+
+-   Basic statistical support including functions for **mean**, **standard deviation**, **kurtosis**, **skewness** for vectors and **correlation coefficient** for multiple vectors will be a great lightweight addition to the toolkit.
+
+-   <https://en.wikipedia.org/wiki/ISBN> describes multiple forms of ISBN and the algorithms for calculating the checksum. A function that validates an ISBN - including the check digit is a reasonable exercise in extending the **numbers** package outlined in this projectlet.
+
+## Sample Implementation
+
+Basic support is available from:
+
+<https://gitlab.com/ada23/toolkit.git>
+
+> **Package**: numbers
+>
+> **Application**: examples/num
