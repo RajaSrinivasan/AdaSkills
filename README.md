@@ -11,7 +11,7 @@
     - 
 - Data Structures
     - numbers
-- Text Processing
+- [Done] Text Processing
     - reg expressions
     - code extraction, markdown
     - search
@@ -23,14 +23,18 @@
     - Password
     - Encryption
 - Generics
-    - datatypes
+    - [Done] datatypes
     - algorithms
 - Object Orientation
+    - Logging
 - Network Programming
     - Address
     - UDP
     - TCP
     - MQ
+- Tasking
+    - protected objects
+    
 - Other Languages
     - gsl
     - openssl
