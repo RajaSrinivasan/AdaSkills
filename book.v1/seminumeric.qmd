@@ -1,0 +1,111 @@
+# Semi Numericals
+
+We now turn our attention away from numericals into semi-numerical applications. Well over 5 decades ago, ambitious engineers attempted to leverage the existing analog telephone network for digital transmission. With an acoustic coupler at each end, a dialup ***network*** could be established. The key to the success of this was ensuring the integrity of the data exchange; e.g. what you type at a terminal at one end had to be received at the computer exactly and vice versa. The solution that has evolved many generations started with **parity** checking at the individual character level, ***cyclic redundancy check*** at a block level and message digests of various flavors.
+
+The problem of verifying the integrity of message content has not gone away.
+
+A projectlet to compute and verify parity bits for characters will be our starting point. Further explorations with a 16 bit CRC computation and finally a message digest using the MD5 algorithm will be reviewed. For each technique, the ***payload*** will be corrupted and then ensured that the method does indeed provide different outputs.
+
+The choice of the approach for any application is of course needs careful consideration of many factors. However all these approaches continue to be actively used and researched.
+
+```{r}
+
+```
+
+## Learning Objectives
+
+-   Parity computations with low level bit manipulation
+
+-   Data Corruption simulation
+
+-   CRC computation
+
+-   Library exploration for message digests
+
+## Parity and Bit level manipulations
+
+In a serial communications, computing a parity bit (Ref: <https://en.wikipedia.org/wiki/Parity_bit>) and transmitting it along with the data for comparing at the receiving point has been a standard solution from the early days. Instead of transmitting the 8 bits for each byte, the parity bit makes the payload 9 bits. Support for this is included in most serial port driver chips even now. In other words parity is handled mostly at the digital electronics level. Concepts will be explored in this projectlet for pedagogic purposes.
+
+The basic specifications related to parity may be listed as:
+
+```{bash}
+~/bin/codemd ../../toolkit/adalib/src/parity.ads -x Basic -l
+```
+
+Though **odd** parity may be most common, other choice is **even** parity. Given a byte the parity bit computation of course depends on which is chosen:
+
+```{bash}
+~/bin/codemd ../../toolkit/adalib/src/parity.adb -x Parity -l
+```
+
+As shown above, bitwise **and**, **or** etc are supported on **Unsigned** types; as are bit shift operations as shown below:
+
+```{bash}
+~/bin/codemd ../../toolkit/adalib/src/parity.adb -x Count -l
+```
+
+Even if basic parity computations are not implemented in software these days, the core features are useful in for example explicitly corrupting data blocks - for testing purposes:
+
+```{bash}
+~/bin/codemd ../../toolkit/examples/integ/src/integ.adb -x Corrupt -l
+```
+
+### Sample Usage
+
+What then is the result of corrupting 1 bit. In theory, the parity bit should then flip. With odd parity:
+
+```{bash}
+~/bin/integ p S r I n I
+```
+
+and with even parity:
+
+```{bash}
+~/bin/integ P I n I r S
+```
+
+## CRC
+
+Let us see how the CRC fares with 1 bit corruption:
+
+```{bash}
+~/bin/integ c "Hello World. This is a long sentence."
+```
+
+Except in rare cases - where the identical character is getting corrupted in an identical way, the resulting CRC should be different.
+
+Of course with a 16 bit CRC, there are only 65535 (non 0) unique values and thus theoretically clashes in the final CRC cannot be ruled out. For practical applications, CRC can serve as a means to detect data corruptions.
+
+## Digest
+
+Even stronger signatures with MD5 digests:
+
+```{bash}
+~/bin/integ h "Hello World. This is a long sentence."
+```
+
+For CRC as well as the digests, all the results should result in a change.
+
+## Stretch
+
+-   Experiment with corruption of file contents and the use of CRC and/or digests to detect such corruptions. It is almost standard practice now for file servers to share the digital signatures to verify the downloaded versions are not currupt.
+
+-   How sensitive are the CRC and hash signatures to the order of characters in the input? Even if a corruption candidate and the corrupted value are identical, if the position within the target string is different, does the signature always change?
+
+-   The CRC used above is only 16 bits. Perhaps a 32 bit will provide even more security.
+
+-   Different popular tools like zip, use their specific versions of the CRC. Comparision of their performances might be highly educational.
+
+-   Widely used systems like **git** have chosen to adopt a higher order digital signature discipline over the MD5 algorithm. An analysis of file patterns that may result in MD5 clashes will be interesting.
+
+## **Implementation**
+
+A sample implementation of the projectlets is available from:
+
+[toolkit](https://gitlab.com/ada23/toolkit.git).
+
+```         
+toolkit.git 
+Packages: parity, crc16
+Projectlet: examples/integ
+```

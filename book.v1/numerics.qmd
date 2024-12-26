@@ -84,7 +84,7 @@ With the toolkit chosen, polynomial evaluation and such become extremely simple:
 
 ## Stretch
 
--   As developed now, the data items are of **Float** data type. Conversion to a generic approach to enable **Long_Float** and other **Fixed** data types would enhance the library.
+-   As developed now, the data items are of **Float** data type. Conversion to a generic approach to enable **Long_Float** and other **Fixed** data types would enhance the library. An example is <https://github.com/RajaSrinivasan/numerics.git>.
 
 -   Subsetting vectors using **window**s or **slice**s is a common need specifically for Signal processing applications.
 

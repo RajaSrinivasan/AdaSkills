@@ -1,0 +1,102 @@
+# Numerics
+
+In this chapter, we will begin to shape our toolkit towards more specific scientific and engineering needs. As we survey the field, the [gnu scientific library](https://www.gnu.org/software/gsl/doc/html/index.html) is a strong model to aspire to. In fact in a later chapter will build a binding directly to the library. Another family favored in the world of [Python](https://www.python.org) is the [NumPy, SciPy](https://numpy.org) and friends. In fact it wont be far fetched to assert these libraries have rendered Python a system of choice in machine learning, signal processing and other such applications.
+
+The libraries are great but were they to be not easily adaptible to our needs, building one from scratch is a daunting effort. They tend to hide some of the practical issues and potential solutions e.g. comparison of floating point variables or dealing with zero divide issues and the like.
+
+The projectlets of this chapter fill the engineer's toolkit with e.g. support for descriptive statistics.
+
+```{r}
+
+```
+
+## Learning Objectives
+
+-   Real (floating point) arrays
+
+-   Basic descriptive statistics support.
+
+-   Random numbers and test data generation
+
+## Numbers Library for Floating Point data types
+
+### Core Definitions
+
+Being a strongly typed language, we have to strategize be library development. **Ada** solution for this need is the **generic**s. In other words like the rest of the Predefined library, a generic package can be designed then instantiated for other data types. With a view to eventually transitioning in this direction, the core approach is to rename the standard data type **float** as **RealType** and use the latter throughout. When the package is migrated to be **generic** the specific data type (float, long_float or even Long_Long_Float) will be the instantiation parameter.
+
+```{bash}
+~/bin/codemd ../../toolkit/adalib/src/numlib.ads -x Core -l
+```
+
+The above segment specifies several functions and procedures in terms of the data type RealType. Based on this a new **package** is created ie **RealVectors_Pkg** which affords a lot more power than the basic array supported by the language. E.g. This provides an **iteration** framework which we will be leveraging extensively.
+
+However we also define some helpers **Convert** to ease the adoption of this package. In addition, specification and implementation of other support e.g. for pairwise operations is significantly improved.
+
+```{bash}
+~/bin/codemd ../../toolkit/adalib/src/numlib.ads -x Pair -l
+```
+
+### Vector Creation
+
+In the spirit of **NumPy** many flexible ways to create arrays:
+
+```{bash}
+~/bin/codemd ../../toolkit/adalib/src/numlib.adb -x Create -l
+```
+
+or a much more flexible, customizable appoach **:**
+
+```{bash}
+~/bin/codemd ../../toolkit/adalib/src/numlib.adb -x Populate -l
+```
+
+This could be used for example to create signals to explore Digital Signal Processing algorithms.
+
+## Extensions - Statistics
+
+In the following example, an array is created and populated with Normally distributed random variables:
+
+```{bash}
+~/bin/codemd ../../toolkit/adalib/src/numlib-statistics.adb -x Normal -l
+```
+
+### Sample Runs
+
+The following example generates 100 normally distributed random variates with a mean of 10 and a standard deviation of 5:
+
+```{bash}
+~/bin/codemd ../../toolkit/examples/stats/src/stats.adb -x Random -l
+```
+
+and a sample run of the above:
+
+```{bash}
+~/bin/stats r n
+```
+
+## Extensions - Polynomials
+
+With the toolkit chosen, polynomial evaluation and such become extremely simple:
+
+```{bash}
+~/bin/codemd ../../toolkit/adalib/src/numlib-polynomials.adb -x Eval -l
+```
+
+## Stretch
+
+-   As developed now, the data items are of **Float** data type. Conversion to a generic approach to enable **Long_Float** and other **Fixed** data types would enhance the library. An example is <https://github.com/RajaSrinivasan/numerics.git>.
+
+-   Subsetting vectors using **window**s or **slice**s is a common need specifically for Signal processing applications.
+
+-   Higher order moments like skewness, kurtosis and other computations such as median and quantiles are extremely useful for data analysis.
+
+## **Implementation**
+
+A sample implementation of the projectlets is available from:
+
+[toolkit](https://gitlab.com/ada23/toolkit.git) and [TechAda Book](https://gitlab.com/RajaSrinivasan/TechAdaBook.git).
+
+```         
+toolkit.git Packages: numlib, numlib.statistics
+TechAdaBook examples/stats
+```

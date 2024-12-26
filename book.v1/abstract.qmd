@@ -1,0 +1,135 @@
+# Abstractions
+
+In this chapter we tackle one of the heavier subjects related to application design ie **object orientation**. Another way to think about this is abstraction in terms of basic operations like storage, moving, conversion to different formats as well as behaviors. Ada supports such abstractions rather elegantly. In particular combined with generic's which enable a related form, gives developers a strong platform.
+
+In two projectlets, we will tackle the many facets of abstraction.
+
+```{r}
+
+```
+
+### Learning Objectives
+
+-   Operational abstraction
+
+-   Data Type abstraction
+
+-   Combination of generics and abstraction
+
+-   Data analysis and manipulation support tooling
+
+-   Introductory networking
+
+## Projectlet: Logging
+
+The first projectlet is about data logging from applications. Such logs are generated at sub second rates in realtime applications while it may be at a lower rate in say a DevOps support utility. The key goal of such logging is of course to post process and analyze. More often than not, in a **system** logging from different sub modules need to be collated for system level analysis and diagnostics. In more extreme cases, the modules may be distributed across a network. Different aspects of such logging are abstracted leaving enough scope for further expansion.
+
+### Logging API
+
+Essentially the logging needs of applications can be outlined in the form of an API as in:
+
+```{bash}
+~/bin/codemd ../../toolkit/adalib/src/logging.ads -x API -l
+```
+
+The application can provide a message in text in addition to some attributes like **severity,** the **source** or **function** for each message. Thus messages from different threads can be interspersed yet distinguished from each other.
+
+The messages have to be **print**ed or somehow captured. The exact method of printing or collating is left unspecified or **abstract**ed giving us the flexibility of different implementations.
+
+```{bash}
+~/bin/codemd ../../toolkit/adalib/src/logging.ads -x Dest -l
+```
+
+In the simplest application, the logs just get sent to the ***Standard_Output*** channel. An application may then generate a trace as follows:
+
+```{bash}
+~/bin/codemd ../../toolkit/examples/logs/src/logs.adb -x Simple -l
+```
+
+The above use case is the simplest with the application not needing any initialization with the logs going to **Standard Output**, resulting in:
+
+```{bash}
+~/bin/logs a
+```
+
+With a minor additional initialization, with no change to the application, the logs get sent to a different destination in this case a UDP socket (port no 1056 on the same host **localhost**) destination. Presumably a log server captures the logs via an UDP socket and thus able to collate logs from many sources:
+
+```{bash}
+~/bin/codemd ../../toolkit/examples/logs/src/socklog.adb -x Socklog -l
+```
+
+### Implementation
+
+Internally of course different destinations require different handling. A socket destination requires a different initialization vs a text file destination. However, fundamental logic for creating a log is the same. This is achieved by designating an **abstract**, **tag**ged data type ie ***Destination_Type*** and at runtime the appropriate implementation for the specific destination is invoked by **dispatch**ing.
+
+```{bash}
+~/bin/codemd ../../toolkit/adalib/src/logging.adb -x Dispatch -l
+```
+
+and for the socket destination in particular:
+
+```{bash}
+~/bin/codemd ../../toolkit/adalib/src/logging-socket.adb -x SockDest -l
+```
+
+## Projectlet: Tables
+
+A totally different challenge occurs for example in the Data Analysis domain - analyzing huge amounts of related data most often in the form of **table**s. Most beautifully illustrated in the **tidyverse** and **dplyr** packages in the **R** framework. (Ref: <https://tidyr.tidyverse.org>. Similar support are available for **Julia** as well; thus the tools of choice in many big data applications particularly in ***Life Sciences/Healthcare***. The challenge in this case is the nature of data items - sometimes real, sometimes timestamps, other times ***categorical***. For a strongly typed language this is not very straightforward. The second projectlet of this chapter attempts to sketch a path to implementing such support in Ada.
+
+```{bash}
+~/bin/codemd ../../toolkit/adalib/src/tables.ads -x Abstract -l
+```
+
+A table **TableType** is defined in the above to be a **Vector** for **Column**s. A **ColumnType** is an abstract data type with name a String being a common attribute for all its derivatives. Being a strongly typed language, any of the operations on elements of this column need to be data type specific. The **generic** support to the rescue:
+
+```{bash}
+~/bin/codemd ../../toolkit/adalib/src/tables.ads -x BasicTypes -l
+```
+
+Unfortunately this solution does not work for all data types. For example, strings being of a varying size, need special handling. Similarly other data types such as **Date** and **Time** will require special handling. Overall architecture supports such specialized implementations:
+
+```{bash}
+~/bin/codemd ../../toolkit/adalib/src/tables.ads -x StrCol -l
+```
+
+where strings are converted to **Unbounded_String**s to be stored in such a table. The implementation for the abstract routines ***Append***, ***Image*** and so on perform the appropriate and necessary conversions:
+
+```{bash}
+~/bin/codemd ../../toolkit/adalib/src/tables.adb -x StrCol -l
+```
+
+### Table Handling
+
+Putting all of that together, the application needs to define the table:
+
+```{bash}
+~/bin/codemd ../../toolkit/examples/ptable/src/ptable.adb -x Table -l
+```
+
+and other operations to map the table to a CSV file are enabled:
+
+```{bash}
+~/bin/codemd ../../toolkit/adalib/src/tables-load.adb -x Load -l
+```
+
+## Stretch
+
+-   In order to handle the potential loss of log records, the network channel could be modified to use stream sockets and applications can take advantage with no change in the application.
+
+-   The file destination should be modified to create a new logfile every hour - totally transparent to the application.
+
+-   Datalogs with binary data instead of textual representation will be a really powerful tool to build time series data from realtime applications - particularly at high data rates.
+
+-   Additional data types for Date and Time will be needed.
+
+-   Support for all the **dplyr** features should be added to make this feature complete in this package.
+
+## **Sample Implementation**
+
+A sample implementation of the projectlets is available from:
+
+```         
+https://gitlab.com/ada23/toolkit.git
+Package Family: logging, logging.file, logging.socket, tables
+Examples: logs, socklog, dgserver ptable
+```
