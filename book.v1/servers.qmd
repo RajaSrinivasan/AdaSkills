@@ -1,0 +1,169 @@
+# Concurrent Applications
+
+In the last chapter **object orientation** was introduced as a means to build a rich logging support system. A particular example was logging over a **network** utilizing the **udp** discipline.
+
+In this chapter, we build ourselves a server framework, supporting **stream** socket communications. A server framework that receives requests for services over a network channel would imply providing the services **concurrent**ly to many clients. A webserver is a typical server working in this fashion.
+
+The server framework will also illustrate a far simpler form of object orientation supported by **Ada** in order to help realize diverse applications. A particular example will be a logging server - a marriage of the logging framework from the previous chapter and the server framework of this chapter; thus realizing a logging server that can receive log messages from many clients concurrently to present a uniform system log - invaluable in monitoring any application.
+
+## Learning Objectives
+
+-   Tasks and the concurrency framework
+
+-   Simple object orientation with **Interfaces**
+
+-   Stream Socket based client server implementations.
+
+## Simple interfaces
+
+In this projectlet, a **function** with 1 argument returning a value is the subject of study. Such a function is defined as:
+
+```{r}
+
+```
+
+```{bash}
+~/bin/codemd ../../toolkit/adalib/src/numlib.ads -x Spec -l
+```
+
+and can be used as:
+
+```{bash}
+~/bin/codemd ../../toolkit/adalib/src/numlib-integration.ads -x Appl -l
+```
+
+Numerical Integration with 3 different algorithms (***Newton Coates***) are specified in the above with any arbitrary **function**. An application can provide the function as:
+
+```{bash}
+~/bin/codemd ../../toolkit/examples/diffint/src/funcs.ads -x Spec -l
+```
+
+and its implementation:
+
+```{bash}
+~/bin/codemd ../../toolkit/examples/diffint/src/funcs.adb -x Body -l
+```
+
+and an application utilizes this as:
+
+```{bash}
+~/bin/codemd ../../toolkit/examples/diffint/src/diffint.adb -x Appl -l
+```
+
+At runtime, these produce CSV files of the computations:
+
+```{bash}
+~/bin/diffint t3
+~/bin/diffint t4
+```
+
+and plotting the output
+
+```{julia}
+using CSV
+using DataFrames
+using Plots
+
+df=DataFrames.DataFrame(CSV.File("Diffint.T4.csv",delim=";",header=false));
+plot(df.Column1 , [df.Column2,df.Column3] ,
+                  label=["x" "Integral"] ,
+                  title="Integral" , show=true)
+```
+
+The chart shows the original function and its integral.
+
+## Server framework
+
+### Communication Channel
+
+In this projectlet Stream sockets are used as the communication channel. There are of course quite a few options and choices particularly for within a node but Stream based channels are the staple for distriputed systems. These channels provide reliable communication, bidirectional but have no clear markers between messages; in addition, the lower layers may break up a stream. Different standard tools/protocols such as **ftp**, **http** have used different techniques to address this challenge. Simple solutions such as a standard message size for all messages will work but will not scale very well.
+
+In this projectlet, each message is preceded by a **length** field so that the receiver can mark the message boundaries correctly.
+
+```{bash}
+~/bin/codemd ../../toolkit/adalib/src/server.adb -x SendReceive -l
+```
+
+## Multiple Clients
+
+The quintessential server framework operates concurrently / independently or as a **task** in Ada terminology, with any other application, accepting requests for services from different ***client***s. For each client, a proxy is created also as an independent ***task*** that carries on a conversation with its client.
+
+```{r}
+
+```
+
+```{bash}
+~/bin/codemd ../../toolkit/adalib/src/server.ads -x Server -l
+```
+
+In the above, the port identifies the service by number - used by a client to connect to the server and the argument **svc** the application the implements the service. The frame work expects an independent service to handle the initial connection request (procedure **ServiceConnection**) and subsequently every message received (procedure **Message**). Exactly how the message is handled is irrelevant to the server **task**.
+
+The service itself is not too germane to the server framework except that it should support the handling of messages received from the client. Simply stated, the service is described as an **Interface** that meets some criteria:
+
+```{bash}
+~/bin/codemd ../../toolkit/adalib/src/server.ads -x Interface -l
+```
+
+Thus the implementation relies on a singleton **task** to await connection requests:
+
+```{bash}
+~/bin/codemd ../../toolkit/adalib/src/server.adb -x Server -l
+```
+
+As shown above, the server receives handles the connection request by creating a distinct **task** as a proxy for each client to handle the requests:
+
+```{bash}
+~/bin/codemd ../../toolkit/adalib/src/server.adb -x Clientproxy -l
+```
+
+The proxy itself uses the **Interface** specification to invoke the service. The service is now very simple, just handling the message as required without having to worry about networking aspects.
+
+## Debug Server
+
+A simple service that simply echoes the input message except converting the payload into a hexadecimal dump can be:
+
+```{bash}
+~/bin/codemd ../../toolkit/adalib/src/server.adb -x Debugserv -l
+```
+
+## Clients of the framework
+
+With the framework taking care of much of the network details, the clients can focus on the application. But first, the framework is wrapped into an executable with the wrapper code:
+
+```{bash}
+~/bin/codemd ../../toolkit/adalib/src/server.adb -x Debugserv -l
+```
+
+and a simple connection to this server can be made by a client as:
+
+```{bash}
+~/bin/codemd ../../toolkit/examples/clserv/src/clserv.adb -x DClient -l
+```
+
+Which produces the following output when run:
+
+```{bash}
+~/bin/clserv t2
+```
+
+the latter half being from a similar Integer exchange with the server. Note that both hex dumps indicate that the lowest order byte travels first which is a characteristic of ***little endian*** storage as opposed to ***big endian*** storage where the highest order octet would have traveled first.
+
+## Stretch
+
+-   The server framework inserts the payload length in the data stream; the main purpose being the ability to mark the message boundaries. Perhaps other conventions can be used such as in **http**. Modify the framework to enable building a webserver.
+
+-   Combine the logging framework and the server framework to realize a log server for a distributed application.
+
+-   Develop a file transfer utility similar to **ftp** utilizing the framework. This tool will use the same channel ie the stream to transfer the request and the payload ie the file itself - unlike the **ftp**.
+
+## **Sample Implementation**
+
+A sample implementation of the server framework and example application is available from:
+
+```         
+https://gitlab.com/ada23/toolkit.git
+package: server
+example project: examples/clserv/clserv.gpr
+packages: numlib, numlib.integration, numlib.differentiation
+example project: examples/diffint/diffint.gpr
+```

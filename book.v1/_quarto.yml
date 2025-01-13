@@ -6,7 +6,7 @@ book:
   author:
     - name: Raja Srinivasan
     - email: rsrinivasan@alumni.iitm.ac.in
-  date: "10/7/2024"
+  date: Jan 1, 2025
   chapters:
     - index.qmd
     - intro.qmd
@@ -20,6 +20,9 @@ book:
     - text.qmd
     - generics.qmd
     - numerics.qmd
+    - seminumeric.qmd
+    - abstract.qmd
+    - servers.qmd
     - summary.qmd
 
 bibliography: references.bib

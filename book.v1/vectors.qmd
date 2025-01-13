@@ -1,4 +1,4 @@
-# Vectors {.unnumbered}
+# Vectors
 
 A consequence of the strong typing model implemented in **Ada** even **String**s are to be of fixed size - requiring a declaration before being used. While reading text files, a String buffer is provided though it is almost certain that all the lines are not of the same length. Such variable length dynamic datastructures are a necessity yet the safety of the data structures at run time.
 
