@@ -42,11 +42,18 @@ which produces a CSV file in several columns :
 sed -n "10,20p" curves.Trigonometric.csv
 ```
 
-which can be plotted using **gnuplot**.
+which can be plotted using **Julia**
 
-**Plot**
+```{julia}
+using CSV
+using DataFrames
+using Plots
 
-![Trigonometric Functions](images/trig.png)
+df=DataFrames.DataFrame(CSV.File("curves.Trigonometric.csv",delim=";",header=false));
+plot(df.Column1 , [df.Column2,df.Column3] ,
+                  label=["Sine" "Cosine"] ,
+                  title="Trignometric Functions" , show=true)
+```
 
 ## Hyperbolic
 
@@ -63,6 +70,17 @@ In this fragment, it can be seen that the floating point variables are directly 
 sed -n "10,20p" curves.Hyperbolic.csv
 ```
 
+```{julia}
+using CSV
+using DataFrames
+using Plots
+
+df=DataFrames.DataFrame(CSV.File("curves.Hyperbolic.csv",delim=";",header=false));
+plot(df.Column1 , [df.Column2,df.Column3,df.Column4] ,
+                  label=["Sinh" "Cosh" "Tanh"] ,
+                  title="Hyperbolic Functions" , show=false)
+```
+
 ## Hypotrochoid
 
 The curve **hypotrochoid** and its parameteric equations are found in [Wikipedia](https://en.wikipedia.org/wiki/Hypotrochoid "Hypotrochoid")
@@ -73,9 +91,20 @@ The curve **hypotrochoid** and its parameteric equations are found in [Wikipedia
 ~/bin/codemd ../Prj/dtypes/src/curves.adb -x Hypo -l
 ```
 
-**Plot**
+```{bash}
+~/bin/curves troch
+```
 
-![Hypotrochoid](images/troch-01.png)
+```{julia}
+using CSV
+using DataFrames
+using Plots
+
+df=DataFrames.DataFrame(CSV.File("curves.Hypotrochoid.csv",delim=";",header=false));
+plot(df.Column2 , [df.Column3] ,
+                  label=["hypotrochoid"] ,
+                  title="Hypotrochoid" , show=false)
+```
 
 ## Stretch
 

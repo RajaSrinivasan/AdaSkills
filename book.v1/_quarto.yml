@@ -23,6 +23,8 @@ book:
     - seminumeric.qmd
     - abstract.qmd
     - servers.qmd
+    - ecosys.qmd
+    - bindings.qmd
     - summary.qmd
 
 bibliography: references.bib

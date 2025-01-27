@@ -1,0 +1,145 @@
+# Libraries
+
+So far, we have explored the predefined libraries extensively and have illustrated the applications of many. While the language specifications make it a rich and robust platform, building real life applications need more. All successful languages are backed by active and rich library system incorporating a combination of software as well as documentation. Recent examples include the ecosystems of **nodejs**, **golang**, **rust** and so on.
+
+A recent addition - within the last few years - supporting **Ada** is the ada library system <https://alire.ada.dev>. The repository is a rich source of software support - in numerous disciplines; serving as components of applications as well as examples of good software engineering practises. Use of this library and the component crates is supported by **alr** a key driver of Ada software development.
+
+In this chapter, we will attempt to incorporate some of these **crate**s into our own projects.
+
+## Learning Objectives
+
+-   Utilizing a library crate from **alire**
+
+-   Application revision management based on standard practises
+
+-   Tracking application binaries to sources
+
+```{r}
+
+```
+
+## Projectlet fileres
+
+Wordgames such as <https://gitlab.com/ada23/words.git> depend on a dictionary resource. Other applications frequently utilize audio files, graphics data as resources. This projectlet is designed to convert the resource files to a component of the executable image so that at runtime, there is no reason to reach into the file system of the host. Any file is translated into **Ada** source code which in turn is incorporated in the application executable. The applications at runtime may choose to use these resources directly in memory or by creating temporary files on the host system.
+
+Resources such as dictionaries which are primarily textual can benefit a lot from ***compression***. This projectlet will then compress the file using the **zlib_ada** crate from **alire.ada.dev**. Since the data is compressed, at runtime the resource need to be ***decompress***ed before usage. The library supports both operations.
+
+### Getting started
+
+Once the crate is chosen, incorporating it in a project is straightforward:
+
+```         
+alr with zlib_ada
+```
+
+This directs alr to make appropriate modifications to add the zlib_ada to the project. The exact version of zlib_ada is recorded in the **alire.toml** file and the project config file is modified to include the reference to the crate:
+
+```{bash}
+head -5 ../../fileres/config/fileres_config.gpr
+```
+
+The package then is used just like any other predefined library package:
+
+```{bash}
+~/bin/codemd ../../fileres/reslib/src/res-pack.adb -x Generate -l
+```
+
+As shown above, the file of interest is read verbatim, compressed using ***zlib*** and written to a source file for runtime access. For example, the file **res.ads** is rendered as follows:
+
+```{bash}
+~/bin/codemd ../../fileres/test/demo_resources.ads.keep -x Output -l
+```
+
+As shown above, the original filename and its raw size is included along with the compressed blob of data for runtime comparison:
+
+```{bash}
+~/bin/codemd ../../fileres/test/demo.adb -x Unpack -l
+```
+
+The unpacking operation utilizes the zlib:
+
+```{bash}
+~/bin/codemd ../../fileres/reslib/src/res-unpack.adb -x Unpack -l
+```
+
+At this point the application can utilize the decompressed data as needed either by creating a file or other processing. In the case of a dictionary, the data may be broken into individual words for inclusion in a more convenient, searchable data structure as:
+
+```{bash}
+~/bin/codemd ../../letters/boxed/src/dictionary.adb -x Dict -l
+```
+
+## Projectlet gitrev
+
+The focus of this projectlet is to enable traceability from the binary to the source code. **git** being the predominant source code repository system, this projectlet attempts to capture enough tracking details to embed into the executable enabling querying and reporting of the exact set of sources that contributed to the binary. This leverages the **commitid** maintained by **git** regardless of the backend e.g. ***GitHub***, ***GitLab***, ***Bitbucket*** or whatever.
+
+### Git interaction
+
+Using the **git** command line, we can obtain the relevant info. In this projectlet, we start by locating the executable:
+
+```{bash}
+~/bin/codemd ../../toolkit/adalib/src/git.adb -x Locate -l
+```
+
+For each query, the executable is invoked with appropriate command arguments in the appropriate directory (where the repository had been ***clone***d to then parse the output as required:
+
+```{bash}
+~/bin/codemd ../../toolkit/adalib/src/git.adb -x Exec -l
+```
+
+While most of the time, the value printed is just what is needed, sometimes there are multiple lines of output eg. when branches are listed. We may have to process the output line before extracting the desired value by breaking the output into individual lines:
+
+```{bash}
+~/bin/codemd ../../toolkit/adalib/src/git.adb -x CurrentBranch -l
+```
+
+on the other hand:
+
+```{bash}
+~/bin/codemd ../../toolkit/adalib/src/git.adb -x Tags -l
+```
+
+With this support generating a source file - just like **fileres** above that can be incorporated in the executable is an easy next step:
+
+```{bash}
+cat ../../toolkit/examples/gitrev/src/revisions.ads
+```
+
+### Version Tracking
+
+Another key component is version tracking and the standard to adopt is <https://semver.org/>. **alire** of course provides appropriate support which can be incorporated in an application similar to ***zlib_ada*** above:
+
+```         
+alr with semantic_versioning
+```
+
+The application **gitrev** makes a very light use of semantic versioning - insisting that the user provided revision string conforms to the standard format. Internally gitrev itself attempts to use semantic versioning:
+
+```{bash}
+~/bin/codemd ../../toolkit/examples/gitrev/src/gitrev.adb -x semver -l
+```
+
+and at runtime:
+
+```{bash}
+~/bin/gitrev -v
+```
+
+## Stretch
+
+-   fileres is very much **Ada** centric keeping up with the spirit of this book. Resources are of course need in applications regardless of programming language. Extending this to a scripting language such as **python** may be quite interesting.
+
+-   There are more featureful crates in the **alire** repository to perform such resource embedding. fileres could be extended to achieve feature parity.
+
+-   gitrev and supporting libraries potentially can be extended to build an automatic build system like <https://www.jenkins.io>.
+
+-   An automatic build system that generates build numbers for the semantic versioning scheme outlined above will be quite useful.
+
+## **Sample Implementation**
+
+Sample implementations of the above is available from:
+
+```         
+https://gitlab.com/ada23/fileres.git
+https://gitlab.com/ada23/toolkit.git
+Project: example/gitrev
+```

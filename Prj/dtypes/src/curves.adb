@@ -85,8 +85,8 @@ procedure curves is
       end if;
       -- codemd: begin segment=Hyper caption=Hyperbolic Functions
       CreateOutputFile (myname, outfile);
-      for d in 0 .. 30 loop
-         x := Float(d) * 0.1 ;
+      for d in 0 .. 40 loop
+         x := Float(d) * 0.1 - 2.0 ;
          Put(x'Image); 
         Put (" ; ");
         Put(Elementary_Functions.Sinh (x) , fore => 3 , aft => 3 , exp => 0);         Put (" ; ");

@@ -16,9 +16,9 @@
     - code extraction, markdown
     - search
 - Semi Numerical Projects
-    - CRC
-    - Hash
-    - Random Numbers
+    - [Done] CRC
+    - [Done] Hash
+    - [Done] Random Numbers
     - Compression
     - Password
     - Encryption
@@ -26,14 +26,14 @@
     - [Done] datatypes
     - algorithms
 - Object Orientation
-    - Logging
+    - [Done] Logging
 - Network Programming
     - Address
     - UDP
-    - TCP
+    - [Done] TCP
     - MQ
 - Tasking
-    - protected objects
+    - [Done] protected objects
     
 - Other Languages
     - gsl
