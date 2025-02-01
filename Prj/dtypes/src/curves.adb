@@ -1,6 +1,6 @@
 -- codemd: begin segment=Library caption=Predefined Library Support
-with Ada.Text_IO;      use Ada.Text_IO;
-with Ada.Float_Text_Io; use Ada.Float_Text_Io ;
+with Ada.Text_IO;       use Ada.Text_IO;
+with Ada.Float_Text_IO; use Ada.Float_Text_IO;
 
 with Ada.Command_Line; use Ada.Command_Line;
 with Ada.Numerics.Elementary_Functions;
@@ -74,10 +74,10 @@ procedure curves is
    end Trigonometric;
 
    procedure Hyperbolic is
-      use Ada.Numerics ;
-      myname : constant String := Enclosing_Entity;
-      x : Float ;
-      outfile : File_Type ;
+      use Ada.Numerics;
+      myname  : constant String := Enclosing_Entity;
+      x       : Float;
+      outfile : File_Type;
    begin
       if verbose then
          Put (myname);
@@ -86,13 +86,16 @@ procedure curves is
       -- codemd: begin segment=Hyper caption=Hyperbolic Functions
       CreateOutputFile (myname, outfile);
       for d in 0 .. 40 loop
-         x := Float(d) * 0.1 - 2.0 ;
-         Put(x'Image); 
-        Put (" ; ");
-        Put(Elementary_Functions.Sinh (x) , fore => 3 , aft => 3 , exp => 0);         Put (" ; ");
-        Put(Elementary_Functions.Cosh (x) , fore => 3 , aft => 3 , exp => 0);         Put (" ; ");
-        Put(Elementary_Functions.Tanh (x) , fore => 3 , aft => 3 , exp => 0);         Put (" ; ");
-        New_Line;
+         x := Float (d) * 0.1 - 2.0;
+         Put (x'Image);
+         Put (" ; ");
+         Put (Elementary_Functions.Sinh (x), Fore => 3, Aft => 3, Exp => 0);
+         Put (" ; ");
+         Put (Elementary_Functions.Cosh (x), Fore => 3, Aft => 3, Exp => 0);
+         Put (" ; ");
+         Put (Elementary_Functions.Tanh (x), Fore => 3, Aft => 3, Exp => 0);
+         Put (" ; ");
+         New_Line;
       end loop;
       Close (outfile);
       Set_Output (Standard_Output);

@@ -1,7 +1,7 @@
 -- codemd: begin segment=Library caption=Predefined Library Support
 with Ada.Text_IO;      use Ada.Text_IO;
 with Ada.Command_Line; use Ada.Command_Line;
-with Ada.Strings.Fixed ;
+with Ada.Strings.Fixed;
 
 with GNAT.Source_Info; use GNAT.Source_Info;
 -- codemd: end
@@ -75,15 +75,15 @@ procedure fileio is
 
    procedure search is
       myname : constant String := Enclosing_Entity;
-      use Ada ;
+      use Ada;
       use Text_IO;
-      procedure search (fn : String ; arg : String) is
+      procedure search (fn : String; arg : String) is
          txtfile     : File_Type;
          line        : String (1 .. MAX_LINE_LENGTH);
          linelength  : Natural;
          line_number : Integer := 0;
-         argpos : Natural ;
-         count : Natural := 0 ;
+         argpos      : Natural;
+         count       : Natural := 0;
       begin
          Put ("*****");
          Put_Line (fn);
@@ -92,32 +92,32 @@ procedure fileio is
          while not End_Of_File (txtfile) loop
             Get_Line (txtfile, line, linelength);
             line_number := line_number + 1;
-            argpos := Strings.Fixed.Index( line(1..linelength) , arg , 1 );
-            if argpos > 0
-            then
-               count := count + 1 ;
+            argpos := Strings.Fixed.Index (line (1 .. linelength), arg, 1);
+            if argpos > 0 then
+               count := count + 1;
                Put (line_number'Image);
                Set_Col (8);
                Put (" : ");
                Put_Line (line (1 .. linelength));
-            end if ;
+            end if;
          end loop;
          -- codemd: end
          Close (txtfile);
-         Put ("***** Found "); Put(count'Image); Put_Line(" instances");
-      end search ;
+         Put ("***** Found ");
+         Put (count'Image);
+         Put_Line (" instances");
+      end search;
    begin
       if verbose then
          Put_Line (myname);
       end if;
-      if Argument_Count < 3
-      then
-         Put_Line("Search argument is missing");
-      end if ;
+      if Argument_Count < 3 then
+         Put_Line ("Search argument is missing");
+      end if;
       for f in 3 .. Argument_Count loop
-         search (Argument (f) , Argument(2));
+         search (Argument (f), Argument (2));
       end loop;
-   end search ;
+   end search;
 
 begin
    if verbose then
@@ -139,7 +139,7 @@ begin
             Put_Line (" is not a supported command");
          end if;
       end;
-   -- codemd: end
+      -- codemd: end
    else
       Put_Line ("usage: fileio [lc|ls|find] file1 file2 ...");
    end if;

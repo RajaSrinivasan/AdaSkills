@@ -14,10 +14,9 @@ procedure dates is
    day1 : constant String := "1986-04-01";
    day2 : constant String := "1989-09-17";
 
-   timebasis    : constant String   := " 06:00:01";
+   timebasis    : constant String            := " 06:00:01";
    now          : constant Ada.Calendar.Time := Ada.Calendar.Clock;
-   days_in_year : constant          := 365;
-
+   days_in_year : constant                   := 365;
 
    procedure Show_Day (person : String; d : Ada.Calendar.Time) is
       agetoday : constant Arithmetic.Day_Count := now - d;
@@ -109,10 +108,9 @@ procedure dates is
       end if;
    end P1;
 begin
-   if verbose
-   then
-      Put_Line(myname);
-   end if ;
+   if verbose then
+      Put_Line (myname);
+   end if;
    if Argument_Count < 1 then
       P1 (day1, day2);
    elsif Argument_Count = 1 then
