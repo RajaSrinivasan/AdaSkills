@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.3.450">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Ada Skills Sharpened - 13&nbsp; Abstractions</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./servers.html" rel="next">
+<link href="./seminumeric.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 20,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar,#quarto-sidebar-glass" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+      <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./abstract.html"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Abstractions</span></a></li></ol></nav>
+      <a class="flex-grow-1" role="button" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar,#quarto-sidebar-glass" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+      </a>
+      <button type="button" class="btn quarto-search-button" aria-label="" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Ada Skills Sharpened</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./hello.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Hello</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./fileio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">File Input/Output</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./vectors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Vectors</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./libraries.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Numerical Libraries</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./datetime.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Date and Time Handling</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./strongtypes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Strong Types</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./package.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Packages</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./text.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Text Processing</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./generics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Generics</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./numerics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Numerics</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./seminumeric.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Semi Numericals</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./abstract.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Abstractions</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./servers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Concurrent Applications</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ecosys.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Libraries</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bindings.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">The wide world</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./codemd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Code Markdown</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./docker.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Docker Container</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar,#quarto-sidebar-glass"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link active" data-scroll-target="#learning-objectives"><span class="header-section-number">13.0.1</span> Learning Objectives</a></li>
+  <li><a href="#projectlet-logging" id="toc-projectlet-logging" class="nav-link" data-scroll-target="#projectlet-logging"><span class="header-section-number">13.1</span> Projectlet: Logging</a>
+  <ul class="collapse">
+  <li><a href="#logging-api" id="toc-logging-api" class="nav-link" data-scroll-target="#logging-api"><span class="header-section-number">13.1.1</span> Logging API</a></li>
+  <li><a href="#implementation" id="toc-implementation" class="nav-link" data-scroll-target="#implementation"><span class="header-section-number">13.1.2</span> Implementation</a></li>
+  </ul></li>
+  <li><a href="#projectlet-tables" id="toc-projectlet-tables" class="nav-link" data-scroll-target="#projectlet-tables"><span class="header-section-number">13.2</span> Projectlet: Tables</a>
+  <ul class="collapse">
+  <li><a href="#table-handling" id="toc-table-handling" class="nav-link" data-scroll-target="#table-handling"><span class="header-section-number">13.2.1</span> Table Handling</a></li>
+  </ul></li>
+  <li><a href="#stretch" id="toc-stretch" class="nav-link" data-scroll-target="#stretch"><span class="header-section-number">13.3</span> Stretch</a></li>
+  <li><a href="#sample-implementation" id="toc-sample-implementation" class="nav-link" data-scroll-target="#sample-implementation"><span class="header-section-number">13.4</span> <strong>Sample Implementation</strong></a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Abstractions</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+</header>
+
+<p>In this chapter we tackle one of the heavier subjects related to application design ie <strong>object orientation</strong>. Another way to think about this is abstraction in terms of basic operations like storage, moving, conversion to different formats as well as behaviors. Ada supports such abstractions rather elegantly. In particular combined with generic’s which enable a related form, gives developers a strong platform.</p>
+<p>In two projectlets, we will tackle the many facets of abstraction.</p>
+<section id="learning-objectives" class="level3" data-number="13.0.1">
+<h3 data-number="13.0.1" class="anchored" data-anchor-id="learning-objectives"><span class="header-section-number">13.0.1</span> Learning Objectives</h3>
+<ul>
+<li><p>Operational abstraction</p></li>
+<li><p>Data Type abstraction</p></li>
+<li><p>Combination of generics and abstraction</p></li>
+<li><p>Data analysis and manipulation support tooling</p></li>
+<li><p>Introductory networking</p></li>
+</ul>
+</section>
+<section id="projectlet-logging" class="level2" data-number="13.1">
+<h2 data-number="13.1" class="anchored" data-anchor-id="projectlet-logging"><span class="header-section-number">13.1</span> Projectlet: Logging</h2>
+<p>The first projectlet is about data logging from applications. Such logs are generated at sub second rates in realtime applications while it may be at a lower rate in say a DevOps support utility. The key goal of such logging is of course to post process and analyze. More often than not, in a <strong>system</strong> logging from different sub modules need to be collated for system level analysis and diagnostics. In more extreme cases, the modules may be distributed across a network. Different aspects of such logging are abstracted leaving enough scope for further expansion.</p>
+<section id="logging-api" class="level3" data-number="13.1.1">
+<h3 data-number="13.1.1" class="anchored" data-anchor-id="logging-api"><span class="header-section-number">13.1.1</span> Logging API</h3>
+<p>Essentially the logging needs of applications can be outlined in the form of an API as in:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/codemd</span> ../../toolkit/adalib/src/logging.ads <span class="at">-x</span> API <span class="at">-l</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0004 |    subtype message_level_type is Natural;
+0005 | 
+0006 |    CRITICAL      : constant message_level_type := 10;
+0007 |    ERROR         : constant message_level_type := 20;
+0008 |    WARNING       : constant message_level_type := 30;
+0009 |    INFORMATIONAL : constant message_level_type := 40;
+0010 |    function Image (level : message_level_type) return String;
+0011 | 
+0012 |    subtype Source_Name_Type is String (1 .. 6);
+0013 |    Default_Source_Name : Source_Name_Type := (others =&gt; '.');
+0014 | 
+0015 |    subtype Message_Class_Type is String (1 .. 6);
+0016 |    Default_Message_Class : Message_Class_Type := (others =&gt; '.');
+0017 | 
+0018 |    function Time_Stamp return String;
+0019 | 
+0020 |    procedure SendMessage
+0021 |      (message : String; level : message_level_type := INFORMATIONAL;
+0022 |       source  : String := Default_Source_Name;
+0023 |       class   : String := Default_Message_Class);</code></pre>
+</div>
+</div>
+<p>The application can provide a message in text in addition to some attributes like <strong>severity,</strong> the <strong>source</strong> or <strong>function</strong> for each message. Thus messages from different threads can be interspersed yet distinguished from each other.</p>
+<p>The messages have to be <strong>print</strong>ed or somehow captured. The exact method of printing or collating is left unspecified or <strong>abstract</strong>ed giving us the flexibility of different implementations.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/codemd</span> ../../toolkit/adalib/src/logging.ads <span class="at">-x</span> Dest <span class="at">-l</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0032 |    type Destination_Type is abstract tagged record
+0033 |       null;
+0034 |    end record;
+0035 |    procedure SetDestination (destination : access Destination_Type'Class);
+0036 |    procedure SendMessage
+0037 |      (dest   : in out Destination_Type; message : String;
+0038 |       level  :        message_level_type := INFORMATIONAL;
+0039 |       source :        String             := Default_Source_Name;
+0040 |       class  :        String             := Default_Message_Class) is abstract;
+0041 |    procedure Close (desg : Destination_Type) is abstract;
+0042 | 
+0043 |    type StdOutDestination_Type is new Destination_Type with record
+0044 |       null;
+0045 |    end record;</code></pre>
+</div>
+</div>
+<p>In the simplest application, the logs just get sent to the <strong><em>Standard_Output</em></strong> channel. An application may then generate a trace as follows:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/codemd</span> ../../toolkit/examples/logs/src/logs.adb <span class="at">-x</span> Simple <span class="at">-l</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0028 |    procedure T2 (argc : integer) is
+0029 |       myname : constant String := GNAT.Source_Info.Enclosing_Entity;
+0030 |    begin
+0031 |       if argc = 0
+0032 |       then 
+0033 |          logging.SetDestination (cstdout.handle'Access);
+0034 |       end if ;
+0035 |       Logging.SendMessage ("Message 1");
+0036 |       Logging.SendMessage ("Critical ", logging.CRITICAL);
+0037 |       Logging.SendMessage ("Error", logging.ERROR);
+0038 |       logging.SendMessage ("Warning", logging.WARNING);
+0039 |    end T2;</code></pre>
+</div>
+</div>
+<p>The above use case is the simplest with the application not needing any initialization with the logs going to <strong>Standard Output</strong>, resulting in:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/logs</span> a</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>2025-02-06 10:36:54 ...... ...... [I] Message 1
+2025-02-06 10:36:54 ...... ...... [C] Critical 
+2025-02-06 10:36:54 ...... ...... [E] Error
+2025-02-06 10:36:54 ...... ...... [W] Warning</code></pre>
+</div>
+</div>
+<p>With a minor additional initialization, with no change to the application, the logs get sent to a different destination in this case a UDP socket (port no 1056 on the same host <strong>localhost</strong>) destination. Presumably a log server captures the logs via an UDP socket and thus able to collate logs from many sources:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/codemd</span> ../../toolkit/examples/logs/src/socklog.adb <span class="at">-x</span> Socklog <span class="at">-l</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0008 |    procedure T1 is
+0009 |       myname  : constant String := GNAT.Source_Info.Enclosing_Entity;
+0010 |       logsock : aliased logging.socket.SocketDestinationPtr_Type;
+0011 |    begin
+0012 |       logsock := logging.socket.Create (1_056, "localhost");
+0013 |       logging.SetDestination (logsock);
+0014 |       for i in 1 .. 10 loop
+0015 |          Logging.SendMessage ("Message 1");
+0016 |          Logging.SendMessage ("Critical ", logging.CRITICAL);
+0017 |          Logging.SendMessage ("Error", logging.ERROR);
+0018 |          logging.SendMessage ("Warning", logging.WARNING);
+0019 |          delay 2.0;
+0020 |       end loop;
+0021 |    end T1;</code></pre>
+</div>
+</div>
+</section>
+<section id="implementation" class="level3" data-number="13.1.2">
+<h3 data-number="13.1.2" class="anchored" data-anchor-id="implementation"><span class="header-section-number">13.1.2</span> Implementation</h3>
+<p>Internally of course different destinations require different handling. A socket destination requires a different initialization vs a text file destination. However, fundamental logic for creating a log is the same. This is achieved by designating an <strong>abstract</strong>, <strong>tag</strong>ged data type ie <strong><em>Destination_Type</em></strong> and at runtime the appropriate implementation for the specific destination is invoked by <strong>dispatch</strong>ing.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/codemd</span> ../../toolkit/adalib/src/logging.adb <span class="at">-x</span> Dispatch <span class="at">-l</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0053 |    procedure SendMessage
+0054 |      (message : String; level : message_level_type := INFORMATIONAL;
+0055 |       source  : String := Default_Source_Name;
+0056 |       class   : String := Default_Message_Class)
+0057 |    is
+0058 |    begin
+0059 |       SendMessage (Current_Destination.all, message, level, source, class);
+0060 |    end SendMessage;</code></pre>
+</div>
+</div>
+<p>and for the socket destination in particular:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/codemd</span> ../../toolkit/adalib/src/logging-socket.adb <span class="at">-x</span> SockDest <span class="at">-l</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0039 |    overriding procedure SendMessage
+0040 |      (dest   : in out SocketDestination_Type; message : String;
+0041 |       level  :        message_level_type := INFORMATIONAL;
+0042 |       source :        String             := Default_Source_Name;
+0043 |       class  :        String             := Default_Message_Class)
+0044 |    is
+0045 |       m       : aliased Message_Type;
+0046 |       payload : Ada.Streams.Stream_Element_Array (1 .. m'Size / 8);
+0047 |       for payload'Address use m'Address;
+0048 |       last : Ada.Streams.Stream_Element_Offset;
+0049 |    begin
+0050 |       m.t   := Ada.Calendar.Clock;
+0051 |       m.Seq := dest.Count + 1;
+0052 |       m.l   := level;
+0053 |       m.s   := source;
+0054 |       m.c   := class;
+0055 |       if message'Length &gt; MAX_MESSAGE_SIZE then
+0056 |          m.ml := MAX_MESSAGE_SIZE;
+0057 |          m.mt := message (1 .. MAX_MESSAGE_SIZE);
+0058 |       else
+0059 |          m.ml                       := message'Length;
+0060 |          m.mt (1 .. message'Length) := message;
+0061 |       end if;
+0062 |       GS.Send_Socket (dest.s, payload, last, To =&gt; dest.dest);
+0063 |       if last /= m'Size / 8 then
+0064 |          raise Program_Error with "Truncated datagram";
+0065 |       end if;
+0066 |       dest.Count := @ + 1;
+0067 |    end SendMessage;</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="projectlet-tables" class="level2" data-number="13.2">
+<h2 data-number="13.2" class="anchored" data-anchor-id="projectlet-tables"><span class="header-section-number">13.2</span> Projectlet: Tables</h2>
+<p>A totally different challenge occurs for example in the Data Analysis domain - analyzing huge amounts of related data most often in the form of <strong>table</strong>s. Most beautifully illustrated in the <strong>tidyverse</strong> and <strong>dplyr</strong> packages in the <strong>R</strong> framework. (Ref: <a href="https://tidyr.tidyverse.org" class="uri">https://tidyr.tidyverse.org</a>. Similar support are available for <strong>Julia</strong> as well; thus the tools of choice in many big data applications particularly in <strong><em>Life Sciences/Healthcare</em></strong>. The challenge in this case is the nature of data items - sometimes real, sometimes timestamps, other times <strong><em>categorical</em></strong>. For a strongly typed language this is not very straightforward. The second projectlet of this chapter attempts to sketch a path to implementing such support in Ada.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/codemd</span> ../../toolkit/adalib/src/tables.ads <span class="at">-x</span> Abstract <span class="at">-l</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0010 |    type ColumnType is abstract tagged record
+0011 |       name : Unbounded_String;
+0012 |    end record;
+0013 | 
+0014 |    procedure Append (col : in out ColumnType; value : String) is abstract;
+0015 |    procedure Set
+0016 |      (col : in out ColumnType; idx : Natural; value : String) is abstract;
+0017 |    function Image
+0018 |      (col : in out ColumnType; idx : Natural) return String is abstract;
+0019 |    function Length (col : ColumnType) return Natural is abstract;
+0020 |    procedure Remove (col : in out ColumnType; idx : Natural) is abstract;
+0021 | 
+0022 |    type ColPtrType is access all ColumnType'Class;
+0023 |    --function Create (name : String) return ColPtrType is abstract;
+0024 |    package TablePkg is new Ada.Containers.Vectors (Natural, ColPtrType);
+0025 |    subtype TableType is TablePkg.Vector;</code></pre>
+</div>
+</div>
+<p>A table <strong>TableType</strong> is defined in the above to be a <strong>Vector</strong> for <strong>Column</strong>s. A <strong>ColumnType</strong> is an abstract data type with name a String being a common attribute for all its derivatives. Being a strongly typed language, any of the operations on elements of this column need to be data type specific. The <strong>generic</strong> support to the rescue:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/codemd</span> ../../toolkit/adalib/src/tables.ads <span class="at">-x</span> BasicTypes <span class="at">-l</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0029 |    generic
+0030 |       type T is private;
+0031 |       with function Vfun (s : String) return T;
+0032 |       with function Ifun (v : T) return String;
+0033 |    package ColumnPkg is
+0034 | 
+0035 |       package ColumnValues_Pkg is new Ada.Containers.Vectors (Natural, T);
+0036 |       subtype ColumnValuesType is ColumnValues_Pkg.Vector;
+0037 | 
+0038 |       type TColumnType is new ColumnType with record
+0039 |          values : ColumnValuesType;
+0040 |       end record;
+0041 | 
+0042 |       function Create (name : String) return ColPtrType;
+0043 |       function Length (col : TColumnType) return Natural;
+0044 |       procedure Remove (col : in out TColumnType; idx : Natural);
+0045 |       function Get (col : TColumnType; idx : Natural) return T;
+0046 | 
+0047 |       procedure Append (col : in out TColumnType; value : String);
+0048 |       procedure Set (col : in out TColumnType; idx : Natural; value : String);
+0049 |       function Image (col : in out TColumnType; idx : Natural) return String;
+0050 | 
+0051 |    end ColumnPkg;</code></pre>
+</div>
+</div>
+<p>Unfortunately this solution does not work for all data types. For example, strings being of a varying size, need special handling. Similarly other data types such as <strong>Date</strong> and <strong>Time</strong> will require special handling. Overall architecture supports such specialized implementations:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/codemd</span> ../../toolkit/adalib/src/tables.ads <span class="at">-x</span> StrCol <span class="at">-l</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0055 |    package StringColumnValues_Pkg is new Ada.Containers.Vectors
+0056 |      (Natural, Unbounded_String);
+0057 |    type StringColumnType is new ColumnType with record
+0058 |       values : StringColumnValues_Pkg.Vector;
+0059 |    end record;</code></pre>
+</div>
+</div>
+<p>where strings are converted to <strong>Unbounded_String</strong>s to be stored in such a table. The implementation for the abstract routines <strong><em>Append</em></strong>, <strong><em>Image</em></strong> and so on perform the appropriate and necessary conversions:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/codemd</span> ../../toolkit/adalib/src/tables.adb <span class="at">-x</span> StrCol <span class="at">-l</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0076 |    function Get (col : StringColumnType; idx : Natural) return String is
+0077 |    begin
+0078 |       return To_String (col.values.Element (idx));
+0079 |    end Get;
+0080 | 
+0081 |    procedure Set (col : in out StringColumnType; idx : Natural; value : String)
+0082 |    is
+0083 |    begin
+0084 |       StringColumnValues_Pkg.Replace_Element
+0085 |         (col.values, idx, To_Unbounded_String (value));
+0086 |    end Set;
+0087 | 
+0088 |    procedure Append (col : in out StringColumnType; value : String) is
+0089 |    begin
+0090 |       StringColumnValues_Pkg.Append (col.values, To_Unbounded_String (value));
+0091 |    end Append;
+0092 | 
+0093 |    function Image (col : in out StringColumnType; idx : Natural) return String
+0094 |    is
+0095 |    begin
+0096 |       return Get (col, idx);
+0097 |    end Image;</code></pre>
+</div>
+</div>
+<section id="table-handling" class="level3" data-number="13.2.1">
+<h3 data-number="13.2.1" class="anchored" data-anchor-id="table-handling"><span class="header-section-number">13.2.1</span> Table Handling</h3>
+<p>Putting all of that together, the application needs to define the table:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/codemd</span> ../../toolkit/examples/ptable/src/ptable.adb <span class="at">-x</span> Table <span class="at">-l</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0030 |    procedure T1 is
+0031 |       tname         : constant String   := GNAT.Source_Info.Enclosing_Entity;
+0032 | 
+0033 |       atomic_number : tables.ColPtrType := integer_column.Create("AtomicNumber");
+0034 |       symbol : tables.ColPtrType := tables.CreateStringColumn ("Symbol");
+0035 |       name          : tables.ColPtrType := tables.CreateStringColumn ("Name");
+0036 |       atomic_mass   : tables.ColPtrType := float_column.Create ("AtomicMass");
+0037 |       pt            : tables.TableType;
+0038 |    begin
+0039 |       pt.Append (atomic_number);
+0040 |       pt.Append (name);
+0041 |       pt.Append (symbol);
+0042 |       pt.Append (atomic_mass);
+0043 | 
+0044 |       tables.Load( Argument(1) , pt , "," );
+0045 |       tables.Print(pt);
+0046 |       tables.Save(Argument(1) &amp; ".csv" , pt );
+0047 |    end T1;
+0048 |    -- CODEMD: END
+0049 | begin
+0050 |    if Argument_Count &gt; 0 then
+0051 |       T1;
+0052 |    end if;
+0053 | end Ptable;</code></pre>
+</div>
+</div>
+<p>and other operations to map the table to a CSV file are enabled:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/codemd</span> ../../toolkit/adalib/src/tables-load.adb <span class="at">-x</span> Load <span class="at">-l</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0005 | procedure Load
+0006 |   (filename : String; table : in out TableType; sep : String := ";")
+0007 | is
+0008 |    use type Ada.Containers.Count_Type;
+0009 |    tblfile : Csv.File_Type;
+0010 | begin
+0011 |    tblfile := Csv.Open (filename, Separator =&gt; sep, FieldNames =&gt; False);
+0012 |    loop
+0013 |       for fld in 0 .. TablePkg.Length (table) - 1 loop
+0014 |          declare
+0015 |             --colname : String :=
+0016 |             --  To_String (TablePkg.Element (table, Integer (fld)).name);
+0017 |             colval  : constant String := Csv.Field (tblfile, Integer (fld) + 1);
+0018 |          begin
+0019 |             TablePkg.Element (table, Integer (fld)).Append (colval);
+0020 |          end;
+0021 |       end loop;
+0022 |       if Csv.End_Of_File (tblfile) then
+0023 |          exit;
+0024 |       end if;
+0025 |       Csv.Get_Line (tblfile);
+0026 |    end loop;
+0027 |    Csv.Close (tblfile);
+0028 | end Load;</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="stretch" class="level2" data-number="13.3">
+<h2 data-number="13.3" class="anchored" data-anchor-id="stretch"><span class="header-section-number">13.3</span> Stretch</h2>
+<ul>
+<li><p>In order to handle the potential loss of log records, the network channel could be modified to use stream sockets and applications can take advantage with no change in the application.</p></li>
+<li><p>The file destination should be modified to create a new logfile every hour - totally transparent to the application.</p></li>
+<li><p>Datalogs with binary data instead of textual representation will be a really powerful tool to build time series data from realtime applications - particularly at high data rates.</p></li>
+<li><p>Additional data types for Date and Time will be needed.</p></li>
+<li><p>Support for all the <strong>dplyr</strong> features should be added to make this feature complete in this package.</p></li>
+</ul>
+</section>
+<section id="sample-implementation" class="level2" data-number="13.4">
+<h2 data-number="13.4" class="anchored" data-anchor-id="sample-implementation"><span class="header-section-number">13.4</span> <strong>Sample Implementation</strong></h2>
+<pre><code>Repository: toolkit
+Directories: example/logs example/ptable</code></pre>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button', {
+    text: function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+  });
+  clipboard.on('success', function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  });
+  function tippyHover(el, contentFn) {
+    const config = {
+      allowHTML: true,
+      content: contentFn,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start'
+    };
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      return note.innerHTML;
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./seminumeric.html" class="pagination-link">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Semi Numericals</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./servers.html" class="pagination-link">
+        <span class="nav-page-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Concurrent Applications</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+</body></html>

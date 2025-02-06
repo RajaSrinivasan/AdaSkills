@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.3.450">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Ada Skills Sharpened - 15&nbsp; Libraries</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./bindings.html" rel="next">
+<link href="./servers.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 20,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar,#quarto-sidebar-glass" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+      <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ecosys.html"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Libraries</span></a></li></ol></nav>
+      <a class="flex-grow-1" role="button" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar,#quarto-sidebar-glass" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+      </a>
+      <button type="button" class="btn quarto-search-button" aria-label="" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Ada Skills Sharpened</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./hello.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Hello</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./fileio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">File Input/Output</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./vectors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Vectors</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./libraries.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Numerical Libraries</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./datetime.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Date and Time Handling</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./strongtypes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Strong Types</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./package.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Packages</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./text.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Text Processing</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./generics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Generics</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./numerics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Numerics</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./seminumeric.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Semi Numericals</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./abstract.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Abstractions</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./servers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Concurrent Applications</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ecosys.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Libraries</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bindings.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">The wide world</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./codemd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Code Markdown</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./docker.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Docker Container</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar,#quarto-sidebar-glass"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link active" data-scroll-target="#learning-objectives"><span class="header-section-number">15.1</span> Learning Objectives</a></li>
+  <li><a href="#projectlet-fileres" id="toc-projectlet-fileres" class="nav-link" data-scroll-target="#projectlet-fileres"><span class="header-section-number">15.2</span> Projectlet fileres</a>
+  <ul class="collapse">
+  <li><a href="#getting-started" id="toc-getting-started" class="nav-link" data-scroll-target="#getting-started"><span class="header-section-number">15.2.1</span> Getting started</a></li>
+  </ul></li>
+  <li><a href="#projectlet-gitrev" id="toc-projectlet-gitrev" class="nav-link" data-scroll-target="#projectlet-gitrev"><span class="header-section-number">15.3</span> Projectlet gitrev</a>
+  <ul class="collapse">
+  <li><a href="#git-interaction" id="toc-git-interaction" class="nav-link" data-scroll-target="#git-interaction"><span class="header-section-number">15.3.1</span> Git interaction</a></li>
+  <li><a href="#version-tracking" id="toc-version-tracking" class="nav-link" data-scroll-target="#version-tracking"><span class="header-section-number">15.3.2</span> Version Tracking</a></li>
+  </ul></li>
+  <li><a href="#stretch" id="toc-stretch" class="nav-link" data-scroll-target="#stretch"><span class="header-section-number">15.4</span> Stretch</a></li>
+  <li><a href="#sample-implementation" id="toc-sample-implementation" class="nav-link" data-scroll-target="#sample-implementation"><span class="header-section-number">15.5</span> <strong>Sample Implementation</strong></a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Libraries</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+</header>
+
+<p>So far, we have explored the predefined libraries extensively and have illustrated the applications of many. While the language specifications make it a rich and robust platform, building real life applications need more. All successful languages are backed by active and rich library system incorporating a combination of software as well as documentation. Recent examples include the ecosystems of <strong>nodejs</strong>, <strong>golang</strong>, <strong>rust</strong> and so on.</p>
+<p>A recent addition - within the last few years - supporting <strong>Ada</strong> is the ada library system <a href="https://alire.ada.dev" class="uri">https://alire.ada.dev</a>. The repository is a rich source of software support - in numerous disciplines; serving as components of applications as well as examples of good software engineering practises. Use of this library and the component crates is supported by <strong>alr</strong> a key driver of Ada software development.</p>
+<p>In this chapter, we will attempt to incorporate some of these <strong>crate</strong>s into our own projects.</p>
+<section id="learning-objectives" class="level2" data-number="15.1">
+<h2 data-number="15.1" class="anchored" data-anchor-id="learning-objectives"><span class="header-section-number">15.1</span> Learning Objectives</h2>
+<ul>
+<li><p>Utilizing a library crate from <strong>alire</strong></p></li>
+<li><p>Application revision management based on standard practises</p></li>
+<li><p>Tracking application binaries to sources</p></li>
+</ul>
+</section>
+<section id="projectlet-fileres" class="level2" data-number="15.2">
+<h2 data-number="15.2" class="anchored" data-anchor-id="projectlet-fileres"><span class="header-section-number">15.2</span> Projectlet fileres</h2>
+<p>Wordgames such as <a href="https://gitlab.com/ada23/words.git" class="uri">https://gitlab.com/ada23/words.git</a> depend on a dictionary resource. Other applications frequently utilize audio files, graphics data as resources. This projectlet is designed to convert the resource files to a component of the executable image so that at runtime, there is no reason to reach into the file system of the host. Any file is translated into <strong>Ada</strong> source code which in turn is incorporated in the application executable. The applications at runtime may choose to use these resources directly in memory or by creating temporary files on the host system.</p>
+<p>Resources such as dictionaries which are primarily textual can benefit a lot from <strong><em>compression</em></strong>. This projectlet will then compress the file using the <strong>zlib_ada</strong> crate from <strong>alire.ada.dev</strong>. Since the data is compressed, at runtime the resource need to be <strong><em>decompress</em></strong>ed before usage. The library supports both operations.</p>
+<section id="getting-started" class="level3" data-number="15.2.1">
+<h3 data-number="15.2.1" class="anchored" data-anchor-id="getting-started"><span class="header-section-number">15.2.1</span> Getting started</h3>
+<p>Once the crate is chosen, incorporating it in a project is straightforward:</p>
+<pre><code>alr with zlib_ada</code></pre>
+<p>This directs alr to make appropriate modifications to add the zlib_ada to the project. The exact version of zlib_ada is recorded in the <strong>alire.toml</strong> file and the project config file is modified to include the reference to the crate:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span> <span class="at">-5</span> ../../fileres/config/fileres_config.gpr</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>--  Configuration for fileres generated by Alire
+with "zlib.gpr";
+abstract project Fileres_Config is
+   Crate_Version := "0.0.0";
+   Crate_Name := "fileres";</code></pre>
+</div>
+</div>
+<p>The package then is used just like any other predefined library package:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/codemd</span> ../../fileres/reslib/src/res-pack.adb <span class="at">-x</span> Generate <span class="at">-l</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0061 |         Ada.Streams.Stream_IO.Open
+0062 |             (file,
+0063 |             Ada.Streams.Stream_IO.In_File,
+0064 |             name);
+0065 |         stream := Ada.Streams.Stream_IO.Stream (file);
+0066 |         declare
+0067 |             buffer : Ada.Streams.Stream_Element_Array
+0068 |                  (1 .. Ada.Streams.Stream_Element_Offset (filesize));
+0069 |             bufferlen : Ada.Streams.Stream_Element_Offset;
+0070 |         begin
+0071 |             stream.Read (buffer, bufferlen);
+0072 |             pragma Assert(Integer(bufferlen) = Integer(filesize) );
+0073 |             Deflate_Init (Compressor);
+0074 |             declare
+0075 |                 compressed_data : Ada.Streams.Stream_Element_Array
+0076 |                     (1 .. Ada.Streams.Stream_Element_Offset (filesize));
+0077 |                 compressed_size : Stream_Element_Offset;
+0078 |             begin
+0079 |                 Translate (Compressor, buffer, I, Compressed_Data, compressed_size, Finish);
+0080 |                 pragma Assert (I = Buffer'Last);
+0081 |                 Close (Compressor);
+0082 | 
+0083 |                Set_Output( resfile.file.all );
+0084 |                New_Line ;
+0085 |                Put_Line( Ascii.HT &amp; Sanitize(Simple_Name(name)) &amp; " : res.ResourceType := ( ");
+0086 |                Put_Line( Ascii.HT &amp; Ascii.HT &amp; "To_Unbounded_String( " &amp; '"' &amp; Simple_Name(name) &amp; '"' &amp; ") , ");
+0087 |                Put_Line( Ascii.HT &amp; Ascii.HT &amp; filesize'Image &amp; " , ");
+0088 |                Put_Line( Ascii.HT &amp; Ascii.HT &amp; "To_Unbounded_String (");
+0089 |                Hex.dump.Dump
+0090 |                     (compressed_data'Address,
+0091 |                     Integer (bufferlen),
+0092 |                     false ,
+0093 |                     true ,
+0094 |                     32 ,
+0095 |                     resfile.file.all );
+0096 |                
+0097 |                Put_Line( Ascii.HT &amp; Ascii.HT &amp; '"' &amp; '"' &amp;  " )) ;") ;
+0098 |                Set_Output( Standard_Output );
+0099 |             end;
+0100 |         end ;
+0101 |         Ada.Streams.Stream_IO.Close (file);</code></pre>
+</div>
+</div>
+<p>As shown above, the file of interest is read verbatim, compressed using <strong><em>zlib</em></strong> and written to a source file for runtime access. For example, the file <strong>res.ads</strong> is rendered as follows:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/codemd</span> ../../fileres/test/demo_resources.ads.keep <span class="at">-x</span> Output <span class="at">-l</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0256 |  RES_ADS : res.ResourceType := ( 
+0257 |      To_Unbounded_String( "res.ads") , 
+0258 |       221 , 
+0259 |      To_Unbounded_String (
+0260 | "789c758db10ec2300c44f77ec57d413f804c48cc0c2dccc8246e8928496527aa" &amp;
+0261 | "e0eb6994aa1378f2bbb3ef169f1e383a6afb243e8cda5ec33de6e0d8c1202bff" &amp;
+0262 | "f64c33937dd2c81056786d00a4f7cce8586316cb97025517b6515cd9d619fcc4" &amp;
+0263 | "815e8c03f6b05b8d87d96e7aff29fe9952169a76f94489febe71705bd1ca1514" &amp;
+0264 | "e60beb6946d6000090009e0401000000d06c426b01000000dd00000000000000" &amp;
+0265 | "104aa50401000000b06e426b01000000b06d4202080000000f00000008000000" &amp;
+0266 | "00000000ffffffff886e426b01000000104aa50401000000dc00a0040f" &amp;
+0267 |      "" )) ;</code></pre>
+</div>
+</div>
+<p>As shown above, the original filename and its raw size is included along with the compressed blob of data for runtime comparison:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/codemd</span> ../../fileres/test/demo.adb <span class="at">-x</span> Unpack <span class="at">-l</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0010 |    declare
+0011 |       d : Ada.Streams.Stream_Element_Array := res.unpack.Unpack( demo_resources.RES_PACK_ADS );
+0012 |       dstr : String( 1..d'Length ) ;
+0013 |  for dstr'Address use d'Address ;
+0014 |    begin
+0015 |       Put_Line(dstr);
+0016 |    end ;</code></pre>
+</div>
+</div>
+<p>The unpacking operation utilizes the zlib:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/codemd</span> ../../fileres/reslib/src/res-unpack.adb <span class="at">-x</span> Unpack <span class="at">-l</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0043 |       Inflate_Init (Decompressor);
+0044 |       loop
+0045 |          Translate
+0046 |             (Decompressor,
+0047 |                resvalstr 
+0048 |                (P + 1 .. 
+0049 |                    Stream_Element_Offset'Min (P + Block_Size, L)) ,
+0050 |                P,
+0051 |                Uncompressed_Data
+0052 |                  (Total_Out (Decompressor) + 1 .. Uncompressed_Data'Last),
+0053 |                O,
+0054 |                No_Flush);
+0055 |                if verbose
+0056 |                then
+0057 |                Ada.Text_IO.Put_Line
+0058 |                   ("Total in : " &amp; zlib.Count'Image (Total_In (Decompressor)) &amp;
+0059 |                      ", out : " &amp; zlib.Count'Image (Total_Out (Decompressor)));
+0060 |                end if ;
+0061 |                exit when Total_Out (Decompressor) = L;
+0062 |       end loop;</code></pre>
+</div>
+</div>
+<p>At this point the application can utilize the decompressed data as needed either by creating a file or other processing. In the case of a dictionary, the data may be broken into individual words for inclusion in a more convenient, searchable data structure as:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/codemd</span> ../../letters/boxed/src/dictionary.adb <span class="at">-x</span> Dict <span class="at">-l</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0037 |       declare
+0038 |          dictbytes : Stream_Element_Array := res.unpack.Unpack( fileres );
+0039 |          dictstr : String( 1..dictbytes'Length );
+0040 |             for dictstr'Address use dictbytes'Address ;
+0041 |       begin
+0042 |          from := dictstr'First ;
+0043 |          while from &lt; dictstr'Last 
+0044 |          loop
+0045 |             if Is_Letter(dictstr(from) )
+0046 |             then
+0047 |                for to in from+1..dictstr'Last
+0048 |                loop
+0049 |                   if not Is_Letter( dictstr(to))
+0050 |                   then
+0051 |                      wordcount := wordcount + 1 ;
+0052 |                      Words_Pkg.Insert( result , To_Unbounded_String(dictstr(from..to-1))) ;
+0053 |                      --Put_Line(dictstr(from..to-1));
+0054 |                      from := to ;
+0055 |                      exit ;
+0056 |                   end if ;
+0057 |                end loop ;
+0058 |             else
+0059 |                from := from + 1 ;
+0060 |             end if;
+0061 |          end loop  ;
+0062 |          Put("Dictionary contains "); Put(Integer(Words_Pkg.Length(result))); Put_Line(" entries");
+0063 |       end ;</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="projectlet-gitrev" class="level2" data-number="15.3">
+<h2 data-number="15.3" class="anchored" data-anchor-id="projectlet-gitrev"><span class="header-section-number">15.3</span> Projectlet gitrev</h2>
+<p>The focus of this projectlet is to enable traceability from the binary to the source code. <strong>git</strong> being the predominant source code repository system, this projectlet attempts to capture enough tracking details to embed into the executable enabling querying and reporting of the exact set of sources that contributed to the binary. This leverages the <strong>commitid</strong> maintained by <strong>git</strong> regardless of the backend e.g.&nbsp;<strong><em>GitHub</em></strong>, <strong><em>GitLab</em></strong>, <strong><em>Bitbucket</em></strong> or whatever.</p>
+<section id="git-interaction" class="level3" data-number="15.3.1">
+<h3 data-number="15.3.1" class="anchored" data-anchor-id="git-interaction"><span class="header-section-number">15.3.1</span> Git interaction</h3>
+<p>Using the <strong>git</strong> command line, we can obtain the relevant info. In this projectlet, we start by locating the executable:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/codemd</span> ../../toolkit/adalib/src/git.adb <span class="at">-x</span> Locate <span class="at">-l</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0016 |    fullgit : constant GNAT.os_lib.String_Access := Locate_Exec_On_Path ("git");</code></pre>
+</div>
+</div>
+<p>For each query, the executable is invoked with appropriate command arguments in the appropriate directory (where the repository had been <strong><em>clone</em></strong>d to then parse the output as required:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/codemd</span> ../../toolkit/adalib/src/git.adb <span class="at">-x</span> Exec <span class="at">-l</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0066 |    -- Execute the command in the specified directory and return the output
+0067 |    function Exec (dir : string; cmd : String) return String is
+0068 |       cwd     : constant String := Ada.Directories.Current_Directory;
+0069 |       status  : aliased Integer;
+0070 |       arglist : constant Argument_List_Access := Argument_String_To_List (cmd);
+0071 |    begin
+0072 |       Ada.Directories.Set_Directory (dir);
+0073 |       declare
+0074 |          result : constant string :=
+0075 |            GNAT.Expect.Get_Command_Output
+0076 |              (fullgit.all, arglist.all, "", Status'Access, Err_To_Out =&gt; True);
+0077 |       begin
+0078 |          if Verbose then
+0079 |             Put ("Dir: ");
+0080 |             Put (dir);
+0081 |             Put (" cmd: ");
+0082 |             Put_Line (cmd);
+0083 |             Put_Line (result);
+0084 |          end if;
+0085 |          Ada.Directories.Set_Directory (cwd);
+0086 |          return result;
+0087 |       end;
+0088 |    exception
+0089 |       when others =&gt;
+0090 |          Put ("Exception executing ");
+0091 |          Put (cmd);
+0092 |          Put (" @ dir ");
+0093 |          Put_Line (dir);
+0094 |          return "";
+0095 |    end Exec;</code></pre>
+</div>
+</div>
+<p>While most of the time, the value printed is just what is needed, sometimes there are multiple lines of output eg. when branches are listed. We may have to process the output line before extracting the desired value by breaking the output into individual lines:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/codemd</span> ../../toolkit/adalib/src/git.adb <span class="at">-x</span> CurrentBranch <span class="at">-l</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0169 |   function CurrentBranch (dir : String := ".") return String is
+0170 |       cmd : String := "rev-parse --abbrev-ref HEAD" ;
+0171 |    begin
+0172 |       return Exec( dir , cmd );
+0173 |    end CurrentBranch ;</code></pre>
+</div>
+</div>
+<p>on the other hand:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/codemd</span> ../../toolkit/adalib/src/git.adb <span class="at">-x</span> Tags <span class="at">-l</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0244 |    function Tags (dir : String := ".") return wordlistpkg.Vector is
+0245 |       taglines : constant String             := Exec (dir, "tag --list");
+0246 |       result   : constant wordlistPkg.Vector := Get_Lines (taglines);
+0247 |    begin
+0248 |       return result;
+0249 |    end Tags;</code></pre>
+</div>
+</div>
+<p>With this support generating a source file - just like <strong>fileres</strong> above that can be incorporated in the executable is an easy next step:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> ../../toolkit/examples/gitrev/src/revisions.ads</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>--------------------------------------------
+-- Created 2025-01-20 10:40:22
+--------------------------------------------
+package revisions is
+    dir : constant String := "/Users/rajasrinivasan/Prj/GitLab/toolkit/examples/gitrev" ;
+    version : constant String := "0.0.2" ;
+    repo : constant String := "git@gitlab.com:ada23/toolkit.git" ;
+    commitid : constant String := "bbc1d79bdac1eacd0c3fd7cac22dd01022eff956" ;
+    abbrev_commitid : constant String := "bbc1d79" ;
+    branch : constant String := "main" ;
+end revisions ;</code></pre>
+</div>
+</div>
+</section>
+<section id="version-tracking" class="level3" data-number="15.3.2">
+<h3 data-number="15.3.2" class="anchored" data-anchor-id="version-tracking"><span class="header-section-number">15.3.2</span> Version Tracking</h3>
+<p>Another key component is version tracking and the standard to adopt is <a href="https://semver.org/" class="uri">https://semver.org/</a>. <strong>alire</strong> of course provides appropriate support which can be incorporated in an application similar to <strong><em>zlib_ada</em></strong> above:</p>
+<pre><code>alr with semantic_versioning</code></pre>
+<p>The application <strong>gitrev</strong> makes a very light use of semantic versioning - insisting that the user provided revision string conforms to the standard format. Internally gitrev itself attempts to use semantic versioning:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/codemd</span> ../../toolkit/examples/gitrev/src/gitrev.adb <span class="at">-x</span> semver <span class="at">-l</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0046 |    declare
+0047 |       vstring : constant String := 
+0048 |                Semantic_Versioning.Image(
+0049 |                Semantic_Versioning.Parse( cli.version.all ) ) ;
+0050 |       argdir       : constant String := To_String (dir);
+0051 |       specfilename : constant String := cli.outputFile.all;
+0052 |       specfile     : File_Type;
+0053 |    begin
+0054 |       Create (specfile, Out_File, specfilename &amp; ".ads");
+0055 |       Set_Output (specfile);
+0056 |       Put_Line (longcomment);
+0057 |       Put (comment);
+0058 |       Put ("Created ");
+0059 |       Put_Line (Local_Image (Clock));
+0060 |       Put_Line (longcomment);
+0061 |       Put ("package ");
+0062 |       Put (specfilename);
+0063 |       Put_Line (" is");
+0064 |       StringConstOutput ("dir", Full_Name (argdir));
+0065 |       New_Line;
+0066 |       StringConstOutput ("version", vstring );
+0067 |       New_Line;</code></pre>
+</div>
+</div>
+<p>and at runtime:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb27"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/gitrev</span> <span class="at">-v</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Command Line Arguments
+Verbose TRUE
+Output File revisions
+Version 0.0.1
+gitrev version
+Repo git@gitlab.com:ada23/toolkit.git
+Version 0.0.2
+Commit Id bbc1d79bdac1eacd0c3fd7cac22dd01022eff956
+Please provide a dir. Use '.' for current</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="stretch" class="level2" data-number="15.4">
+<h2 data-number="15.4" class="anchored" data-anchor-id="stretch"><span class="header-section-number">15.4</span> Stretch</h2>
+<ul>
+<li><p>fileres is very much <strong>Ada</strong> centric keeping up with the spirit of this book. Resources are of course need in applications regardless of programming language. Extending this to a scripting language such as <strong>python</strong> may be quite interesting.</p></li>
+<li><p>There are more featureful crates in the <strong>alire</strong> repository to perform such resource embedding. fileres could be extended to achieve feature parity.</p></li>
+<li><p>gitrev and supporting libraries potentially can be extended to build an automatic build system like <a href="https://www.jenkins.io" class="uri">https://www.jenkins.io</a>.</p></li>
+<li><p>An automatic build system that generates build numbers for the semantic versioning scheme outlined above will be quite useful.</p></li>
+</ul>
+</section>
+<section id="sample-implementation" class="level2" data-number="15.5">
+<h2 data-number="15.5" class="anchored" data-anchor-id="sample-implementation"><span class="header-section-number">15.5</span> <strong>Sample Implementation</strong></h2>
+<pre><code>Repository: fileres 
+Repository: toolkit
+Directory: example/gitrev</code></pre>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button', {
+    text: function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+  });
+  clipboard.on('success', function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  });
+  function tippyHover(el, contentFn) {
+    const config = {
+      allowHTML: true,
+      content: contentFn,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start'
+    };
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      return note.innerHTML;
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./servers.html" class="pagination-link">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Concurrent Applications</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./bindings.html" class="pagination-link">
+        <span class="nav-page-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">The wide world</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+</body></html>

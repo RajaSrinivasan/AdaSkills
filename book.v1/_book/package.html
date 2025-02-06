@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.3.450">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Ada Skills Sharpened - 8&nbsp; Packages</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./text.html" rel="next">
+<link href="./strongtypes.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 20,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar,#quarto-sidebar-glass" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+      <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./package.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Packages</span></a></li></ol></nav>
+      <a class="flex-grow-1" role="button" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar,#quarto-sidebar-glass" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+      </a>
+      <button type="button" class="btn quarto-search-button" aria-label="" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Ada Skills Sharpened</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./hello.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Hello</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./fileio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">File Input/Output</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./vectors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Vectors</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./libraries.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Numerical Libraries</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./datetime.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Date and Time Handling</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./strongtypes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Strong Types</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./package.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Packages</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./text.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Text Processing</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./generics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Generics</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./numerics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Numerics</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./seminumeric.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Semi Numericals</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./abstract.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Abstractions</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./servers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Concurrent Applications</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ecosys.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Libraries</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bindings.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">The wide world</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./codemd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Code Markdown</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./docker.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Docker Container</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar,#quarto-sidebar-glass"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link active" data-scroll-target="#learning-objectives"><span class="header-section-number">8.1</span> Learning Objectives</a></li>
+  <li><a href="#projectlet---csv-package" id="toc-projectlet---csv-package" class="nav-link" data-scroll-target="#projectlet---csv-package"><span class="header-section-number">8.2</span> Projectlet - csv package</a></li>
+  <li><a href="#projectlet-meals" id="toc-projectlet-meals" class="nav-link" data-scroll-target="#projectlet-meals"><span class="header-section-number">8.3</span> Projectlet: meals</a>
+  <ul class="collapse">
+  <li><a href="#requirements" id="toc-requirements" class="nav-link" data-scroll-target="#requirements"><span class="header-section-number">8.3.1</span> Requirements</a></li>
+  <li><a href="#example-usage" id="toc-example-usage" class="nav-link" data-scroll-target="#example-usage"><span class="header-section-number">8.3.2</span> Example Usage</a></li>
+  <li><a href="#detailed-design" id="toc-detailed-design" class="nav-link" data-scroll-target="#detailed-design"><span class="header-section-number">8.3.3</span> Detailed Design</a></li>
+  </ul></li>
+  <li><a href="#refinement" id="toc-refinement" class="nav-link" data-scroll-target="#refinement"><span class="header-section-number">8.4</span> Refinement</a></li>
+  <li><a href="#stretch" id="toc-stretch" class="nav-link" data-scroll-target="#stretch"><span class="header-section-number">8.5</span> Stretch</a></li>
+  <li><a href="#sample-implementation" id="toc-sample-implementation" class="nav-link" data-scroll-target="#sample-implementation"><span class="header-section-number">8.6</span> <strong>Sample Implementation</strong></a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Packages</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+</header>
+
+<p>It is time to get serious about code organization separating <strong>Specifications</strong> from <strong>Implementation</strong>. Though we did not dwell upon it, we encountered a package <strong>hex</strong> in the <strong>dump</strong> projectlet. In addition, the predefined language environment is made available to us primarily as packages.</p>
+<p>In this chapter, a package to support <strong>CSV</strong> or Comma Separated Variable files is developed. The package is then applied to load and utilize a <strong>foods</strong> database leveraging the work done in an earlier chapter.</p>
+<section id="learning-objectives" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="learning-objectives"><span class="header-section-number">8.1</span> Learning Objectives</h2>
+<ul>
+<li><p>Code Organization by packages</p></li>
+<li><p>Information hiding</p></li>
+<li><p>Richer Data Structures</p></li>
+<li><p>Container support in the Predefined Library</p></li>
+</ul>
+</section>
+<section id="projectlet---csv-package" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="projectlet---csv-package"><span class="header-section-number">8.2</span> Projectlet - csv package</h2>
+<p>The separation of the <strong>specification</strong> of a feature from the details of implementation is central to the notion of packages’s. By stating the interface specifications, the user or application is restricted in the interaction with the <strong><em>facility</em></strong>. This affords the freedom to change the implementation e.g.&nbsp;more optimally or handling edge cases without imposing any changes on the user. In the following, a facility to support CSV files is specified:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/codemd</span> ../../toolkit/adalib/src/csv.ads <span class="at">-x</span> Spec <span class="at">-l</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0007 | package Csv is
+0008 |    Debug : Boolean := True;
+0009 |    Duplicate_Column : exception;
+0010 |    type File_Object_Type is limited private;
+0011 |    type File_Type is access File_Object_Type;
+0012 | 
+0013 |    subtype Field_Count_Type is Integer range 1 .. 255;
+0014 |    package String_Vectors_Pkg is new Ada.Containers.Indefinite_Vectors
+0015 |      (Index_Type =&gt; Field_Count_Type, Element_Type =&gt; String);
+0016 | 
+
+...
+
+0034 | private
+0035 |    type File_Object_Type is limited record
+0036 |       Session      : GNAT.AWK.Session_Type;
+0037 |       No_Columns   : Integer := 0;
+0038 |       Current_Line : Integer := -1;
+0039 |       Field_Names  : String_Vectors_Pkg.Vector;
+0040 |    end record;
+0041 | end Csv;</code></pre>
+</div>
+</div>
+<p>In the above, the variable Debug is <strong>public</strong> and is thus can be read or even written by the user. Presumably the implementation uses this variable in some way but not specified.</p>
+<p>An exception, a data type and a pointer to this data type are also declared. The application can then access these data types. However note that the <strong><em>File_Object_Type</em></strong> is designated private implying the details ie elements of this record are not accessible by the user.</p>
+<p>The type <strong>File_Type</strong> is akin to a pointer though in Ada unlike <strong>C</strong>, this pointer can only point an object of tye type <strong>File_Object_Type</strong>. By default variables of this type will contain the value <strong>NULL</strong> which does not point to any object.</p>
+<p>We also create a package String_Vectors_Pkg based on the template package Indefinite_Vectors one of quite a few <strong>container</strong> data structures supported by the language. The key data type from this package <strong>Vector</strong> is used to store the column names of the file.</p>
+<p>Encountering for the first time a record data structure is similar to <strong>C</strong>. Of the members the <strong>Session</strong> draws from a library package <strong>GNAT.awk</strong> which is a programmatic interface supporting the <strong>awk</strong> semantics.</p>
+<p>The interface specification or the contract provides the means to interact with the library:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/codemd</span> ../../toolkit/adalib/src/csv.ads <span class="at">-x</span> Interface <span class="at">-l</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0019 |    function Open
+0020 |      (Name : String; Separator : String; FieldNames : Boolean := True)
+0021 |       return File_Type;
+0022 |    procedure Close (File : in File_Type);
+0023 |    function No_Columns (File : File_Type) return Integer;
+0024 |    function Field_Name (File : File_Type; Column : Integer) return String;
+0025 |    procedure Get_Line (File : in File_Type);
+0026 |    function Line_No (File : File_Type) return Integer;
+0027 |    function End_Of_File (File : File_Type) return Boolean;
+0028 |    function Field (File : File_Type; Column : Integer) return String;
+0029 |    function Field (File : File_Type; Name : String) return String;
+0030 |    procedure Set_Names (file : File_Type; names : String_Vectors_Pkg.Vector);
+0031 |    function Names (file : File_Type) return String_Vectors_Pkg.Vector;</code></pre>
+</div>
+</div>
+<p>The segments above should be sufficient to write an application using the facility as shown in the following fragment.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/codemd</span> ../../toolkit/examples/meals/src/foods.adb <span class="at">-x</span> CSVLoad <span class="at">-l</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0088 |    function Load (mfn : String) return Meal_Type is
+0089 |       use Ada.Strings.Unbounded;
+0090 |       result   : Meal_TYpe;
+0091 |       mealfile : csv.File_Type;
+0092 |       dish     : Dish_Type;
+0093 |    begin
+0094 |       mealfile := csv.Open (mfn, ";");
+0095 |       while not csv.End_Of_File (mealfile) loop
+0096 |          csv.Get_Line (mealfile);
+0097 |          dish.Name     := To_Unbounded_String (csv.Field (mealfile, 1));
+0098 |          dish.Servings := Servings_Type'Value (csv.Field (mealfile, 2));
+0099 |          result.Append (dish);
+0100 |       end loop;
+0101 |       csv.close (mealfile);
+0102 |       return result;
+0103 |    end Load;</code></pre>
+</div>
+</div>
+<p>The CSV file is <strong>open</strong>ed, <strong>close</strong>d and lines <strong>Get_Line</strong>d very similar to any text file. Additional functions retrieve the fields from each line. Field values are retrieved by their column number and returned as Strings. The user of CSV performs appropriate data conversions. The <strong>meals</strong> projectlet below puts the rest of the operation in context.</p>
+</section>
+<section id="projectlet-meals" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="projectlet-meals"><span class="header-section-number">8.3</span> Projectlet: meals</h2>
+<p>In this projectlet, a food database is maintained as a CSV file. The database contains name, Glycemic Index, Glycemic Load, Calories and Protein content of food items. Once we have this, we can compute the total Calories of a meal containing the list of items along with the number of servings included. This could potentially be useful to determine Insulin bolus dosage for example for diabetics.</p>
+<section id="requirements" class="level3" data-number="8.3.1">
+<h3 data-number="8.3.1" class="anchored" data-anchor-id="requirements"><span class="header-section-number">8.3.1</span> Requirements</h3>
+<ul>
+<li><p>Primary Input is a CSV file detailing a meal. Each line indicates a food item and the number of servings of the item.</p></li>
+<li><p>Goal is to compute the total number of calories. This is done by referring to a foods database.</p></li>
+<li><p>Foods Database is a CSV file providing a list of food items, including their name, Serving Size, Calories per serving and other relevant information.</p></li>
+</ul>
+</section>
+<section id="example-usage" class="level3" data-number="8.3.2">
+<h3 data-number="8.3.2" class="anchored" data-anchor-id="example-usage"><span class="header-section-number">8.3.2</span> Example Usage</h3>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/meals</span> ../../toolkit/examples/meals/breakfast.csv ../../toolkit/examples/meals/foods.csv</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>meals
+Number of Fields  5
+Field Name
+Field Servings
+Field Calories
+Field Carbs
+Field  
+Number of Fields  2
+Field Name 
+Field  Servings 
+The meal is
+Item Eggs   2 servings
+Item OJ   1 servings
+Item Coffee   1 servings
+Item Toast   2 servings
+Total Calories is  970</code></pre>
+</div>
+</div>
+</section>
+<section id="detailed-design" class="level3" data-number="8.3.3">
+<h3 data-number="8.3.3" class="anchored" data-anchor-id="detailed-design"><span class="header-section-number">8.3.3</span> Detailed Design</h3>
+<p>The meal contents are structured as:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/codemd</span> ../../toolkit/examples/meals/src/foods.ads <span class="at">-x</span> Dish <span class="at">-l</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0070 |    type Servings_Type is range 0 .. 8;
+0071 |    type Dish_Type is record
+0072 |       Name     : Ada.Strings.Unbounded.Unbounded_String;
+0073 |       Servings : Servings_Type;
+0074 |    end record;</code></pre>
+</div>
+</div>
+<p>A meal then is a collection of these.</p>
+<p>Similarly the Foods Database items are structured as:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/codemd</span> ../../toolkit/examples/meals/src/foods.ads <span class="at">-x</span> FoodItem <span class="at">-l</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0033 |    type Food_Item_Type is record
+0034 |       Name        : Ada.Strings.Unbounded.Unbounded_String;
+0035 |       ServingSize : Ada.Strings.Unbounded.Unbounded_String :=
+0036 |         Ada.Strings.Unbounded.Null_Unbounded_String;
+0037 |       Calories    : CaloriesType := CaloriesType'First;
+0038 |       Proteins    : ProteinsType := ProteinsType'First;
+0039 |       gi          : Glycemic_Index;
+0040 |       gl          : Glycemic_Load;
+0041 |       carbs       : CarbohydratesPerServing;
+0042 |    end record;
+0043 |    function Equal( Left, Right : Food_Item_Type ) return boolean ;</code></pre>
+</div>
+</div>
+<p>The foods database is a collection of these food items.</p>
+<p><strong>Collections</strong></p>
+<p>For both the foods database and each meal, a simple data structure like an array will be a good starting point. However, with the strong typing constraints, it becomes a bit challenging to size the arrays appropriately. A dynamically growing datastructure might be more suitable. <strong>Ada</strong> incorporate a rich library of <strong>Container</strong>s to choose from. The needs of this projectlet can be met by <strong>Ada.Containers.Vector</strong>s.</p>
+<p>The container library provides templates of data structures or in <strong>Ada</strong> terminology <strong>package</strong>s from which application specific facilities are created by <strong>instantiation</strong> - a technical term for marrying the library specification with a specific data structure like so:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/codemd</span> ../../toolkit/examples/meals/src/foods.ads <span class="at">-x</span> Database <span class="at">-l</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0047 |    package FoodsDatabase_Pkg is new Ada.Containers.Vectors
+0048 |      (Index_Type =&gt; Natural, Element_Type =&gt; Food_Item_Type , "=" =&gt; Equal);
+0049 |    subtype FoodsDatabase_Type is FoodsDatabase_Pkg.Vector;
+0050 |    function Load (filename : String) return FoodsDatabase_Type;
+0051 |    procedure Show (fi : Food_Item_Type);
+0052 |    procedure Show (db : FoodsDatabase_Type);
+0053 |    function Find(db : FoodsDatabase_Type ; item : String ) return Food_Item_Type ;</code></pre>
+</div>
+</div>
+<p>In this instance, a custom <strong>package</strong> has been designed - <strong>FoodsDatabase_Pkg</strong> which in turn created a datatype <strong>FoodsDatabase_Pkg.Vector</strong> which serves as the database of foods. Further API can be specified around these specifications as illustrated. The key function is the <strong>Find</strong> which returns the full details from the database based on the item name.</p>
+<p>Using the same generic package, a distinct package is created for the meal itself like so:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/codemd</span> ../../toolkit/examples/meals/src/foods.ads <span class="at">-x</span> Meals <span class="at">-l</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0078 |    package Dishes_Pkg is new Ada.Containers.Vectors
+0079 |      (Index_Type =&gt; Natural, Element_Type =&gt; Dish_Type);
+0080 |    subtype Meal_Type is Dishes_Pkg.Vector;
+0081 |    function Load (mfn : String) return Meal_Type;
+0082 |    procedure Add
+0083 |      (meal : in out Meal_Type; item : String; servings : Servings_Type);
+0084 |    procedure Show (meal : Meal_Type);
+0085 | 
+0086 |    function Calories (db : FoodsDatabase_Type ; meal : Meal_Type) return CaloriesType;</code></pre>
+</div>
+</div>
+<p>The main requirement of the program namely the computation of the total caloric content of a meal is to be found in the <strong>body</strong> of the package foods. This body then is the home for the implementation of all the <strong>procedure</strong>s and <strong>function</strong>s comprising the package.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/codemd</span> ../../toolkit/examples/meals/src/foods.adb <span class="at">-x</span> Calories <span class="at">-l</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0135 |   function Calories (db : FoodsDatabase_Type ; dish : Dish_TYpe) return CaloriesType is
+0136 |    use FoodsDatabase_Pkg;
+0137 |    fi : Food_Item_Type ;
+0138 |    found : FoodsDatabase_Pkg.Cursor ;
+0139 |   begin
+0140 |    fi.Name := dish.Name ;
+0141 |    found := FoodsDatabase_Pkg.Find(db,fi);
+0142 |    if found = FoodsDatabase_Pkg.No_Element
+0143 |    then
+0144 |       raise DatabaseError ;
+0145 |    end if;
+0146 |    return FoodsDatabase_Pkg.Element(found).Calories ;
+0147 |   end Calories ;
+0148 | 
+0149 |    function Calories (db : FoodsDatabase_Type ; meal : Meal_TYpe) return CaloriesType is
+0150 |       use Dishes_Pkg ;
+0151 |       result : CaloriesType := 0 ;
+0152 |       ptr  : Dishes_Pkg.Cursor;
+0153 |    begin
+0154 |       ptr := meal.First;
+0155 |       while ptr /= Dishes_Pkg.No_Element loop
+0156 |          result := result + CaloriesType( Float(Dishes_pkg.Element(ptr).Servings) * 
+0157 |                                           Float(Calories(db,Dishes_Pkg.Element(ptr))));
+0158 |          ptr := Dishes_Pkg.Next(ptr);
+0159 |       end loop ;
+0160 |       return result ;
+0161 |    end Calories;</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="refinement" class="level2" data-number="8.4">
+<h2 data-number="8.4" class="anchored" data-anchor-id="refinement"><span class="header-section-number">8.4</span> Refinement</h2>
+<p>The sample implementation provided is sufficient for pedagogic purposes but is not robust enough which is left as an exercise. Some potential improvements that will belong in a <strong>real</strong> application are:</p>
+<ul>
+<li><p>Case insensitivity for food item names</p></li>
+<li><p>Robustness in handling malformed, corrupted database files</p></li>
+<li><p>Foods Database file location. Currently the default specification does not include any directory specification for the database file or the meals file itself</p></li>
+</ul>
+</section>
+<section id="stretch" class="level2" data-number="8.5">
+<h2 data-number="8.5" class="anchored" data-anchor-id="stretch"><span class="header-section-number">8.5</span> Stretch</h2>
+<ol type="1">
+<li><p>Design a Project activities notebook. Over the day, one might be working on several projects and related activities. A simple command to keep track of activies of the day (or week) and be able to summarize them can be built patterned after this project.</p></li>
+<li><p>Enhance <strong>CSV</strong> to support generation and create a table of computed formulae that can be fed into <strong>gnuplot</strong> for plotting. For example individual meals of the entire week may be summarized and the source of calories can be plotted as a <strong>histogram</strong>.</p></li>
+</ol>
+</section>
+<section id="sample-implementation" class="level2" data-number="8.6">
+<h2 data-number="8.6" class="anchored" data-anchor-id="sample-implementation"><span class="header-section-number">8.6</span> <strong>Sample Implementation</strong></h2>
+<pre><code>Repository: toolkit
+Example: examples/foods</code></pre>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button', {
+    text: function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+  });
+  clipboard.on('success', function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  });
+  function tippyHover(el, contentFn) {
+    const config = {
+      allowHTML: true,
+      content: contentFn,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start'
+    };
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      return note.innerHTML;
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./strongtypes.html" class="pagination-link">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Strong Types</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./text.html" class="pagination-link">
+        <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Text Processing</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+</body></html>

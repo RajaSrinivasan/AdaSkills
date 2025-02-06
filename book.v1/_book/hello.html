@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.3.450">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Ada Skills Sharpened - 2&nbsp; Hello</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./fileio.html" rel="next">
+<link href="./intro.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 20,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar,#quarto-sidebar-glass" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+      <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./hello.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Hello</span></a></li></ol></nav>
+      <a class="flex-grow-1" role="button" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar,#quarto-sidebar-glass" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+      </a>
+      <button type="button" class="btn quarto-search-button" aria-label="" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Ada Skills Sharpened</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./hello.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Hello</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./fileio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">File Input/Output</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./vectors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Vectors</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./libraries.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Numerical Libraries</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./datetime.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Date and Time Handling</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./strongtypes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Strong Types</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./package.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Packages</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./text.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Text Processing</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./generics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Generics</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./numerics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Numerics</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./seminumeric.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Semi Numericals</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./abstract.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Abstractions</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./servers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Concurrent Applications</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ecosys.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Libraries</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bindings.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">The wide world</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./codemd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Code Markdown</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./docker.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Docker Container</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar,#quarto-sidebar-glass"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link active" data-scroll-target="#learning-objectives"><span class="header-section-number">2.1</span> Learning Objectives</a></li>
+  <li><a href="#data-types" id="toc-data-types" class="nav-link" data-scroll-target="#data-types"><span class="header-section-number">2.2</span> Data Types</a>
+  <ul class="collapse">
+  <li><a href="#projectlet-specification" id="toc-projectlet-specification" class="nav-link" data-scroll-target="#projectlet-specification"><span class="header-section-number">2.2.1</span> Projectlet Specification</a></li>
+  <li><a href="#sample-runs" id="toc-sample-runs" class="nav-link" data-scroll-target="#sample-runs"><span class="header-section-number">2.2.2</span> Sample Runs</a></li>
+  <li><a href="#implementation" id="toc-implementation" class="nav-link" data-scroll-target="#implementation"><span class="header-section-number">2.2.3</span> Implementation</a></li>
+  </ul></li>
+  <li><a href="#data-structures---arrays" id="toc-data-structures---arrays" class="nav-link" data-scroll-target="#data-structures---arrays"><span class="header-section-number">2.3</span> Data Structures - Arrays</a></li>
+  <li><a href="#sample-implementation" id="toc-sample-implementation" class="nav-link" data-scroll-target="#sample-implementation"><span class="header-section-number">2.4</span> <strong>Sample Implementation</strong></a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Hello</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+</header>
+
+<p>In the grand old tradition of learning programming, we start with our version of the <strong>hello world</strong>. Our journey commences with the understanding of the toolbox, particularly those features that scientific computation will rely upon. Printouts to the terminal, basic data types and their features, simple numerical functions are the subject of the projectlets in this chapter. Stretching a bit further, a review of the <strong>array</strong> as a fundamental data structure is studied.</p>
+<section id="learning-objectives" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="learning-objectives"><span class="header-section-number">2.1</span> Learning Objectives</h2>
+<ul>
+<li><p>Understand the fundamental data types supported by the language.</p></li>
+<li><p>Text output of simple variables of diverse data types</p></li>
+<li><p>Characteristics of the data types like storage occupied, range of values</p></li>
+<li><p>Arrays and their handling</p></li>
+</ul>
+</section>
+<section id="data-types" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="data-types"><span class="header-section-number">2.2</span> Data Types</h2>
+<section id="projectlet-specification" class="level3" data-number="2.2.1">
+<h3 data-number="2.2.1" class="anchored" data-anchor-id="projectlet-specification"><span class="header-section-number">2.2.1</span> Projectlet Specification</h3>
+<p>Printout the size in number of bits, range for fundamental data types.</p>
+</section>
+<section id="sample-runs" class="level3" data-number="2.2.2">
+<h3 data-number="2.2.2" class="anchored" data-anchor-id="sample-runs"><span class="header-section-number">2.2.2</span> Sample Runs</h3>
+<p><strong>Integer Types</strong></p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/dtypes</span> int</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>dtypes dtypes.adb Compiled Dec 02 2024 05:14:54
+--------- dtypes.Integer_Types
+Integer                Size             32 bits
+Integer                Range           -2147483648 ..  2147483647
+Short_Integer          Size             16 bits
+Short_Integer          Range           -32768 ..  32767
+Short_Short_Integer    Size             8 bits
+Short_Short_Integer    Range           -128 ..  127
+Long_Integer           Size             64 bits
+Long_Integer           Range           -9223372036854775808 ..  9223372036854775807</code></pre>
+</div>
+</div>
+<p>As shown above, integer datatypes of 8,16,32 and 64 bits are supported. For each of these types, some key parameters are also shown. For example with an 8 bit Integer, values are in the range -32768 .. 32767. In particular these integer types are signed.</p>
+<p><strong>Unsigned Integer Types</strong></p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~//bin/dtypes</span> uns</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>dtypes dtypes.adb Compiled Dec 02 2024 05:14:54
+--------- dtypes.Unsigned_Types
+Unsigned_32            Size             32 bits
+Unsigned_32            Range            0 ..  4294967295
+Unsigned_16            Size             16 bits
+Unsigned_16            Range            0 ..  65535
+Unsigned_8             Size             8 bits
+Unsigned_8             Range            0 ..  255
+Unsigned_64            Size             64 bits
+Unsigned_64            Range            0 ..  18446744073709551615
+Natural                Size             31 bits
+Natural                Range            0 ..  2147483647
+Positive               Size             31 bits
+Positive               Range            1 ..  2147483647</code></pre>
+</div>
+</div>
+<p>Corresponding to each of the bit sizes, there are also unsigned integer types as shown above.</p>
+<p><strong>Real or Floating Types</strong></p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/dtypes</span> float</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>dtypes dtypes.adb Compiled Dec 02 2024 05:14:54
+--------- dtypes.Float_Types
+Float                  Size             32 bits
+Float                  Range           -3.40282E+38 ..  3.40282E+38
+Float                  Model_Small      1.17549E-38
+Long_Float             Size             64 bits
+Long_Float             Range           -1.79769313486232E+308 ..  1.79769313486232E+308
+Float                  Model_Small      2.22507385850720E-308
+Long_Long_Float        Size             64 bits
+Long_Long_Float        Range           -1.79769313486232E+308 ..  1.79769313486232E+308
+Float                  Model_Small      2.22507385850720E-308</code></pre>
+</div>
+</div>
+<p><strong>Enumeration</strong></p>
+<p>In Ada, enumeration is a <strong><em>full fledged</em></strong> data type instead of being an alternate way of looking at groups of integers.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/dtypes</span> enum</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>dtypes dtypes.adb Compiled Dec 02 2024 05:14:54
+--------- dtypes.Enumeration_Types
+Character              Size             8 bits
+Character              Range           NUL .. 'ÿ'
+Character &lt;CR&gt;         Internal         13
+Character &lt;CR&gt;         Image           CR
+Character $            Internal         36
+Character $            Succ, Pred      % ; #
+Boolean                Size             1 bits
+Boolean                Machine_Size     8 bits
+Day_Name               Size             3 bits
+Day_Name               Machine_Size     8 bits</code></pre>
+</div>
+</div>
+<p>The above illustrates that <strong>Character</strong>, <strong>Boolean</strong> are enumerations as well as the names of Week Days. Of particular note is that the enumerations have a <strong>Machine_Size</strong> representing the number of bits allocated versus <strong>Size</strong> which is the minimum size required for this data type. These will become significant when data structures include members of these data types and the compiler has the option to optimize the storage.</p>
+<p><strong>String</strong></p>
+<p>In Ada the string is an array of Characters. Unlike <strong>C</strong> normal strings do not have a null termination requirement. Instead Strings are of fixed length determined at the time of creation of a string. This treatment of strings and other such data types is the cornerstone of <strong><em>safe programming practices</em></strong> imposed by the language.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/dtypes</span> str</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>dtypes dtypes.adb Compiled Dec 02 2024 05:14:54
+--------- dtypes.String_Type
+Candidate String       : ~!@#$%^&amp;*()_+`234567890-=
+Length                 :  25
+Size in bits           :  200
+Truncate to first half : ~!@#$%^&amp;*()_
+Mid half               : ^&amp;*()_+`2345
+Multiply               : ~!@#$%^&amp;*()_+`234567890-=~!@#$%^&amp;*()_+`234567890-=
+Occurrences of 'a'     :  0
+Position of 'cal'      :  0
+Head                   : ~!@#$%^&amp;*()_+`234567890-=                       ;
+Tail                   :                        ~!@#$%^&amp;*()_+`234567890-=;
+To Upper Case          : ~!@#$%^&amp;*()_+`234567890-=
+Candidate String       : alphabetical
+Length                 :  12
+Size in bits           :  96
+Truncate to first half : alphab
+Mid half               : habeti
+Multiply               : alphabeticalalphabetical
+Occurrences of 'a'     :  3
+Position of 'cal'      :  10
+Head                   : alphabetical                                    ;
+Tail                   :                                     alphabetical;
+To Upper Case          : ALPHABETICAL
+Candidate String       : ~!@#$%^&amp;*()_+`234567890-=alphabetical
+Length                 :  37
+Size in bits           :  296
+Truncate to first half : ~!@#$%^&amp;*()_+`2345
+Mid half               : ()_+`234567890-=al
+Multiply               : ~!@#$%^&amp;*()_+`234567890-=alphabetical~!@#$%^&amp;*()_+`234567890-=alphabetical
+Occurrences of 'a'     :  3
+Position of 'cal'      :  35
+Head                   : ~!@#$%^&amp;*()_+`234567890-=alphabetical           ;
+Tail                   :            ~!@#$%^&amp;*()_+`234567890-=alphabetical;
+To Upper Case          : ~!@#$%^&amp;*()_+`234567890-=ALPHABETICAL</code></pre>
+</div>
+</div>
+</section>
+<section id="implementation" class="level3" data-number="2.2.3">
+<h3 data-number="2.2.3" class="anchored" data-anchor-id="implementation"><span class="header-section-number">2.2.3</span> Implementation</h3>
+<p>In languages like <strong>C</strong> the limits of the data types are defined as language defined macros. E.G INT_MAX and INT_MIN for maximum and minimum of the <strong>int</strong> data type. In Ada, the vehicle to access such parameters is the concept of <strong>attribute</strong>s. As shown for the Integer data types, all data types support appropriate attributes:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/codemd</span> ..//Prj/dtypes/src/dtypes.adb <span class="at">-x</span> IntTypes <span class="at">-l</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0042 |       Annotation ("Integer", "Size");
+0043 |       Put (Integer'(Integer'Size)'Image);
+0044 |       Put_Line (" bits");
+0045 |       Annotation ("Integer", "Range");
+0046 |       Put (Integer'(Integer'First)'Image);
+0047 |       Put (" .. ");
+0048 |       Put (Integer'(Integer'Last)'Image);
+0049 |       New_Line;
+0050 | 
+0051 |       Annotation ("Short_Integer", "Size");
+0052 |       Put (Integer'(Short_Integer'Size)'Image);
+0053 |       Put_Line (" bits");
+0054 |       Annotation ("Short_Integer", "Range");
+0055 |       Put (Integer (Short_Integer'First)'Image);
+0056 |       Put (" .. ");
+0057 |       Put (Integer (Short_Integer'Last)'Image);
+0058 |       New_Line;
+0059 | 
+0060 |       Annotation ("Short_Short_Integer", "Size");
+0061 |       Put (Integer'(Short_Short_Integer'Size)'Image);
+0062 |       Put_Line (" bits");
+0063 |       Annotation ("Short_Short_Integer", "Range");
+0064 |       Put (Integer (Short_Short_Integer'First)'Image);
+0065 |       Put (" .. ");
+0066 |       Put (Integer (Short_Short_Integer'Last)'Image);
+0067 |       New_Line;
+0068 | 
+0069 |       Annotation ("Long_Integer", "Size");
+0070 |       Put (Long_Integer'(Long_Integer'Size)'Image);
+0071 |       Put_Line (" bits");
+0072 |       Annotation ("Long_Integer", "Range");
+0073 |       Put (Long_Integer (Long_Integer'First)'Image);
+0074 |       Put (" .. ");
+0075 |       Put (Long_Integer (Long_Integer'Last)'Image);
+0076 |       New_Line;
+0077 | </code></pre>
+</div>
+</div>
+<p>The enumeration data type examples shown above are supported by the language with richer set of <strong><em>attribute</em></strong>s:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/codemd</span> ../Prj/dtypes/src/dtypes.adb <span class="at">-x</span> EnumTypes <span class="at">-l</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0205 |       Annotation ("Character", "Range");
+0206 |       Put (Character (Character'First)'Image);
+0207 |       Put (" .. ");
+0208 |       Put (Character'(Character'Last)'Image);
+0209 |       New_Line;
+0210 | 
+0211 |       Annotation ("Character &lt;CR&gt;", "Internal");
+0212 |       Put (Integer'(Character'Pos (ASCII.CR))'Image);
+0213 |       New_Line;
+0214 | 
+0215 |       Annotation ("Character &lt;CR&gt;", "Image");
+0216 |       Put (Character'Image (ASCII.CR));
+0217 |       New_Line;
+0218 | 
+0219 |       Annotation ("Character $ ", "Internal");
+0220 |       Put (Integer'(Character'Pos ('$'))'Image);
+0221 |       New_Line;
+0222 | 
+0223 |       Annotation ("Character $", "Succ, Pred");
+0224 |       Put (Character'Succ ('$'));
+0225 |       Put (" ; ");
+0226 |       Put (Character'Pred ('$'));
+0227 |       New_Line;
+0228 | </code></pre>
+</div>
+</div>
+<p>The String data type illustrates leads to questions about the runtime support for various string operations.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/codemd</span> ../Prj/dtypes/src/dtypes.adb <span class="at">-x</span> StrType <span class="at">-l</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0257 |          Annotation ("Candidate String ");
+0258 |          Put_Line (str);
+0259 |          Annotation ("Length ");
+0260 |          Put_Line (Positive'(str'Length)'Image);
+0261 |          Annotation ("Size in bits ");
+0262 |          Put_Line (Positive'(str'Size)'Image);
+0263 |          Annotation ("Truncate to first half ");
+0264 |          Put_Line (str (1 .. str'Length / 2));
+0265 |          Annotation ("Mid half ");
+0266 |          Put_Line (str (1 + str'Length / 4 .. 3 * str'Length / 4));
+0267 |          Annotation ("Multiply ");
+0268 |          Put_Line (str &amp; str);
+0269 |          Annotation ("Occurrences of 'a'");
+0270 |          Put_Line (Fixed.Count (str, "a")'Image);
+0271 |          Annotation ("Position of 'cal'");
+0272 |          Put_Line (Fixed.Index (str, "cal")'Image);
+0273 |          Annotation ("Head ");
+0274 |          Put (Fixed.Head (str, 48));
+0275 |          Put_Line (";");
+0276 |          Annotation ("Tail ");
+0277 |          Put (Fixed.Tail (str, 48));
+0278 |          Put_Line (";");
+0279 |          Annotation ("To Upper Case ");
+0280 |          Put_Line (Fixed.Translate (str, Maps.Constants.Upper_Case_Map));</code></pre>
+</div>
+</div>
+<p>In addition to attributes, all data types have rich support in the predefined library. A small set of libraries is required to support this project.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/codemd</span> ../Prj/dtypes/src/dtypes.adb <span class="at">-x</span> Library <span class="at">-l</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0002 | with Interfaces;  use Interfaces;
+0003 | with Ada.Text_IO; use Ada.Text_IO;
+0004 | 
+0005 | with Ada.Command_Line; use Ada.Command_Line;
+0006 | with Ada.Strings.Fixed;
+0007 | with Ada.Strings.Maps.Constants;
+0008 | 
+0009 | with Ada.Calendar.Formatting;
+0010 | 
+0011 | with GNAT.Source_Info; use GNAT.Source_Info;</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="data-structures---arrays" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="data-structures---arrays"><span class="header-section-number">2.3</span> Data Structures - Arrays</h2>
+<p>We encountered a basic array in <strong>String</strong>s; Strings are an array of <strong>Character</strong>s which itself is of the data type Enumeration. Further examples of arrays of Integers, Floats and Unsigned Integers with varying number of elements is illustrated in this projectlet.</p>
+<p><strong>Integer Arrays</strong></p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/arr</span> int</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>arr arr.adb Compiled Nov 12 2024 05:54:52
+--------- arr.Int_Array
+Characters that occurred in the quote
+Character ' '          :  19
+Character ','          :  1
+Character '.'          :  1
+Character 'E'          :  1
+Character 'S'          :  1
+Character 'a'          :  10
+Character 'b'          :  2
+Character 'c'          :  1
+Character 'd'          :  5
+Character 'e'          :  16
+Character 'f'          :  1
+Character 'g'          :  4
+Character 'h'          :  5
+Character 'i'          :  10
+Character 'k'          :  2
+Character 'l'          :  5
+Character 'm'          :  2
+Character 'n'          :  11
+Character 'o'          :  4
+Character 'p'          :  2
+Character 'r'          :  9
+Character 's'          :  7
+Character 't'          :  10
+Character 'u'          :  5
+Character 'w'          :  2
+Character 'y'          :  1</code></pre>
+</div>
+</div>
+<p>Delared and processed by the code fragment:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/codemd</span> ../Prj/dtypes/src/arr.adb <span class="at">-x</span> Constrained <span class="at">-l</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0038 |       charcounts : array (Character'First .. Character'Last) of Integer :=
+0039 |         (others =&gt; 0);</code></pre>
+</div>
+</div>
+<p>and</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/codemd</span> ../Prj/dtypes/src/arr.adb <span class="at">-x</span> ForEachChar <span class="at">-l</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Some important things to note are the array index which in this case is of type <strong>Character</strong>. As a result, the iteration over the entire array is syntactically interesting though conceptually normal.</p>
+<p><strong>Real Arrays</strong></p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb24"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/arr</span> real</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>arr arr.adb Compiled Nov 12 2024 05:54:52
+--------- arr.Real_Array
+Real Array             Length           4
+                       Size             128 bits
+                       Range            1 ..  4
+Raise to the Power 3   : 
+ 1   1.00000E+00     1.00000E+00
+ 2   1.00000E+01     1.00000E+03
+ 3   1.00000E+02     1.00000E+06
+ 4   1.00000E+03     1.00000E+09</code></pre>
+</div>
+</div>
+<p>implemented as:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb26"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/codemd</span> ../Prj/dtypes/src/arr.adb <span class="at">-x</span> ArrTypeFloat <span class="at">-l</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0068 |       type Real_Array is array (Integer range &lt;&gt;) of Float;
+0069 |       args : Real_Array := (1 =&gt; 1.0, 2 =&gt; 10.0, 3 =&gt; 100.0, 4 =&gt; 1_000.0);
+0070 |       procedure Show_Powers (vals : Real_Array; p : Integer) is
+0071 |       begin
+0072 |          for v in vals'Range loop
+0073 |             Put (v'Image);
+0074 |             Put (ASCII.HT);
+0075 |             Put (vals (v)'Image);
+0076 |             Put (ASCII.HT);
+0077 |             Put (Float'(vals (v)**p)'Image);
+0078 |             New_Line;
+0079 |          end loop;
+0080 |       end Show_Powers;</code></pre>
+</div>
+</div>
+<p>This example illustrates constraining of the array (ie specifying the limits of the array) implicitly by initialization. The array limits are static though the contents can be changed in this example.</p>
+<p><strong>Unsigned Integer Arrays</strong></p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb28"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/arr</span> uns</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>arr arr.adb Compiled Nov 12 2024 05:54:52
+--------- arr.Unsigned_Array
+Candidate              :  7
+                       Digitised        7, 
+                       Reconstructed    7
+Candidate              :  99
+                       Digitised        9,  9, 
+                       Reconstructed    99
+Candidate              :  199
+                       Digitised        1,  9,  9, 
+                       Reconstructed    199
+Candidate              :  244
+                       Digitised        2,  4,  4, 
+                       Reconstructed    244</code></pre>
+</div>
+</div>
+<p>implemented as :</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb30"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/bin/codemd</span> ../Prj/dtypes/src/arr.adb <span class="at">-x</span> ArrTypeUns <span class="at">-l</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0105 |       type Unsigned_Array is array (Integer range &lt;&gt;) of Unsigned_8;
+0106 |       subtype DecimalDigits_Array is Unsigned_Array (1 .. 11);
+0107 |       candidates : Unsigned_Array (1 .. 4) := (7, 99, 199, 244);
+0108 | 
+0109 |       function Digitize (val : Unsigned_8) return DecimalDigits_Array is
+0110 |          result : DecimalDigits_Array := (others =&gt; 0);
+0111 |          dp     : Integer             := 0;
+0112 |          valnow : Unsigned_8          := val;
+0113 |       begin
+0114 |          while valnow &gt; 0 loop
+0115 |             result (result'Last - dp) := valnow rem 10;
+0116 |             dp                        := dp + 1;
+0117 |             valnow                    := valnow / 10;
+0118 |          end loop;
+0119 |          return result;
+0120 |       end Digitize;
+0121 | 
+0122 |       function Value (val : DecimalDigits_Array) return Unsigned_8 is
+0123 |          result : Unsigned_8 := 0;
+0124 |       begin
+0125 |          for d in val'Range loop
+0126 |             result := result * 10 + val (d);
+0127 |          end loop;
+0128 |          return result;
+0129 |       end Value;
+0130 | 
+0131 |       procedure Show (vals : Unsigned_Array) is
+0132 |          significant : Boolean := False;
+0133 |       begin
+0134 |          for v in vals'Range loop
+0135 |             if significant then
+0136 |                Put (vals (v)'Image);
+0137 |                Put (", ");
+0138 |             elsif vals (v) &gt; 0 then
+0139 |                significant := True;
+0140 |                Put (vals (v)'Image);
+0141 |                Put (", ");
+0142 |             end if;
+0143 |          end loop;
+0144 |          if not significant then
+0145 |             Put ("0");
+0146 |          end if;
+0147 |       end Show;</code></pre>
+</div>
+</div>
+<p>In this case, a function is defined that returns an <strong>array type</strong>. The arrays are passed around like any variable of any other data type and the callee can query the limits (though not the data types) at runtime.</p>
+</section>
+<section id="sample-implementation" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="sample-implementation"><span class="header-section-number">2.4</span> <strong>Sample Implementation</strong></h2>
+<pre><code>Repository: TechAdaBook
+Directory: Prj/dtypes</code></pre>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button', {
+    text: function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+  });
+  clipboard.on('success', function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  });
+  function tippyHover(el, contentFn) {
+    const config = {
+      allowHTML: true,
+      content: contentFn,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start'
+    };
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      return note.innerHTML;
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./intro.html" class="pagination-link">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./fileio.html" class="pagination-link">
+        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">File Input/Output</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+</body></html>
