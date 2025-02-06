@@ -126,10 +126,7 @@ and other operations to map the table to a CSV file are enabled:
 
 ## **Sample Implementation**
 
-A sample implementation of the projectlets is available from:
-
 ```         
-https://gitlab.com/ada23/toolkit.git
-Package Family: logging, logging.file, logging.socket, tables
-Examples: logs, socklog, dgserver ptable
+Repository: toolkit
+Directories: example/logs example/ptable
 ```

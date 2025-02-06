@@ -82,9 +82,7 @@ It is based on the basic *float* data type but *Glucose_Concentration_Type* is a
 
 ## **Sample Implementation**
 
-A sample implementation of the projectlets is available from:
-
 ```         
-https://gitlab.com/RajaSrinivasan/TechAdaBook.git
+Repository: TechAdaBook
 Directory: Prj/hello
 ```

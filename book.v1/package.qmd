@@ -130,11 +130,7 @@ The sample implementation provided is sufficient for pedagogic purposes but is n
 
 ## **Sample Implementation**
 
-A sample implementation of the projectlets is available from:
-
-<https://gitlab.com/ada23/toolkit.git>
-
 ```         
-Directory: adalib/src
+Repository: toolkit
 Example: examples/foods
 ```

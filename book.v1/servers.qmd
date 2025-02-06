@@ -158,12 +158,8 @@ the latter half being from a similar Integer exchange with the server. Note that
 
 ## **Sample Implementation**
 
-A sample implementation of the server framework and example application is available from:
-
 ```         
-https://gitlab.com/ada23/toolkit.git
-package: server
-example project: examples/clserv/clserv.gpr
-packages: numlib, numlib.integration, numlib.differentiation
-example project: examples/diffint/diffint.gpr
+Repository: toolkit
+Directory: examples/clserv
+Directory:examples/diffint
 ```

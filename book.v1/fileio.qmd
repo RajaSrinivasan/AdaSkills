@@ -142,9 +142,7 @@ A file is then read as a block of binary data and converted into hex strings:
 
 ## **Sample Implementation**
 
-A sample implementation of the projectlets is available from:
-
 ```         
-https://gitlab.com/ada23/toolkit.git
+Repository: toolkit
 Directory: examples/dump
 ```

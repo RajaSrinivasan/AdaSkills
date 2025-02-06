@@ -77,13 +77,9 @@ The variables are Set and retrieved using the appropriate methods:
 
 In this example, the critical variables are **Float**s. The critical variable may be of any datatype including **record**s.
 
-## Implementation
-
-A sample implementation of the projectlets is available from:
-
-<https://gitlab.com/ada23/toolkit.git>
+## Sample Implementation
 
 ```         
-Application Direcotry: examples/cvar 
-Library support: adalib/src/critical.ad[sb]
+Repository: toolkit
+Direcotry: examples/cvar 
 ```

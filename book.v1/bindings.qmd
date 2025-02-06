@@ -1,18 +1,123 @@
-# File Input/Output
+# The wide world
+
+The ecosystem of **Ada** development centered around **alire** has vastly expanded the free resources available for learning or for practical use in our own applications. Some of the ***crate***s like <https://alire.ada.dev/crates/gsl> provide a conduit to full featured, open source libraries like <https://www.gnu.org/software/gsl/> that are not in ada by building bindings. While it is definitely feasible to build such a library entirely from scratch in **Ada**, the bindings provide continued access to the brilliant minds that contribute to such libraries.
+
+The subject of this projeclet is <https://mosquitto.org>; in particular applications utilizing the **MQTT** protocol. Starting from a **thin** binding to the mosquitto library which is automatically generated, a layer of **Ada** like interfaces (or packages) are developed. A simple application is developed to illustrate the features.
 
 ## Learning Objectives
 
-```{r}
+-   Steps involved in building bindings
 
+-   Thin vs Thick or Thickish bindings
+
+-   Communication patterns beyond client/server
+
+-   Leveraging testing resources
+
+## Numerical Expression Captcha
+
+The goal of this projectlet is to support <https://en.wikipedia.org/wiki/CAPTCHA> except the challenge will be numerical expressions expecting the responder to compute the answer ***prove*** that they are not an automaton. Since the numerical expressions are dynamically and randomly generated the answers are not static and thus provides a reasonable challenge.
+
+### High Level design
+
+The support is separated into a quizzer which is responsible for challenging the user and providing the necessary permissions. The quizzer however does not generate the numerical expression - relying on a poser of quizzes to provide a problem as well as the solution. Such a communication utilizes the **MQTT** protocol, in particular the **mosquitto** library opening up many possibilities.
+
+In this projectlet, the communication patterns utilized is very simple - periodic broadcast. Every minute or so the poser broadcasts an automatically generated puzzle and its solution. The quizzer listens for such a broadcast for challenging the user till a successful solution is provided by the user.
+
+### Binding generation
+
+The first step in this effort is to generate a **thin** binding to the library - which translates the basic definitions from presumably the native **C** specifications to **Ada**.
+
+```         
+g++ -fdump-ada-spec /opt/homebrew/include/mosquitto.h
 ```
 
-## Projectlets
+On a MacOS, for example the following generates the basics :
+
+```         
+arm_types_h.ads arm_utypes_h.ads mosquitto_h.ads stddef_h.ads stdint_h.ads sys_upthread_upthread_types_h.ads sys_utypes_h.ads sys_utypes_uint16_t_h.ads sys_utypes_uint32_t_h.ads sys_utypes_uint64_t_h.ads sys_utypes_uint8_t_h.ads sys_utypes_uintptr_t_h.ads sys_utypes_uu_int16_t_h.ads sys_utypes_uu_int32_t_h.ads sys_utypes_uu_int64_t_h.ads sys_utypes_uu_int8_t_h.ads sys_utypes_uuintptr_t_h.ads utypes_uintmax_t_h.ads utypes_uuint16_t_h.ads utypes_uuint32_t_h.ads utypes_uuint64_t_h.ads utypes_uuint8_t_h.ads utypes_uuintmax_t_h.ads
+```
+
+Of these package specifications, only \***mosquitto_h.ads** is specific to the library of interest while others all are the specifications of the package.
+
+```{r}
+```
+
+```{bash}
+head -25 ../../bindings/adamosquitto/work/mosquitto_h.ads
+```
+
+### Prettier Package
+
+Beginning with renaming the package from mosquitto_h to mosquitto, some simple heuristics provide a prettier interface that renders the users more readable:
+
+```{bash}
+head -25 ../../bindings/adamosquitto/src/mosquitto.ads
+```
+
+As shown below, the macros for error codes have been shortened to remove redundant and repetitive phrases:
+
+```{bash}
+~/bin/codemd ../../bindings/adamosquitto/src/mosquitto.ads -x Errors -l
+```
+
+The functions (and procedures) have been renamed in the specification though the **Import** pragmas provide the complete **C** external name.
+
+```{bash}
+~/bin/codemd ../../bindings/adamosquitto/src/mosquitto.ads -x Functions -l
+```
+
+### Thickish Layer
+
+Though the above package is functional and could support most applications, it is not **Ada** friendly. For example all strings are expected to be null terminated as is the norm in the **C** world. We help ourselves by building a family of packages which provide a lot more **Ada**ish interfaces.
+
+```{bash}
+~/bin/codemd ../../bindings/adamosquitto/src/mqtt.ads -x Adaish -l
+```
+
+The burden of handling strings is eliminated with this layer. Similarly status codes are converted into **Exception**s.
+
+Further, the interfaces required for a **producer** being distinct from those of the **consumer** of the information, individual packages provide a friendlier interface:
+
+#### Producer
+
+```{bash}
+~/bin/codemd ../../bindings/adamosquitto/src/mqtt-publisher.ads -x Publisher -l
+```
+
+#### Consumer
+
+```{bash}
+~/bin/codemd ../../bindings/adamosquitto/src/mqtt-subscriber.ads -x Subscriber -l
+```
+
+## Projectlet Quiz
+
+With the layers of support outlined above, a producer of the quiz or ***publisher*** in **MQTT** terminology becomes simple:
+
+```{bash}
+~/bin/codemd ../../bindings/adamosquitto/examples/pquiz/src/pquiz.adb -x Publisher -l
+```
+
+and the subscriber with a little help from an external package to handle each message received:
+
+```{bash}
+~/bin/codemd ../../bindings/adamosquitto/examples/quizzer/src/quizzer.adb -x Quizzer -l
+```
+
+## Stretch
+
+-   Instead of a periodic broadcast, convert the interaction to a query/response interaction which is more conventional
+
+-   Introduce additional **topic**s in **MQTT** parlance - providing different types of quizzes - word puzzles for instance
+
+-   The test servers used in the examples are meant for testing purposes. Setup the **broker**s dedicated to this application.
 
 ## **Sample Implementation**
 
-A sample implementation of the projectlets is available from:
-
 ```         
-git@gitlab.com:RajaSrinivasan/TechAdaBook.git
-Directory: Prj/fileio
+Repository: adamosquitto
+Directory: examples/pquiz
+Directory: examples/quizzer
+Directory: docker
 ```

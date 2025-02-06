@@ -96,10 +96,7 @@ and the Binary algorithms
 
 ## Sample Implementation
 
-Basic support is available from:
-
-<https://gitlab.com/ada23/toolkit.git>
-
-> **Package**: numbers
->
-> **Application**: examples/num
+```         
+Repository: toolkit
+Directory: examples/num
+```

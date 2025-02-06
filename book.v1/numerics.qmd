@@ -90,13 +90,10 @@ With the toolkit chosen, polynomial evaluation and such become extremely simple:
 
 -   Higher order moments like skewness, kurtosis and other computations such as median and quantiles are extremely useful for data analysis.
 
-## **Implementation**
-
-A sample implementation of the projectlets is available from:
-
-[toolkit](https://gitlab.com/ada23/toolkit.git) and [TechAda Book](https://gitlab.com/RajaSrinivasan/TechAdaBook.git).
+## Sample **Implementation**
 
 ```         
-toolkit.git Packages: numlib, numlib.statistics
-TechAdaBook examples/stats
+Repository: toolkit
+Repository: TechAdaBook 
+Directory: examples/stats
 ```

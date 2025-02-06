@@ -112,9 +112,7 @@ plot(df.Column2 , [df.Column3] ,
 
 ## **Sample Implementation**
 
-A sample implementation of the projectlets is available from:
-
 ```         
-https://gitlab.com/RajaSrinivasan/TechAdaBook.git
+Repository: TechAdaBook
 Directory: Prj/dtypes
 ```

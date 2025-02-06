@@ -1,0 +1,54 @@
+# Docker Container
+
+This book and others which target hands-on developers contain numerous code examples. **Container** technology (<https://en.wikipedia.org/wiki/Open_Container_Initiative>) is an effective tool to distribute the corpus of software libraries and examples to enable students to replicate the results on their own infrastructure. In order to experiment with e.g. **MQTT** support outlined elsewhere in this book, a container with all the prerequisites can be and is made available.
+
+In fact a container is made available that installs, builds the entire **toolkit** discussed extensively in this book. Also included are all the examples.
+
+## Learning Objectives
+
+-   Replicating all the examples in this book
+
+```{r}
+
+```
+
+## Toolkit Container
+
+The only prerequisites for the toolkit are the compilation system and the library manager **alire**. Assuming the compiler system is installed the following specifications performs the basic preparatory steps:
+
+```{bash}
+~/bin/codemd ../../toolkit/examples/containers/docker/Dockerfile -x AlireBuild -l
+```
+
+Once alire is build and made available, the library and all the examples are built:
+
+```{bash}
+~/bin/codemd ../../toolkit/examples/containers/docker/Dockerfile -x Toolkit -l
+```
+
+The container image can then be produced resulting in an **Ubuntu** based image:
+
+```         
+docker build --no-cache -t toolkit:latest .
+```
+
+The image can now be accessed:
+
+```         
+docker run -it toolkit:latest bash
+```
+
+thus enabling access.
+
+## Stretch
+
+-   Evaluate and experiment with other container tools such as <https://appimage.org> and <https://www.vagrantup.com>
+
+## **Sample Implementation**
+
+```         
+Repository: toolkit
+Directory: examples/containers/docker
+Repository: adamosquitto
+Directory: examples/docker
+```

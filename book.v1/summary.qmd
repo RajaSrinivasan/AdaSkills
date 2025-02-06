@@ -1,7 +1,16 @@
 # Summary
 
-In summary, this book has no content whatsoever.
+Time has come to wrap up this effort, this labor of passion. Over 2 dozen chapters, the book presented well over 2 dozen **Projectlet**s starting from introductory file input (**fileio**), stretching to a full featured applications (**codemd**, **gitrev** and the **quizzer** framework). Numerous techniques were explored with special emphasis on utilizing the predefined language environment. Some of the projectlets leveraged the **ecosystem** of **Ada** while reaching out for special needs - **Julia** for graphing, **C** for standard libraries and so on.
+
+In addition to being able to access the codebase, the student/reader can tap into the **Docker** support whereby a container based on **Ubuntu** linux is enabled along with the build of all the applications referenced. Regardless of your native development environment Windows or MacOS or Linux, the containers enable you to experiment. This is a particularly beneficial support tool that should encourage you to tackle the **Stretch** projects outlined.
+
+By no means is this work complete. Pragmatics of problem solving tools and techniques have been the focus of this book. The fundamentals of syntax and semantics have been glossed over, preferring instead to refer to works of such giants as:
+
+[Norman Cohen](https://www.amazon.com/Ada-Second-Language-Norman-Cohen/dp/0070116075/ref=sr_1_1?crid=2WF7ML4CZLQS6&dib=eyJ2IjoiMSJ9.8gvYdl0D6SB84SPACoomGtvjWcMQi495y8hnAAjxUGY.PFnOzbU8Wn52rbbIlWMTQnWDZDV9Y8735KlIvTKuMKc&dib_tag=se&keywords=Norm+Cohen+Ada+as+a+second+language&qid=1738790432&sprefix=norm+cohen+ada+as+a+second+language%2Caps%2C65&sr=8-1), [Michael Feldman](https://www.amazon.com/Software-Construction-Data-Structures-Ada/dp/0201887959/ref=sr_1_1?crid=JRNUTIBG96OY&dib=eyJ2IjoiMSJ9.11swiU-XGP8bRKSq-scHz6kAsNikSWIIqUWLakVUEn9duOLC5Qz2yFp5ErOUmOmFsFScwOcThR184WxEIxegOpwSfSllnLNd8dqoBCxYb-qhgKQsY-NbeEe2YeniUqpV.CvpeN6TV6RbCih1vbGGKNW2kmbxlso6JWBTYxGnh7J8&dib_tag=se&keywords=feldman+ada&qid=1738790740&sprefix=feldman+ada%2Caps%2C93&sr=8-1) and [John Barnes](https://www.amazon.com/Programming-Ada-2022-John-Barnes/dp/1009564773/ref=sr_1_12?crid=2LW3R87AISE2J&dib=eyJ2IjoiMSJ9.LJimtyDLqLGhukIBywjpc8_cZmbOlcSbSol5naBAn42skPNlqpvsMy6GDSV91xwi9b93laxU9P6mwlu2rY9h2iJVMC3a6nZ37oeShdtdanGeSaT9ZnNCYLsoavuh_kDFOfBYU4swTyBJfVy2N9LZhdtjykLM_ZoLFvsMeRy1iw4464Ihq4tmpXaOVwqwI9sBnThabOzzsx79XbzwAnPivuzAZhrVjd8OcQ0UEtEpecJlh_0mAnbAvZZOhBjyN3YEOsO79jjhL3BpCaY83SgeavqMvAdS8fCAEgZE1hFB2Lrvc8i2SGk0FTJJo3wSSnj7xZKeswm5z8pCZs_vn3Hg7bBSTmAcHpdGDcwWK4KpDROpOxFl6lfpgQGu1vfKrCe3WJ6EpIuFGyKOhGu6te3JOBh5UdeRBXsfFel2vp-o0ptGW3ek-Md9ThlHMWg0R4lm.-a_LOvpm_NiOMHWgSVOqsAiQ6tZC4fqLO2E_HVgtbG8&dib_tag=se&keywords=John+Barnes&qid=1738790632&sprefix=john+barnes%2Caps%2C98&sr=8-12).
+
+Companion works focussing on **Provably correct applications using Spark**, **Embedded Real Time** applications, **Digital Signal Processing**, and **User Interface**s are under development; translations of this to other programming languages like **Swift** and **Go** are also in the roadmap - albeit in a distant future.
+
+Feedback is always welcome by [email to me](mailto:rsrinivasan@alumni.iitm.ac.in).
 
 ```{r}
-1 + 1
 ```

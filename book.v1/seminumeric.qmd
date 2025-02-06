@@ -100,12 +100,7 @@ For CRC as well as the digests, all the results should result in a change.
 
 ## **Implementation**
 
-A sample implementation of the projectlets is available from:
-
-[toolkit](https://gitlab.com/ada23/toolkit.git).
-
 ```         
-toolkit.git 
-Packages: parity, crc16
-Projectlet: examples/integ
+Repository: toolkit
+Directory: examples/integ
 ```

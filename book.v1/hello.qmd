@@ -144,9 +144,7 @@ In this case, a function is defined that returns an **array type**. The arrays a
 
 ## **Sample Implementation**
 
-A sample implementation of the projectlets is available from:
-
 ```         
-https://gitlab.com/RajaSrinivasan/TechAdaBook.git
+Repository: TechAdaBook
 Directory: Prj/dtypes
 ```

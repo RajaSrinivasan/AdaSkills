@@ -136,10 +136,8 @@ and at runtime:
 
 ## **Sample Implementation**
 
-Sample implementations of the above is available from:
-
 ```         
-https://gitlab.com/ada23/fileres.git
-https://gitlab.com/ada23/toolkit.git
-Project: example/gitrev
+Repository: fileres 
+Repository: toolkit
+Directory: example/gitrev
 ```

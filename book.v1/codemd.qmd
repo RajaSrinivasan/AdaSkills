@@ -1,0 +1,61 @@
+# Code Markdown
+
+Bulk of this book is code snippets extracted from source files. Instead of entire files, sections of sources are extracted but printed with line numbers so that they could be traced in the original sources. The ***snippet***s solve specific problems in implementation or illustrate a technique or otherwise are interesting.
+
+The snippet extraction and printout is performed by a tool **codemd**. With a simple markup language embedded in source code, the tool prepares source code for an expository presentation.
+
+## Learning Objectives
+
+-   Another pattern matching application
+
+## Snippet Extraction
+
+### Code Markdown
+
+Inspired by tools such as [Doxygen](https://www.doxygen.nl) and of late, the more ubiquitous [markdown](https://www.markdownguide.org/basic-syntax/) approaches, this tool supports few keywords:
+
+```{r}
+
+```
+
+```         
+codemd: begin segment=<segment name> caption=<A caption>
+codemd: end
+```
+
+The above identifies a segment of code to extract and printout along with line numbers.
+
+```         
+codemd: skipbegin
+codemd: skipend
+```
+
+This pair enables some section embedded within the basic begin/end pair to be skipped. Typically uninteresting parts of a lengthy segment are skipped to keep the output somewhat manageable.
+
+### Patterns of interest
+
+The above specifications are translated into regular patterns using the package GNAT.Regpat as follows:
+
+```{bash}
+~/bin/codemd ../../codemd/src/impl.adb -x patterns -l
+```
+
+Each line of the source file is scanned and pattern matched to direct the actions:
+
+```{bash}
+~/bin/codemd ../../codemd/src/impl.adb -x Process -l
+```
+
+As seen above, the markdown directives can be embedded in any language source file. All languages provide a way to separate comment lines from code which is leveraged by **codemd**.
+
+## Stretch
+
+-   More language aware output e,g. keywords in bold
+
+-   Ability to render the snippets prettier
+
+## **Sample Implementation**
+
+``` d
+Repository: codemd
+```
