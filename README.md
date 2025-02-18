@@ -47,7 +47,32 @@
     - build system
     - centralized builds
 - Appendices
-    - containerization
+    - [Done] containerization
     - gnuplot
     - R
     - Julia
+
+## Revision 2
+
+- Creation date
+   date: now 
+- Fix book name
+- Proper coverpage
+
+- [Done] codemd - caption on command line. filename. background color with css
+
+``` {filename="Example" style="background-color: beige; color:red"}
+this is a code block
+line 2
+line 3
+```
+
+- Complex Data types
+- Ada.Numerics.Generic_Real_Arrays
+- Aspects, Spark
+- Unit Testing
+- Auto publish - github pages
+- CI, podman
+- Spitbol, yaml, toml, json
+
+- github pages publication

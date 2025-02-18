@@ -1,13 +1,17 @@
 project:
   type: book
 
+execute: 
+  echo: false
+  output: asis
+  
 book:
   title: "Ada Skills Sharpened"
   subtitle: "Projectlet based approach"
   author:
     - name: Raja Srinivasan
     - email: rsrinivasan@alumni.iitm.ac.in
-  date: Feb 4, 2025
+  date: now
   chapters:
     - index.qmd
     - intro.qmd

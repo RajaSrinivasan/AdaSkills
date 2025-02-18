@@ -44,7 +44,7 @@ Of these package specifications, only \***mosquitto_h.ads** is specific to the l
 ```
 
 ```{bash}
-head -25 ../../bindings/adamosquitto/work/mosquitto_h.ads
+~/bin/codemd ../../bindings/adamosquitto/work/mosquitto_h.ads -L 1
 ```
 
 ### Prettier Package
@@ -52,19 +52,19 @@ head -25 ../../bindings/adamosquitto/work/mosquitto_h.ads
 Beginning with renaming the package from mosquitto_h to mosquitto, some simple heuristics provide a prettier interface that renders the users more readable:
 
 ```{bash}
-head -25 ../../bindings/adamosquitto/src/mosquitto.ads
+~/bin/codemd ../../bindings/adamosquitto/src/mosquitto.ads -L 1-25 -c Shortened
 ```
 
 As shown below, the macros for error codes have been shortened to remove redundant and repetitive phrases:
 
 ```{bash}
-~/bin/codemd ../../bindings/adamosquitto/src/mosquitto.ads -x Errors -l
+~/bin/codemd ../../bindings/adamosquitto/src/mosquitto.ads -x Errors -c "Shortened error names"
 ```
 
 The functions (and procedures) have been renamed in the specification though the **Import** pragmas provide the complete **C** external name.
 
 ```{bash}
-~/bin/codemd ../../bindings/adamosquitto/src/mosquitto.ads -x Functions -l
+~/bin/codemd ../../bindings/adamosquitto/src/mosquitto.ads -x Functions -c "Shorter names for calls; full names to link"
 ```
 
 ### Thickish Layer
@@ -72,7 +72,7 @@ The functions (and procedures) have been renamed in the specification though the
 Though the above package is functional and could support most applications, it is not **Ada** friendly. For example all strings are expected to be null terminated as is the norm in the **C** world. We help ourselves by building a family of packages which provide a lot more **Ada**ish interfaces.
 
 ```{bash}
-~/bin/codemd ../../bindings/adamosquitto/src/mqtt.ads -x Adaish -l
+~/bin/codemd ../../bindings/adamosquitto/src/mqtt.ads -x Adaish 
 ```
 
 The burden of handling strings is eliminated with this layer. Similarly status codes are converted into **Exception**s.
@@ -82,13 +82,13 @@ Further, the interfaces required for a **producer** being distinct from those of
 #### Producer
 
 ```{bash}
-~/bin/codemd ../../bindings/adamosquitto/src/mqtt-publisher.ads -x Publisher -l
+~/bin/codemd ../../bindings/adamosquitto/src/mqtt-publisher.ads -x Publisher 
 ```
 
 #### Consumer
 
 ```{bash}
-~/bin/codemd ../../bindings/adamosquitto/src/mqtt-subscriber.ads -x Subscriber -l
+~/bin/codemd ../../bindings/adamosquitto/src/mqtt-subscriber.ads -x Subscriber 
 ```
 
 ## Projectlet Quiz
@@ -96,13 +96,13 @@ Further, the interfaces required for a **producer** being distinct from those of
 With the layers of support outlined above, a producer of the quiz or ***publisher*** in **MQTT** terminology becomes simple:
 
 ```{bash}
-~/bin/codemd ../../bindings/adamosquitto/examples/pquiz/src/pquiz.adb -x Publisher -l
+~/bin/codemd ../../bindings/adamosquitto/examples/pquiz/src/pquiz.adb -x Publisher 
 ```
 
 and the subscriber with a little help from an external package to handle each message received:
 
 ```{bash}
-~/bin/codemd ../../bindings/adamosquitto/examples/quizzer/src/quizzer.adb -x Quizzer -l
+~/bin/codemd ../../bindings/adamosquitto/examples/quizzer/src/quizzer.adb -x Quizzer 
 ```
 
 ## Stretch
