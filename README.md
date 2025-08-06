@@ -76,3 +76,7 @@ line 3
 - Spitbol, yaml, toml, json
 
 - github pages publication
+- Separate out gitrev and substitute with different example
+
+- Use docker volumes to exchange binaries
+- produce the book in a docker image. automatic pub

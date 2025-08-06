@@ -48,7 +48,7 @@ procedure arr is
          Put_Line (myname);
       end if;
 
-      -- codemd: segment=ForEachChar caption=Walking all elements
+      -- codemd: begin segment=ForEachChar caption=Walking all elements
       for c in quote'Range loop
          charcounts (quote (c)) := charcounts (quote (c)) + 1;
       end loop;

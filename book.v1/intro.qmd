@@ -1,6 +1,13 @@
 # Introduction
 
-```{r}
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  results = "asis",  # Render output as Markdown
+  echo = FALSE,      # Hide code, show only output
+  warning = FALSE,   # Hide warnings
+  message = FALSE,   # Hide messages
+  error = TRUE       # Continue execution even if errors occur
+)
 ```
 
 Welcome to **Ada Skills Sharpened**. You are a scientist, engineer or a computer science enthusiast who is looking to get an exposure to **Ada**. Perhaps with some prior programming experience in **C** or **C++** or maybe **Python**. Ada is a great choice - another tool to add to your arsenal. It may (or in most cases may not) be a language in your ***daytime job***. Does not matter. It is not the syntax or the IDE that is going to be beneficial to you. It is the discipline of engineering software with extreme precision, with proper separation of specifications and implementation, the strong data typing and the depth of help provided behind the scenes by the compiler and the runtime that you are going to take away.
@@ -29,7 +36,7 @@ All the annotated code fragments in this book can be accessed from one of the fo
 The book is accessible in multiple forms:
 
 |  |
-|----|
+|------------------------------------------------------------------------|
 | <https://rsrinivasan.quarto.pub/techadabook/> |
 | <https://github.com/RajaSrinivasan/assignments/blob/master/Ada-Skills-Sharpened.pdf> |
 
