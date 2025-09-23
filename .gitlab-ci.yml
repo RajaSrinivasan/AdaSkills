@@ -1,17 +1,24 @@
 stages:
   - build
-  - deploy
-
-variables:
-  QUARTO_VERSION: "1.5.57"   # pick a released version
-
-# Use Quarto's official Docker image
+  
 quarto-build:
   stage: build
-  image: ghcr.io/quarto-dev/quarto:latest
+  image: ubuntu:22.04   # or debian:bullseye-slim
+  before_script:
+    - apt-get update -y
+    - apt-get install -y --no-install-recommends software-properties-common dirmngr curl
+    - apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 51716619E084DAB9
+    - add-apt-repository "deb https://cloud.r-project.org/bin/linux/ubuntu $(lsb_release -cs)-cran40/"
+    - apt-get update -y
+    - apt-get install -y r-base
+    # Install Quarto
+    - curl -LO https://quarto.org/download/latest/quarto-linux-amd64.deb
+    - apt-get install -y gdebi-core
+    - gdebi -n quarto-linux-amd64.deb
+    # Optional: R packages needed by your QMDs
+    - Rscript -e "install.packages(c('knitr','rmarkdown','tidyverse'))"
   script:
-    - quarto check install
-    - quarto render bookrev2/    # or your .qmd files / project dir
+    - quarto render bookrev2/
   artifacts:
     paths:
       - bookrev2/           # for website
