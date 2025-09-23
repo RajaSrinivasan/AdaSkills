@@ -1,24 +1,33 @@
 stages:
   - build
-  
+
 quarto-build:
   stage: build
-  image: ubuntu:22.04   # or debian:bullseye-slim
+  image: ubuntu:22.04
   before_script:
+    # Install basics
     - apt-get update -y
-    - apt-get install -y --no-install-recommends software-properties-common dirmngr curl
-    - apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 51716619E084DAB9
-    - add-apt-repository "deb https://cloud.r-project.org/bin/linux/ubuntu $(lsb_release -cs)-cran40/"
+    - apt-get install -y --no-install-recommends wget gnupg software-properties-common curl
+    
+    # Add CRAN key (safe method)
+    - wget -qO- https://cloud.r-project.org/bin/linux/ubuntu/marutter_pubkey.asc | gpg --dearmor | tee /etc/apt/trusted.gpg.d/cran.gpg > /dev/null
+    
+    # Add CRAN repo (for jammy, Ubuntu 22.04)
+    - echo "deb [signed-by=/etc/apt/trusted.gpg.d/cran.gpg] https://cloud.r-project.org/bin/linux/ubuntu jammy-cran40/" | tee /etc/apt/sources.list.d/cran-r.list
+    
+    # Install R
     - apt-get update -y
     - apt-get install -y r-base
+    
     # Install Quarto
     - curl -LO https://quarto.org/download/latest/quarto-linux-amd64.deb
     - apt-get install -y gdebi-core
     - gdebi -n quarto-linux-amd64.deb
-    # Optional: R packages needed by your QMDs
-    - Rscript -e "install.packages(c('knitr','rmarkdown','tidyverse'))"
+    
+    # Install R packages you need
+    - Rscript -e "install.packages(c('knitr','rmarkdown'), repos='https://cloud.r-project.org')"
   script:
     - quarto render bookrev2/
   artifacts:
     paths:
-      - bookrev2/           # for website
+      - bookrev2/_book
