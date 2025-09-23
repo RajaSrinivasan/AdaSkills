@@ -11,22 +11,7 @@ quarto-build:
   image: ghcr.io/quarto-dev/quarto:latest
   script:
     - quarto check install
-    - quarto render docs/    # or your .qmd files / project dir
+    - quarto render bookrev2/    # or your .qmd files / project dir
   artifacts:
     paths:
-      - docs/_site           # for website
-      - docs/*.pdf           # for PDFs
-    expire_in: 1 week
-
-# Optional deploy to GitLab Pages
-pages:
-  stage: deploy
-  dependencies:
-    - quarto-build
-  script:
-    - mv docs/_site public
-  artifacts:
-    paths:
-      - public
-  only:
-    - main
+      - bookrev2/           # for website
