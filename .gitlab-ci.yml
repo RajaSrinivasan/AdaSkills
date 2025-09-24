@@ -12,6 +12,8 @@ build-docs:
     - gdebi -n quarto-linux-amd64.deb
     # Install any R packages your docs need
     - R -e "install.packages(c('rmarkdown','knitr'), repos='https://cloud.r-project.org')"
+    - quarto install tinytex
+    
   script:
     - quarto render bookrev2/
   artifacts:
