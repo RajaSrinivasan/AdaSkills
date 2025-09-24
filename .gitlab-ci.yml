@@ -1,31 +1,17 @@
 stages:
   - build
 
-quarto-build:
+build-docs:
+  image: rocker/tidyverse
   stage: build
-  image: ubuntu:22.04
   before_script:
-    # Install basics
+    # If you need Quarto and maybe TeX for PDF output
     - apt-get update -y
-    - apt-get install -y --no-install-recommends wget gnupg software-properties-common curl
-    
-    # Add CRAN key (safe method)
-    - wget -qO- https://cloud.r-project.org/bin/linux/ubuntu/marutter_pubkey.asc | gpg --dearmor | tee /etc/apt/trusted.gpg.d/cran.gpg > /dev/null
-    
-    # Add CRAN repo (for jammy, Ubuntu 22.04)
-    - echo "deb [signed-by=/etc/apt/trusted.gpg.d/cran.gpg] https://cloud.r-project.org/bin/linux/ubuntu jammy-cran40/" | tee /etc/apt/sources.list.d/cran-r.list
-    
-    # Install R
-    - apt-get update -y
-    - apt-get install -y r-base
-    
-    # Install Quarto
-    - curl -LO https://quarto.org/download/latest/quarto-linux-amd64.deb
-    - apt-get install -y gdebi-core
+    - apt-get install -y wget gdebi-core
+    - wget https://quarto.org/download/latest/quarto-linux-amd64.deb
     - gdebi -n quarto-linux-amd64.deb
-    
-    # Install R packages you need
-    - Rscript -e "install.packages(c('knitr','rmarkdown'), repos='https://cloud.r-project.org')"
+    # Install any R packages your docs need
+    - R -e "install.packages(c('rmarkdown','knitr'), repos='https://cloud.r-project.org')"
   script:
     - quarto render bookrev2/
   artifacts:
