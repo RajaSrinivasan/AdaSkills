@@ -11,7 +11,7 @@ build-docs:
     # If you need Quarto and maybe TeX for PDF output
     - apt-get update -y
     - apt-get install -y wget gdebi-core
-    - wget https://quarto.org/download/latest/quarto-linux-amd64.deb
+    - wget -q https://quarto.org/download/latest/quarto-linux-amd64.deb -O quarto-linux-amd64.deb  
     - gdebi -n quarto-linux-amd64.deb
     # Install any R packages your docs need
     - R -e "install.packages(c('rmarkdown','knitr'), repos='https://cloud.r-project.org')"
