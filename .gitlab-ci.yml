@@ -8,6 +8,7 @@ variables:
   PATH: "$TOOLS_PATH:${PATH}"
 
 getcodemd:
+  image: rocker/tidyverse
   stage: gettools
   script:
     - >
@@ -18,7 +19,6 @@ getcodemd:
     - unzip other.zip -d $TOOLS_PATH
 
 build-docs:
-  image: rocker/tidyverse
   stage: build
   variables:
     GIT_SUBMODULE_STRATEGY: recursive   
