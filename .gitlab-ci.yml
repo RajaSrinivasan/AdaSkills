@@ -1,5 +1,21 @@
 stages:
+  - gettools
   - build
+
+
+variables:
+  TOOLS_PATH: $CI_PROJECT_DIR/
+  PATH: "$TOOLS_PATH:${PATH}"
+
+getcodemd:
+  stage: gettools
+  script:
+    - >
+      curl --header "PRIVATE-TOKEN: $GETARTIFACTS" \
+           --location \
+           "https://gitlab.com/api/v4/projects/ada23%2Fcodemd/jobs/artifacts/main/download?job=build" \
+           --output other.zip
+    - unzip other.zip -d $TOOLS_PATH
 
 build-docs:
   image: rocker/tidyverse
@@ -18,7 +34,9 @@ build-docs:
     - quarto install tinytex
 
   script:
+    - codemd --version
     - quarto render bookrev2/
+    
   artifacts:
     paths:
       - bookrev2/_book
