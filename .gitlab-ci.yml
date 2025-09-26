@@ -4,6 +4,9 @@ stages:
 build-docs:
   image: rocker/tidyverse
   stage: build
+  variables:
+    GIT_SUBMODULE_STRATEGY: recursive   
+
   before_script:
     # If you need Quarto and maybe TeX for PDF output
     - apt-get update -y
@@ -13,7 +16,7 @@ build-docs:
     # Install any R packages your docs need
     - R -e "install.packages(c('rmarkdown','knitr'), repos='https://cloud.r-project.org')"
     - quarto install tinytex
-    
+
   script:
     - quarto render bookrev2/
   artifacts:
