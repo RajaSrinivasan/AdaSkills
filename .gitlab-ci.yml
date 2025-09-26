@@ -1,24 +1,12 @@
 stages:
-  - gettools
   - build
-
 
 variables:
   TOOLS_PATH: $CI_PROJECT_DIR/
   PATH: "$TOOLS_PATH:${PATH}"
 
-getcodemd:
-  image: rocker/tidyverse
-  stage: gettools
-  script:
-    - >
-      curl --header "PRIVATE-TOKEN: $GETARTIFACTS" \
-           --location \
-           "https://gitlab.com/api/v4/projects/ada23%2Fcodemd/jobs/artifacts/main/download?job=build" \
-           --output other.zip
-    - unzip other.zip -d $TOOLS_PATH
-
 build-docs:
+  image: rocker/tidyverse
   stage: build
   variables:
     GIT_SUBMODULE_STRATEGY: recursive   
@@ -32,6 +20,12 @@ build-docs:
     # Install any R packages your docs need
     - R -e "install.packages(c('rmarkdown','knitr'), repos='https://cloud.r-project.org')"
     - quarto install tinytex
+    - >
+      curl --header "PRIVATE-TOKEN: $GETARTIFACTS" \
+           --location \
+           "https://gitlab.com/api/v4/projects/ada23%2Fcodemd/jobs/artifacts/main/download?job=build" \
+           --output other.zip
+    - unzip other.zip -d $TOOLS_PATH
 
   script:
     - codemd --version
