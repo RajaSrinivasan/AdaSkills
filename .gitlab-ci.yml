@@ -1,3 +1,7 @@
+image:
+  name: rocker/tidyverse:latest
+  entrypoint: [""]
+
 stages:
   - build
 
@@ -6,7 +10,7 @@ variables:
   PATH: "$TOOLS_PATH:${PATH}"
 
 build-docs:
-  image: rocker/tidyverse
+  #image: rocker/tidyverse
   stage: build
   variables:
     GIT_SUBMODULE_STRATEGY: recursive   
