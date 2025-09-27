@@ -5,6 +5,7 @@ variables:
   TOOLS_PATH: $CI_PROJECT_DIR/
   PATH: "$TOOLS_PATH:${PATH}"
 
+
 build-docs:
   image: rocker/tidyverse
   stage: build
