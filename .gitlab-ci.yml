@@ -30,7 +30,7 @@ generatedocs:
     - cd Book/src ; quarto render
   artifacts:
     paths:
-      - Projectlets/src/_build
+      - Projectlets/src/_book
     expire_in: 1 week
   dependencies:
     - buildapp
