@@ -1,0 +1,16 @@
+# Hello World
+
+```
+This chapter is based on the projectlet:
+
+- 01_hello
+
+```
+
+## Applications
+
+### Basic environment
+
+The environmetal setup for this simple scientific application:
+
+{{< include helloworld.md >}}
