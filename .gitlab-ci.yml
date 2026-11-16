@@ -1,35 +1,36 @@
 image:
-  name: rocker/tidyverse:latest
-  entrypoint: [""]
-
-stages:
-  - build
+  name: registry.gitlab.com/rajasrinivasan/devops:latest
 
 variables:
-  TOOLS_PATH: $CI_PROJECT_DIR/
-  PATH: "$TOOLS_PATH:${PATH}"
+  GIT_SUBMODULE_STRATEGY: recursive
+  GIT_STRATEGY: clone
+stages:
+  - build
+  - docgen
 
-
-build-docs:
+buildapp:
   stage: build
-  variables:
-    GIT_SUBMODULE_STRATEGY: recursive   
-
-  before_script:
-    # If you need Quarto and maybe TeX for PDF output
-    - apt-get update -y
-    - apt-get install -y wget gdebi-core
-    - wget -q https://quarto.org/download/latest/quarto-linux-amd64.deb -O quarto-linux-amd64.deb  
-    - gdebi -n quarto-linux-amd64.deb
-    # Install any R packages your docs need
-    - R -e "install.packages(c('rmarkdown','knitr'), repos='https://cloud.r-project.org')"
-    - quarto install tinytex
-    - unzip other.zip -d $TOOLS_PATH
-
   script:
-    - codemd --version
-    - quarto render bookrev2/
-    
+    - git submodule status
+    - apt-get update
+    - apt-get install -y python3.14-venv
+    - cd Projectlets ; ./buildall.sh 
+
   artifacts:
     paths:
-      - bookrev2/_book
+      - Projectlets/bin
+      - Book/src/_build
+    expire_in: 1 week
+
+
+generatedocs:
+  stage: docgen
+  image: registry.gitlab.com/rajasrinivasan/docops:latest
+  script:
+    - cd Book/src ; quarto render
+  artifacts:
+    paths:
+      - Projectlets/src/_build
+    expire_in: 1 week
+  dependencies:
+    - buildapp
