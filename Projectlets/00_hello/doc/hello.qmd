@@ -14,3 +14,20 @@ This chapter is based on the projectlet:
 The environmetal setup for this simple scientific application:
 
 {{< include helloworld.md >}}
+
+### Execution logs
+
+#### Signed Integer Types
+{{< include log_dtypes_int.md >}}
+
+#### Unsigned Integer Types
+{{< include log_dtypes_uns.md >}}
+
+#### Floating-Point Types
+{{< include log_dtypes_float.md >}}
+
+#### String Types
+{{< include log_dtypes_str.md >}}
+
+#### Enumeration Types
+{{< include log_dtypes_enum.md >}}

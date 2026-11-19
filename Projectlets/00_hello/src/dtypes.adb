@@ -198,12 +198,13 @@ procedure dtypes is
          Put (marker);
          Put_Line (myname);
       end if;
+
+      -- codemd: begin segment=EnumTypes caption=Enumeration Data types
       Annotation ("Character", "Size");
       Put (Integer'(Character'Size)'Image);
       Put_Line (" bits");
 
-      -- codemd: begin segment=EnumTypes caption=Enumeration Data types
-      Annotation ("Character", "Range");
+      Annotation ("", "Range");
       Put (Character (Character'First)'Image);
       Put (" .. ");
       Put (Character'(Character'Last)'Image);
@@ -233,7 +234,7 @@ procedure dtypes is
       Put (Integer'(Boolean'Size)'Image);
       Put_Line (" bits");
 
-      Annotation ("Boolean", "Machine_Size");
+      Annotation ("", "Machine_Size");
       Put (Integer'(Boolean'Machine_Size)'Image);
       Put_Line (" bits");
 
@@ -241,7 +242,7 @@ procedure dtypes is
       Put (Integer'(Formatting.Day_Name'Size)'Image);
       Put_Line (" bits");
 
-      Annotation ("Day_Name", "Machine_Size");
+      Annotation ("", "Machine_Size");
       Put (Integer'(Formatting.Day_Name'Machine_Size)'Image);
       Put_Line (" bits");
 
