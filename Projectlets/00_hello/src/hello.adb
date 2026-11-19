@@ -6,6 +6,7 @@
 --        Scientific and Engineering --
 --        applications with Ada.     --
 ---------------------------------------
+-- codemd: begin segment=helloworld caption="Hello World" 
 with Ada.Text_IO;       use Ada.Text_IO;
 with Ada.Float_Text_IO; use Ada.Float_Text_IO;
 with Ada.Numerics;
@@ -18,3 +19,4 @@ begin
    Put (Float (Ada.Numerics.e));
    New_Line;
 end hello;
+-- codemd: end
