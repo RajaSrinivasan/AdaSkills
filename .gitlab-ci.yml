@@ -14,7 +14,7 @@ buildapp:
     - git submodule status
     - apt-get update
     - apt-get install -y python3.14-venv
-    - cd Projectlets ; ./buildall.sh 
+    - cd Projectlets ; make all ; make release 
 
   artifacts:
     paths:
