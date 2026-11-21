@@ -6,4 +6,5 @@ all:
 	$(foreach dir,$(PROJECTS),$(MAKE) -C $(dir) all;)
 
 release:
+	mkdir -p bin
 	$(foreach dir,$(PROJECTS),$(MAKE) -C $(dir) release;)

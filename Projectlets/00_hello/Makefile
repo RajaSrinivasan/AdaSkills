@@ -21,6 +21,7 @@ clean:
 	rm -rf doc/*_files
 
 release:
+	cp bin/* ../bin
 	cp doc/*md ../../Book/src
 	rsync -av --exclude='index.qmd' doc/*.*md ../../Book/src
 
