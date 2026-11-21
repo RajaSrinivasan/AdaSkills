@@ -1,6 +1,7 @@
 project:
   type: book
-  engine: markdown
+
+engine: markdown
 
 book:
   title: "Ada Skills Sharpened"
