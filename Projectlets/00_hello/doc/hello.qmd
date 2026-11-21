@@ -1,11 +1,9 @@
 # Hello World
 
-```
 This chapter is based on the projectlet:
 
 - 01_hello
 
-```
 
 ## Applications
 
