@@ -27,6 +27,7 @@ generatedocs:
   stage: docgen
   image: registry.gitlab.com/rajasrinivasan/docops:latest
   script:
+    - python3 -m pip install jupyter
     - cd Book/src ; quarto render
   artifacts:
     paths:
