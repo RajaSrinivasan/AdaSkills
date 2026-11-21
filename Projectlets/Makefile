@@ -1,6 +1,6 @@
 PROJECTS=00_hello
 
-.PHONY: all release
+.PHONY: all release book
 all:
 	alr toolchain --select gnat_native
 	$(foreach dir,$(PROJECTS),$(MAKE) -C $(dir) all;)
@@ -8,3 +8,6 @@ all:
 release:
 	mkdir -p bin
 	$(foreach dir,$(PROJECTS),$(MAKE) -C $(dir) release;)
+
+book:
+	$(foreach dir,$(PROJECTS),$(MAKE) -C $(dir) book;)

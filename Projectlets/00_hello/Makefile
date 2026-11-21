@@ -1,4 +1,5 @@
-.PHONY: all md logs doc
+.PHONY: all md logs doc book clean release reldoc
+
 all:
 	alr build
 
@@ -15,6 +16,8 @@ logs:
 doc:
 	cd doc ; quarto render
 
+book: md logs reldoc
+
 clean:
 	alr clean
 	rm -f doc/*.html
@@ -22,6 +25,7 @@ clean:
 
 release:
 	cp bin/* ../bin
-	rsync -av --exclude='index.qmd' doc/*.*md ../../Book/src
 
+reldoc:
+	rsync -av --exclude='index.qmd' doc/*.*md ../../Book/src
 

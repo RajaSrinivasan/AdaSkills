@@ -20,14 +20,13 @@ buildapp:
   artifacts:
     paths:
       - Projectlets/bin
-      - Book/src/_build
     expire_in: 1 week
-
 
 generatedocs:
   stage: docgen
   image: registry.gitlab.com/rajasrinivasan/docops:latest
   script:
+    - make -C Projectlets book
     - cd Book/src ; quarto render
   artifacts:
     paths:
