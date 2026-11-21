@@ -1,9 +1,6 @@
 project:
   type: book
 
-execute: 
-  echo: false
-
   
 book:
   title: "Ada Skills Sharpened"
