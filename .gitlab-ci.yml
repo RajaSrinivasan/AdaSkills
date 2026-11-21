@@ -15,7 +15,7 @@ buildapp:
     - apt-get update
     - apt-get install -y python3.14-venv
     - apt-get install -y rsync
-    - cd Projectlets ; make all ; make release ; make reldoc
+    - cd Projectlets ; make all ; make release ; make book
 
   artifacts:
     paths:
