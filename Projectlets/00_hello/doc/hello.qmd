@@ -13,3 +13,23 @@ The environmetal setup for this simple scientific application:
 {{< include helloworld.md >}}
 
 ### Execution logs
+
+#### Integer types
+
+{{< include log_dtypes_int.md >}}
+
+#### Unsigned Integer types
+
+{{< include log_dtypes_uns.md >}}
+
+#### Floating Point types
+
+{{< include log_dtypes_float.md >}}
+
+#### String type
+
+{{< include log_dtypes_str.md >}}
+
+#### Enumeration types
+
+{{< include log_dtypes_enum.md >}}
