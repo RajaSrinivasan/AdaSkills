@@ -1,5 +1,5 @@
 **Command : ../bin/dtypes enum**
-``` {style="background-color: beige; color:steel-blue"}
+``` {bash style="background-color: beige; color:steel-blue"}
 0001 | dtypes dtypes.adb Compiled Nov 19 2026 10:51:36
 0002 | --------- dtypes.Enumeration_Types
 0003 | Character              Size             8 bits

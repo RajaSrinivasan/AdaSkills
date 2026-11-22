@@ -145,9 +145,11 @@ procedure dtypes is
 
    end Unsigned_Types;
 
+   -- codemd: begin segment=FloatTypes caption="Floating Point Types"
    procedure Float_Types is
       myname : constant String := Enclosing_Entity;
    begin
+      -- codemd: skipbegin
       if verbose then
          Put (marker);
          Put_Line (myname);
@@ -163,7 +165,7 @@ procedure dtypes is
       Annotation ("Float", "Model_Small");
       Put (Float'(Float'Model_Small)'Image);
       New_Line;
-
+      -- codemd: skipend
       Annotation ("Long_Float", "Size");
       Put (Integer'(Long_Float'Size)'Image);
       Put_Line (" bits");
@@ -175,7 +177,7 @@ procedure dtypes is
       Annotation ("Long_Float", "Model_Small");
       Put (Long_Float'(Long_Float'Model_Small)'Image);
       New_Line;
-
+      -- codemd: skipbegin
       Annotation ("Long_Long_Float", "Size");
       Put (Integer'(Long_Long_Float'Size)'Image);
       Put_Line (" bits");
@@ -187,8 +189,9 @@ procedure dtypes is
       Annotation ("Long_Long_Float", "Model_Small");
       Put (Long_Long_Float'(Long_Long_Float'Model_Small)'Image);
       New_Line;
-
+      -- codemd: skipend
    end Float_Types;
+   -- codemd: end
 
    procedure Enumeration_Types is
       use Ada.Calendar;
