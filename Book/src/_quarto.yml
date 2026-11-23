@@ -18,6 +18,10 @@ format:
   html: 
     theme: cosmo
   pdf:
+    include-in-header:
+      text: |
+        \usepackage{float}
+        \AtBeginDocument{\floatplacement{codelisting}{H}}
     toc: true
     number-sections: true
     colorlinks: true
