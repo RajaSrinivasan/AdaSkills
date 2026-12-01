@@ -11,26 +11,34 @@ stages:
 buildapp:
   stage: build
   script:
-    - git submodule status
-    - apt-get update
-    - apt-get install -y python3.14-venv
-    - apt-get install -y rsync
-    - cd Projectlets ; make all ; make release ; make book
+    - set -o pipefail
+    - mkdir -p ci-logs
+    - git submodule status 2>&1 | tee ci-logs/submodule-status.log
+    - apt-get update 2>&1 | tee ci-logs/apt-update.log
+    - apt-get install -y python3.14-venv 2>&1 | tee ci-logs/apt-install-venv.log
+    - apt-get install -y rsync 2>&1 | tee ci-logs/apt-install-rsync.log
+    - (cd Projectlets ; make all ; make release ; make book) 2>&1 | tee ci-logs/buildapp.log
 
   artifacts:
+    when: always
+    expire_in: 30 days
     paths:
+      - ci-logs/
       - Projectlets/bin
       - Book/src
-    expire_in: 1 week
 
 generatedocs:
   stage: docgen
   image: registry.gitlab.com/rajasrinivasan/docops:latest
   script:
-    - cd Book/src ; quarto render
+    - set -o pipefail
+    - mkdir -p ci-logs
+    - (cd Book/src ; quarto render) 2>&1 | tee ci-logs/quarto-render.log
   artifacts:
+    when: always
+    expire_in: 30 days
     paths:
+      - ci-logs/
       - Book/src/_book
-    expire_in: 1 week
   dependencies:
     - buildapp
