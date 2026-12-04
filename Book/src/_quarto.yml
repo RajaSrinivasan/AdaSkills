@@ -1,5 +1,7 @@
 project:
   type: book
+  pre-render:
+    - python3 decode-cover.py
   resources:
     - images/cover-art.jpg
 
@@ -21,6 +23,7 @@ format:
   html: 
     theme: cosmo
   pdf:
+    keep-tex: true
     include-in-header:
       text: |
         \usepackage{float}
