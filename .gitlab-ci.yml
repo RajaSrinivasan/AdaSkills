@@ -34,6 +34,10 @@ generatedocs:
     - set -o pipefail
     - mkdir -p ci-logs
     - (cd Book/src ; quarto render) 2>&1 | tee ci-logs/quarto-render.log
+  after_script:
+    - mkdir -p ci-logs
+    - if [ -f Book/src/index.log ]; then cp -f Book/src/index.log ci-logs/; fi
+    - if [ -f Book/src/index.tex ]; then cp -f Book/src/index.tex ci-logs/; fi
   artifacts:
     when: always
     expire_in: 30 days
