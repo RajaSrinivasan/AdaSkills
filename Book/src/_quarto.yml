@@ -30,37 +30,43 @@ format:
         \AtBeginDocument{\floatplacement{codelisting}{H}}
         \usepackage{eso-pic}
         \usepackage{tikz}
-    include-before-body:
-      text: |
-        \thispagestyle{empty}
-        \AddToShipoutPictureBG*{%
-          \AtPageLowerLeft{%
-            \IfFileExists{images/cover-art.jpg}{%
-              \includegraphics[width=\paperwidth,height=\paperheight]{images/cover-art.jpg}%
-            }{%
-              \includegraphics[width=\paperwidth,height=\paperheight]{../images/cover-art.jpg}%
+        \makeatletter
+        \AtBeginDocument{%
+          \let\techada@origmaketitle\maketitle
+          \renewcommand{\maketitle}{%
+            \thispagestyle{empty}%
+            \AddToShipoutPictureBG*{%
+              \AtPageLowerLeft{%
+                \IfFileExists{images/cover-art.jpg}{%
+                  \includegraphics[width=\paperwidth,height=\paperheight]{images/cover-art.jpg}%
+                }{%
+                  \includegraphics[width=\paperwidth,height=\paperheight]{../images/cover-art.jpg}%
+                }%
+              }%
             }%
+            \begin{tikzpicture}[remember picture,overlay]
+              \node[anchor=north,yshift=-0.08\paperheight] at (current page.north) {
+                \begin{minipage}{0.88\paperwidth}
+                  \centering
+                  {\fontsize{32}{38}\selectfont\bfseries\color[HTML]{0B1F3A} Ada Skills Sharpened\par}
+                \end{minipage}
+              };
+              \node[anchor=south,yshift=0.09\paperheight] at (current page.south) {
+                \begin{minipage}{0.88\paperwidth}
+                  \centering
+                  {\fontsize{16}{20}\selectfont\color[HTML]{0B1F3A} Projectlet based approach\par}
+                  \vspace{0.7em}
+                  {\fontsize{18}{22}\selectfont\bfseries\color[HTML]{0B1F3A} Raja Srinivasan\par}
+                \end{minipage}
+              };
+            \end{tikzpicture}
+            \null
+            \clearpage
+            \setcounter{page}{1}%
+            \techada@origmaketitle
           }%
-        }%
-        \begin{tikzpicture}[remember picture,overlay]
-          \node[anchor=north,yshift=-0.08\paperheight] at (current page.north) {
-            \begin{minipage}{0.88\paperwidth}
-              \centering
-              {\fontsize{32}{38}\selectfont\bfseries\color[HTML]{0B1F3A} Ada Skills Sharpened\par}
-            \end{minipage}
-          };
-          \node[anchor=south,yshift=0.09\paperheight] at (current page.south) {
-            \begin{minipage}{0.88\paperwidth}
-              \centering
-              {\fontsize{16}{20}\selectfont\color[HTML]{0B1F3A} Projectlet based approach\par}
-              \vspace{0.7em}
-              {\fontsize{18}{22}\selectfont\bfseries\color[HTML]{0B1F3A} Raja Srinivasan\par}
-            \end{minipage}
-          };
-        \end{tikzpicture}
-        \null
-        \clearpage
-        \setcounter{page}{1}
+        }
+        \makeatother
     toc: true
     number-sections: true
     colorlinks: true
