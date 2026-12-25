@@ -1,6 +1,6 @@
-**Command : ../bin/dtypes int**
-``` {style="background-color: beige; color:steel-blue"}
-0001 | dtypes dtypes.adb Compiled Nov 19 2026 10:51:36
+**Command : ./bin/dtypes int**
+```
+0001 | dtypes dtypes.adb Compiled Dec 25 2026 15:34:46
 0002 | --------- dtypes.Integer_Types
 0003 | Integer                Size             32 bits
 0004 |                        Range           -2147483648 ..  2147483647

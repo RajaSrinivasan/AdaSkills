@@ -12,11 +12,11 @@ In the grand old tradition of [learning programming](https://bit.ly/3V6KjNc), we
 
 The environmetal setup for this simple scientific application is shown in simple example. Constants **pi** and **e** are illustrated in this application. The text output of these values using **Put** shows the conversion to a data type **Float** suggesting that the constants could be converted to other data types as well.
 
-{{< include helloworld.md >}}
+{{< include ../.codemd/helloworld.md >}}
 
 This generates the output:
 
-{{< include log_hello.md >}}
+{{< include ../.codemd/log_hello.md >}}
 
 ## Dtypes - Fundamental Data Types
 
@@ -24,40 +24,40 @@ Learning programming in ***Strongly typed*** languages like Ada, requires a good
 
 ### Integer (signed) types
 
-{{< include IntTypes.md >}}
+{{< include ../.codemd/IntTypes.md >}}
 
 and the execution:
 
-{{< include log_dtypes_int.md >}}
+{{< include ../.codemd/log_dtypes_int.md >}}
 
 ### Unsigned Integer types
 
-{{< include UnsTypes.md >}}
+{{< include ../.codemd/UnsTypes.md >}}
 
 and the execution:
 
-{{< include log_dtypes_uns.md >}}
+{{< include ../.codemd/log_dtypes_uns.md >}}
 
 ### Floating Point types
 
-{{< include FloatTypes.md >}}
+{{< include ../.codemd/FloatTypes.md >}}
 
 and the execution:
 
-{{< include log_dtypes_float.md >}}
+{{< include ../.codemd/log_dtypes_float.md >}}
 
 ### String type
 
-{{< include StrType.md >}}
+{{< include ../.codemd/StrType.md >}}
 
 and the execution:
 
-{{< include log_dtypes_str.md >}}
+{{< include ../.codemd/log_dtypes_str.md >}}
 
 ### Enumeration types
 
-{{< include EnumTypes.md >}}
+{{< include ../.codemd/EnumTypes.md >}}
 
 and the execution:
 
-{{< include log_dtypes_enum.md >}}
+{{< include ../.codemd/log_dtypes_enum.md >}}

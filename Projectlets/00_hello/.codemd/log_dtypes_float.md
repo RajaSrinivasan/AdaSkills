@@ -1,6 +1,6 @@
-**Command : ../bin/dtypes float**
-``` {style="background-color: beige; color:steel-blue"}
-0001 | dtypes dtypes.adb Compiled Nov 19 2026 10:51:36
+**Command : ./bin/dtypes float**
+```
+0001 | dtypes dtypes.adb Compiled Dec 25 2026 15:34:46
 0002 | --------- dtypes.Float_Types
 0003 | Float                  Size             32 bits
 0004 | Float                  Range           -3.40282E+38 ..  3.40282E+38

@@ -1,6 +1,6 @@
-**Command : ../bin/dtypes enum**
-``` {bash style="background-color: beige; color:steel-blue"}
-0001 | dtypes dtypes.adb Compiled Nov 19 2026 10:51:36
+**Command : ./bin/dtypes enum**
+```
+0001 | dtypes dtypes.adb Compiled Dec 25 2026 15:34:46
 0002 | --------- dtypes.Enumeration_Types
 0003 | Character              Size             8 bits
 0004 |                        Range           NUL .. 'Ã¿'

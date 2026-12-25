@@ -1,6 +1,6 @@
-**Command : ../bin/dtypes str**
-``` {style="background-color: beige; color:steel-blue"}
-0001 | dtypes dtypes.adb Compiled Nov 19 2026 10:51:36
+**Command : ./bin/dtypes str**
+```
+0001 | dtypes dtypes.adb Compiled Dec 25 2026 15:34:46
 0002 | --------- dtypes.String_Type
 0003 | Candidate String       : ~!@#$%^&*()_+`234567890-=
 0004 | Length                 :  25
