@@ -1,1 +1,1 @@
-{{< include hello.qmd >}}
+{{< include hello.md >}}
