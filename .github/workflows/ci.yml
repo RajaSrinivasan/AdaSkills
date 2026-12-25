@@ -84,6 +84,7 @@ jobs:
             ci-logs/
             Projectlets/bin
             Book/src
+            Book/.codemd
 
   generatedocs:
     needs: [buildapp]
